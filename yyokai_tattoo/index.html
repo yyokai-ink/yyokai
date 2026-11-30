@@ -112,6 +112,34 @@ footer a.l{color:var(--a1)}
 .cta.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .cta:hover{background:var(--a1);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#ld{display:none}.mono,.tt{opacity:1}.vl{transform:none}.hv.a{opacity:.85}}
+/* помічник YYOKAI */
+.cbt{position:fixed;right:14px;bottom:18px;z-index:39;width:54px;height:54px;border-radius:50%;border:0;background:var(--a1);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(214,58,38,.45);transition:transform .3s var(--ease)}
+.cbt:active{transform:scale(.94)}.cbt svg{width:26px;height:26px}
+.cbx{position:fixed;left:0;right:0;bottom:0;z-index:70;height:min(80svh,660px);background:#101012;border:1px solid var(--line);border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.cbx.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+@media(min-width:720px){.cbx{left:auto;right:18px;bottom:18px;width:400px;border-radius:22px}}
+.cbh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cbh b{display:block;font:400 15px var(--d)}.cbh small{color:var(--dim);font-size:12px}
+.cbh button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:22px;cursor:pointer}
+.cbm{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px}
+.cb{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-line}
+.cb.b{align-self:flex-start;background:#1b1b1e;border-bottom-left-radius:4px}
+.cb.u{align-self:flex-end;background:var(--a1);color:#fff;border-bottom-right-radius:4px}
+.cb.t{color:var(--dim);letter-spacing:.2em}
+.cbr{display:flex;flex-wrap:wrap;gap:8px}
+.cbr a,.cbr button{border-radius:99px;padding:10px 15px;font:500 13px var(--b);cursor:pointer;border:1px solid var(--line);background:none;color:var(--t)}
+.cbr a.p{background:var(--t);color:#000;border-color:var(--t)}
+.cbr button:hover{border-color:var(--a1)}
+.cbfm{display:flex;flex-direction:column;gap:8px;background:#1b1b1e;border-radius:16px;padding:12px}
+.cbfm input,.cbfm textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c0c0e;color:var(--t);font:400 16px var(--b);outline:none}
+.cbfm textarea{min-height:80px;resize:none}
+.cbfm .hp{position:absolute;left:-9999px}
+.cbfm .cbs{border:0;border-radius:99px;padding:13px;background:var(--a1);color:#fff;font:600 13px var(--b);cursor:pointer}
+.cbfm .cbs:disabled{opacity:.6}
+.cbi{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cbi input{flex:1;min-width:0;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:#0c0c0e;color:var(--t);font:400 16px var(--b);outline:none}
+.cbi button{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--a1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cbi button svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -143,9 +171,8 @@ footer a.l{color:var(--a1)}
   <section class="hero" id="top">
     <h1 class="sr">YYOKAI Tattoo, Львів</h1>
     <div class="hvw">
- <img class="hv a" id="vA" src="mask121.PNG" alt="">
-
-<img class="hv" id="vB" src="mask121.PNG" alt="">
+    <video class="hv a" id="vA" muted playsinline preload="auto" autoplay><source src="videopodlogo2.mov" type="video/mp4"></video>
+    <video class="hv" id="vB" muted playsinline preload="none"><source src="videopodlogo2.mov" type="video/mp4"></video>
     <img class="pt" src="portrait.jpg" alt="" onerror="this.remove()">
     </div>
     <div class="mk" aria-hidden="true"><div class="mono">YY</div><div class="tt">TATTOO</div></div>
@@ -258,6 +285,13 @@ footer a.l{color:var(--a1)}
   © 2026 YYOKAI Tattoo<br><a class="l" href="book.html">Записатися</a> &nbsp; <a class="l" href="academy.html">Кабінет Academy</a>
 </footer>
 
+<button class="cbt" id="cbt" type="button" aria-label="Відкрити помічника"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></button>
+<section class="cbx" id="cbx" aria-label="Помічник YYOKAI">
+  <div class="cbh"><div><b>Помічник YYOKAI</b><small>Автоматичні відповіді на типові питання</small></div><button id="cbc" type="button" aria-label="Закрити">×</button></div>
+  <div class="cbm" id="cbm"></div>
+  <form class="cbi" id="cbf"><input id="cbq" placeholder="Напиши питання..." autocomplete="off" maxlength="200"><button type="submit" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+</section>
+
 <script>
 function tm(){var m=document.getElementById('menu'),b=document.getElementById('mb');m.classList.toggle('on');document.body.classList.toggle('lock');b.textContent=m.classList.contains('on')?'Закрити':'Меню'}
 addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('menu').classList.contains('on'))tm()});
@@ -299,6 +333,128 @@ function go(d){var c=document.getElementById('car');c.scrollBy({left:d*c.clientW
   },40);
   function s(){var y=scrollY>innerHeight*.8;cta.classList.toggle('show',y);up.classList.toggle('show',y)}
   addEventListener('scroll',s,{passive:true});s();
+})();
+</script>
+<script>
+(function(){
+var SB="https://jtilygljejobpljcfqrd.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aWx5Z2xqZWpvYnBsamNmcXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MjAwNTEsImV4cCI6MjExMTE5NjA1MX0.crPkRj0M5DV8kFbCU6i07P5uK71Oe54IuXfbI57bHeQ",IG="https://instagram.com/yyokai.tattoo";
+var MAIN=["book","price","prepay","consult","flash","care","academy","place","more","msg"];
+var KB={
+menu:{l:"Меню",k:[],t:"Обери тему або напиши питання своїми словами.",c:MAIN},
+more:{l:"Ще теми",k:[],t:"Ще можу розповісти про це:",c:["portfolio","status","cancel","duration","lettering","stencil","games","contact","health","menu"]},
+hi:{l:"",k:["привіт","вітаю","доброго","добрий","привет","здрастуйте","hello","хай"],t:"Привіт! Я помічник YYOKAI. Підкажу по запису, цінах, передоплаті, догляду та навчанню.",c:MAIN},
+thanks:{l:"",k:["дякую","дяка","спасибі","спасибо","thanks","вдячн"],t:"Радий допомогти! Якщо будуть ще питання, пиши.",c:["menu"]},
+book:{l:"Записатися",k:["запис","записат","записаться","заявк","забронюв","бронюв","бронь","хочу тату","хочу зробити","на сеанс","вільний час","вільні дати","свободн","календар","коли можна"],
+ t:"Запис займає пару хвилин:\n1. Обери дату й час у календарі.\n2. Опиши ідею та додай до 3 фото-референсів.\n3. Внеси передоплату 500 грн.\nПісля оплати майстер підтвердить запис. Статус заявки видно на сторінці запису.",
+ a:[["Перейти до запису","book.html"]],c:["prepay","price","consult","status"]},
+price:{l:"Ціни",k:["ціна","ціни","цін","вартіст","коштує","скільки","прайс","цена","цены","стоимост","сколько","почем","грн","дорого"],
+ t:"Орієнтовна вартість:\n• мінімальна: 2000 грн (невеликі роботи, ескізи, доповнення)\n• середня: від 5000 грн (деталізовані роботи середнього розміру)\n• цілий день: від 8500 грн (великі композиції, повний сеанс)\nОстаточна ціна залежить від розміру, деталізації та часу сеансу.",
+ a:[["Записатися","book.html"]],c:["prepay","consult","duration"]},
+prepay:{l:"Передоплата",k:["передоплат","предоплат","аванс","завдаток","залог","депозит","реквізит","реквизит","оплат","оплатити","оплатить","500"],
+ t:"Передоплата 500 грн закріплює за тобою дату й час. Вона повністю зараховується у вартість сеансу, це не окрема плата.\nРеквізити зʼявляються одразу після заявки. У призначенні платежу вкажи імʼя, дату та час сеансу. Після оплати майстер підтвердить запис.",
+ a:[["Записатися","book.html"],["Питання про повернення","#msg"]],c:["book","status","cancel"]},
+consult:{l:"Консультація та ідея",k:["консульт","ідея","идея","індивідуальн","индивидуальн","референс","обговор","обсуд","розмір","размер","підібрати","власний ескіз","мій ескіз","моя ідея","мою ідею","кастом"],
+ t:"Обговорити ідею можна так:\n• у заявці на запис опиши ідею й додай до 3 фото-референсів;\n• або напиши майстру в Instagram чи залиш повідомлення тут.\nМайстер працює в японській графіці та fine-line.",
+ a:[["Записатися","book.html"],["Написати майстру","#msg"],["Instagram",IG]],c:["flash","portfolio","price"]},
+flash:{l:"Вільні ескізи",k:["вільні ескізи","вільний ескіз","готові ескізи","флеш","flash","ескіз","эскиз","примірк","примерк"],
+ t:"Вільні ескізи це готові роботи, кожна в одному екземплярі. На сторінці видно, які ще вільні, а які вже набиті. Обери вільний ескіз і відкрий примірку.",
+ a:[["Вільні ескізи","esciz.html"]],c:["book","price","portfolio"]},
+portfolio:{l:"Роботи",k:["портфол","роботи","работ","приклад","покажи","стиль","японськ","fine","фейн","мінімал","кіцуне","юрей","йокай"],
+ t:"Роботи можна подивитися в портфоліо та в Instagram. Основні напрями: японська графіка та fine-line.",
+ a:[["Портфоліо","portfolio.html"],["Instagram",IG]],c:["flash","book"]},
+care:{l:"Догляд за тату",k:["догляд","уход","загоєн","заживл","загоїть","мазати","мазь","бепантен","плівк","пленк","чухає","свербить","лущ","після сеансу","после сеанса","басейн","сауна","спортзал","алкоголь","сонце","солнце"],
+ t:"Догляд залежить від захисту: плівка або пелюшка. Головне: не чесати й не здирати лущення, без басейну, сауни, алкоголю та прямого сонця (SPF 50+). Повна покрокова інструкція є в картці загоєння.",
+ a:[["Картка загоєння","zagoenya.html"]],c:["health","msg"]},
+academy:{l:"Навчання в Academy",k:["академ","academy","навчан","обучен","курс","урок","що входить","что входит","програм","вчитис","учиться","початківц","новачк","новичк","учень","учні","ученик"],
+ t:"YYOKAI Academy це освітня платформа для тих, хто входить у професію.\nУ першому занятті: шкіра, машинки, голки, гігієна та стерильність, практика.\nУ профілі видно прогрес: пройдені уроки можна позначати. Доступ до матеріалів відкриває майстер після підтвердження.",
+ a:[["Відкрити Academy","academy.html"]],c:["academybuy","msg"]},
+academybuy:{l:"Як отримати доступ",k:["купити курс","купить курс","купити","купить","доступ","реєстр","регистр","створити профіль","профіль","профил","вартість курс","ціна курс","коштує курс","скільки коштує курс","сколько стоит курс","оплатити курс","кабінет","кабинет","увійти","вхід","пароль"],
+ t:"Як отримати доступ до курсу:\n1. Створи профіль в Academy (імʼя, email, пароль) і підтверди email.\n2. Майстер перевірить заявку та відкриє доступ до уроків.\nВартість і формат навчання уточни в майстра.",
+ a:[["Створити профіль","academy.html#register"],["Увійти","academy.html#login"],["Запитати про вартість","#msg"]],c:["academy"]},
+place:{l:"Де студія",k:["студі","адрес","де ви","де знаход","де вас","де студ","де знайти","де розташ","где","как добраться","як дістатися","локац","карта","мапа","стрийськ","парковк"],
+ t:"Студія Timeline, Львів, вул. Стрийська, 108, ЖК Національний.",
+ a:[["Відкрити на карті","#map"],["Маршрут","https://www.google.com/maps/search/?api=1&query=Львів+вулиця+Стрийська+108"]],c:["book","contact"]},
+status:{l:"Статус заявки",k:["статус","мою заявк","моя заявка","підтверджено","чекаю","жду","чи прийняли"],
+ t:"Статус заявки видно на сторінці запису, вона оновлюється сама:\n• «Очікуйте відповіді від майстра»;\n• «Запис підтверджено» після перевірки оплати;\n• «Запис скасовано», якщо майстер скасував.",
+ a:[["Сторінка запису","book.html"]],c:["prepay","msg"]},
+cancel:{l:"Перенести або скасувати",k:["скасув","відмін","отмен","перенес","перенос","змінити дату","поменять","не зможу","не можу прийти","передумав"],
+ t:"Щоб перенести або скасувати запис, напиши майстру: вкажи імʼя, дату й час запису.",
+ a:[["Написати майстру","#msg"],["Instagram",IG]],c:["prepay"]},
+duration:{l:"Тривалість сеансу",k:["тривал","скільки часу","сколько длится","скільки триває","довго"],
+ t:"Тривалість залежить від розміру та складності. Невеликі роботи займають один слот, великі композиції можуть займати кілька слотів або цілий день. Для точної оцінки опиши ідею в заявці.",
+ a:[["Записатися","book.html"]],c:["price","consult"]},
+lettering:{l:"Надпис",k:["надпис","напис","леттеринг","lettering","шрифт","підпис"],
+ t:"У конструкторі надпису можна ввести текст, обрати шрифт і зберегти фото: чорний текст на білому тлі.",
+ a:[["Конструктор надпису","lettering.html"]],c:["consult","book"]},
+stencil:{l:"Стенсіл",k:["стенсіл","стенсил","трафарет"],
+ t:"Для майстрів є онлайн-інструмент, що перетворює фото на чистий контур для перенесення, без Photoshop.",
+ a:[["Створити стенсіл","stenccil.html"]],c:["academy"]},
+games:{l:"Ігри",k:["game","inkai","приз","бонус","гейм","ігр","игр"],
+ t:"На сайті є дві гри: Game YYOKAI з бонусами для клієнтів та Game: INKAI, де призом є тату до 7000 грн.",
+ a:[["Game YYOKAI","game.html"],["Game: INKAI","game1.html"]],c:["book"]},
+contact:{l:"Контакти",k:["контакт","інстаграм","instagram","телеграм","telegram","зв’яз","звʼяз","звязат","телефон","пошта","email","соцмереж","тікток","ютуб","pinterest"],
+ t:"Зв’язатися з майстром можна в Instagram @yyokai.tattoo або залишити повідомлення тут, і він відповість у вказаному контакті.",
+ a:[["Instagram",IG],["Написати майстру","#msg"]],c:["place"]},
+health:{l:"Здоровʼя та протипоказання",k:["боляче","болісн","біль","алерг","вагітн","неповнолітн","хвор","діабет","давлен","тиск","протипоказ"],
+ t:"Такі питання краще обговорити з майстром особисто: напиши йому тут, і він підкаже, що важливо врахувати.",
+ a:[["Написати майстру","#msg"]],c:["care"]},
+msg:{l:"Написати майстру",k:["людин","живий","оператор","менеджер","поговор","написати майстр","зв’язатися з майстр","звʼязатися з майстр","человек","с мастером"],
+ t:"Залиш імʼя, контакт і питання, майстер відповість у вказаному контакті.",form:1}
+};
+var cbt=document.getElementById("cbt"),cbx=document.getElementById("cbx"),cbm=document.getElementById("cbm"),cbq=document.getElementById("cbq"),first=true;
+function scroll(){cbm.scrollTop=cbm.scrollHeight}
+function bub(c,t){var d=document.createElement("div");d.className="cb "+c;d.textContent=t;cbm.appendChild(d);scroll();return d}
+function row(a,c){
+  var r=document.createElement("div");r.className="cbr";
+  (a||[]).forEach(function(x,i){
+    var l=document.createElement("a");l.textContent=x[0];if(i===0)l.className="p";
+    if(x[1]==="#msg"){l.href="#";l.addEventListener("click",function(e){e.preventDefault();ask("msg")})}
+    else if(x[1]==="#map"){l.href="#map";l.addEventListener("click",function(){close()})}
+    else{l.href=x[1];if(/^https?:/.test(x[1])){l.target="_blank";l.rel="noopener"}}
+    r.appendChild(l);
+  });
+  (c||[]).forEach(function(id){
+    var b=document.createElement("button");b.type="button";b.textContent=KB[id].l;
+    b.addEventListener("click",function(){bub("u",KB[id].l);bot(id)});r.appendChild(b);
+  });
+  cbm.appendChild(r);scroll();
+}
+function say(t,a,c,f){
+  var ty=bub("b t","•••");
+  setTimeout(function(){ty.remove();bub("b",t);if(f)form();else row(a,c);scroll()},350);
+}
+function bot(id){var o=KB[id];say(o.t,o.a,id==="menu"||id==="hi"?o.c:(o.c||[]).concat(["menu"]),o.form)}
+function ask(id){bub("u",KB[id].l);bot(id)}
+function find(q){
+  q=q.toLowerCase();var best=null,bs=0;
+  for(var id in KB){var s=0;KB[id].k.forEach(function(w){if(q.indexOf(w)>-1)s+=w.length});if(s>bs){bs=s;best=id}}
+  return best;
+}
+function form(){
+  var d=document.createElement("form");d.className="cbfm";
+  d.innerHTML='<input name="n" placeholder="Імʼя" maxlength="100" required><input name="c" placeholder="Телефон або @нік" maxlength="100" required><textarea name="m" placeholder="Твоє питання" maxlength="1000" required></textarea><input class="hp" name="h" tabindex="-1" autocomplete="off"><button class="cbs" type="submit">Надіслати майстру</button>';
+  d.addEventListener("submit",function(e){
+    e.preventDefault();var f=d.elements;if(f.h.value)return;
+    var b=d.querySelector(".cbs");b.disabled=true;b.textContent="Надсилаю...";
+    fetch(SB+"/rest/v1/rpc/send_message",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_name:f.n.value,p_contact:f.c.value,p_message:f.m.value})})
+    .then(function(r){if(!r.ok)throw new Error(r.status);d.remove();say("Дякую! Повідомлення передано майстру. Він відповість у вказаному контакті.",null,["menu"])})
+    .catch(function(){b.disabled=false;b.textContent="Надіслати майстру";say("Не вдалося надіслати. Напиши майстру в Instagram, будь ласка.",[["Відкрити Instagram",IG]],["menu"])});
+  });
+  cbm.appendChild(d);scroll();
+}
+function open(){
+  cbx.classList.add("on");
+  if(first){first=false;bub("b","Привіт! Я помічник YYOKAI. Це автоматичні відповіді на типові питання, а на складніші відповість майстер.");row(null,MAIN)}
+}
+function close(){cbx.classList.remove("on")}
+cbt.addEventListener("click",function(){cbx.classList.contains("on")?close():open()});
+document.getElementById("cbc").addEventListener("click",close);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+document.getElementById("cbf").addEventListener("submit",function(e){
+  e.preventDefault();var q=cbq.value.trim();if(!q)return;cbq.value="";bub("u",q);
+  var id=find(q);
+  if(id)bot(id);else say("Не впевнений, що правильно зрозумів. Обери тему нижче або передай питання майстру, він відповість.",[["Написати майстру","#msg"]],MAIN);
+});
 })();
 </script>
 </body>
