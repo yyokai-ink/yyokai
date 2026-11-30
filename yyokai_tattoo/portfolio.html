@@ -59,10 +59,18 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
 .pc{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--card);border-radius:6px;cursor:pointer}
 .pc img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform .6s var(--ease)}
 .pc img.l{opacity:1}.pc:hover img{transform:scale(1.04)}
-.lb{position:fixed;inset:0;background:rgba(9,9,10,.97);z-index:3000;display:flex;align-items:center;justify-content:center;padding:60px 20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-.lb.open{opacity:1;visibility:visible;transition:opacity .35s}
-.lb img{max-width:100%;max-height:100%;object-fit:contain}
-.lbx{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(21,21,23,.8);color:#fff;font-size:24px;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(9,9,10,.98);z-index:3000;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .3s}
+.tr{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-x pinch-zoom}
+.tr::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px 10px}
+.sl img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.sl img:not([src]){visibility:hidden}
+.lbx{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(21,21,23,.8);color:#fff;font-size:24px;cursor:pointer}
+.lbn{position:absolute;top:28px;left:50%;transform:translateX(-50%);z-index:3;font:400 12px var(--d);color:var(--dim);letter-spacing:.1em}
+.lba{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(21,21,23,.7);color:#fff;font-size:22px;cursor:pointer;display:none}
+.lba.l{left:16px}.lba.r{right:16px}
+@media(hover:hover) and (min-width:720px){.lba{display:block}}
 </style>
 <script>window.YY_AUDIO={src:'1234_out.mp3',auto:true};document.addEventListener("DOMContentLoaded",function(){
 /* Спільна шапка, меню, соцмережі та логотип для academy.html і book.html */
@@ -103,26 +111,61 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
 <body>
 <div class="ph"><div class="k">作 · works</div><h1>Портфоліо</h1></div>
 <div class="gw"><div class="pg" id="pg"></div></div>
-<div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="Закрити">×</button><img id="lbi" alt="YYOKAI tattoo робота"></div>
+<div class="lb" id="lb"><div class="tr" id="tr"></div><button class="lbx" id="lbx" aria-label="Закрити">×</button><div class="lbn" id="lbn"></div><button class="lba l" id="lbl" aria-label="Назад">‹</button><button class="lba r" id="lbr" aria-label="Далі">›</button></div>
 <a href="book.html" class="pill cta" id="cta">Записатися</a>
 <script>
 (function(){var c=document.getElementById('cta');function s(){c.classList.toggle('show',scrollY>60)}addEventListener('scroll',s,{passive:true});s()})();
 var P=["рука1.jpg","рука2.jpg","рука3.png","нога1.jpg","рука5.heic","нога3.png","нога2.jpg"];
 for(var n=19;n<=100;n++){P.push(n+(n==19||n==35?".jpg":".JPG"));if(n==83)P.push("101.JPG")}
-var g=document.getElementById("pg"),lb=document.getElementById("lb"),li=document.getElementById("lbi");
+var g=document.getElementById("pg"),lb=document.getElementById("lb"),tr=document.getElementById("tr"),cn=document.getElementById("lbn"),cur=0,clr,tk;
 P.forEach(function(s){
   var c=document.createElement("div");c.className="pc";
   var im=document.createElement("img");im.loading="lazy";im.alt="YYOKAI tattoo робота";
   im.addEventListener("load",function(){im.classList.add("l")});
   im.addEventListener("error",function(){c.remove()});
   im.src=s;c.appendChild(im);
-  c.addEventListener("click",function(){li.src=s;lb.classList.add("open");document.body.style.overflow="hidden"});
+  c.addEventListener("click",function(){openLb(Array.prototype.indexOf.call(g.children,c))});
   g.appendChild(c);
 });
-function cl(){lb.classList.remove("open");document.body.style.overflow=""}
+function load(i){
+  for(var k=i-2;k<=i+3;k++){
+    var d=tr.children[k],im=d&&d.firstChild;
+    if(im&&!im.getAttribute("src"))im.src=im.dataset.s;
+  }
+}
+function show(i){
+  i=Math.max(0,Math.min(i,tr.children.length-1));cur=i;
+  cn.textContent=(i+1)+" / "+tr.children.length;load(i);
+}
+function openLb(i){
+  clearTimeout(clr);tr.innerHTML="";
+  Array.prototype.forEach.call(g.children,function(c){
+    var d=document.createElement("div");d.className="sl";
+    var im=document.createElement("img");im.dataset.s=c.firstChild.getAttribute("src");im.decoding="async";im.alt="YYOKAI tattoo робота";
+    d.appendChild(im);tr.appendChild(d);
+  });
+  lb.classList.add("open");document.body.style.overflow="hidden";
+  tr.scrollLeft=i*tr.clientWidth;show(i);
+}
+function go(d){tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"})}
+function cl(){
+  lb.classList.remove("open");document.body.style.overflow="";
+  clr=setTimeout(function(){tr.innerHTML=""},400);
+}
+tr.addEventListener("scroll",function(){
+  clearTimeout(tk);
+  tk=setTimeout(function(){show(Math.round(tr.scrollLeft/tr.clientWidth))},40);
+},{passive:true});
+window.addEventListener("resize",function(){if(lb.classList.contains("open"))tr.scrollLeft=cur*tr.clientWidth});
 document.getElementById("lbx").addEventListener("click",cl);
-lb.addEventListener("click",function(e){if(e.target===lb)cl()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")cl()});
+document.getElementById("lbl").addEventListener("click",function(){go(-1)});
+document.getElementById("lbr").addEventListener("click",function(){go(1)});
+document.addEventListener("keydown",function(e){
+  if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")cl();
+  if(e.key==="ArrowLeft")go(-1);
+  if(e.key==="ArrowRight")go(1);
+});
 </script>
 </body>
 </html>
