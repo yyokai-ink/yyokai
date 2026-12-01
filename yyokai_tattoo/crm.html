@@ -82,6 +82,12 @@ textarea{min-height:64px}
 .fi .m{flex:1;min-width:0}.fi input{padding:8px 10px;font-size:14px;margin-bottom:6px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chips button{padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:12px}.chips button.on{background:#fff;color:#000}
 .pgrid.busy{opacity:.5;pointer-events:none}
+.dh{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.pi .dh{position:absolute;top:4px;right:4px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(0,0,0,.72);border:1px solid var(--line);color:#fff;font-size:18px;z-index:3}
+.fi{position:relative}.fi .dh{position:absolute;left:6px;top:6px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(0,0,0,.72);border:1px solid var(--line);color:#fff;font-size:18px;z-index:3}
+.drag{position:fixed!important;z-index:400;pointer-events:none;opacity:.92;transform:scale(1.06);box-shadow:0 14px 40px rgba(0,0,0,.7);margin:0!important}
+.ph{visibility:visible!important;opacity:.35;border:2px dashed var(--accent)!important;background:rgba(229,9,47,.12)!important}
+.ph *{visibility:hidden}
 </style>
 
 </head>
@@ -138,7 +144,7 @@ textarea{min-height:64px}
   <div id="v4" style="display:none"><section class="card">
     <div class="head"><h2 style="margin:0">🖼 Портфоліо</h2><span style="color:#aaa;font-size:12px" id="pfc"></span></div>
     <label class="up">＋ Додати фото<input id="pfup" type="file" accept="image/*" multiple style="display:none" onchange="upPf(this)"></label>
-    <div class="fh" style="margin:0 0 10px">⭐ = показувати в каруселі на головній. ‹ › змінюють порядок. Нові фото зʼявляються першими.</div>
+    <div class="fh" style="margin:0 0 10px">⠿ затисни і тягни в потрібне місце (біля краю екрана сторінка гортається сама). ⤒ = на початок. ⭐ = у каруселі на головній.</div>
     <div class="pgrid" id="pgrid"></div>
     <button class="btn red" id="pfimp" style="width:100%;margin-top:12px;display:none" onclick="impPf()">Імпортувати поточні фото сайту в базу</button>
   </section></div>
@@ -504,9 +510,70 @@ async function loadContent(){
 function renderPf(){
   $("pfc").textContent=PF.length+" фото";
   $("pfimp").style.display=PF.length?"none":"block";
-  $("pgrid").innerHTML=PF.length?PF.map((x,i)=>`<div class="pi"><img src="${esc(x.url)}" loading="lazy">${x.home?'<span class="bd">⭐ головна</span>':""}
-    <div class="ct"><button onclick="mvPf(${i},-1)">‹</button><button class="${x.home?"on":""}" onclick="homePf('${x.id}')">⭐</button><button onclick="delPf('${x.id}')">🗑</button><button onclick="mvPf(${i},1)">›</button></div></div>`).join(""):'<div class="empty" style="grid-column:1/-1">Фото ще немає. Поки база порожня, сайт показує старі фото зі своїх файлів. Додай фото або натисни «Імпортувати».</div>';
+  $("pgrid").innerHTML=PF.length?PF.map((x,i)=>`<div class="pi" data-id="${x.id}"><img src="${esc(x.url)}" loading="lazy" draggable="false">${x.home?'<span class="bd">⭐ головна</span>':""}
+    <button class="dh" aria-label="Перетягнути">⠿</button>
+    <div class="ct"><button onclick="topPf('${x.id}')" title="На початок">⤒</button><button class="${x.home?"on":""}" onclick="homePf('${x.id}')">⭐</button><button onclick="delPf('${x.id}')">🗑</button></div></div>`).join(""):'<div class="empty" style="grid-column:1/-1">Фото ще немає. Поки база порожня, сайт показує старі фото зі своїх файлів. Додай фото або натисни «Імпортувати».</div>';
 }
+/* ---- перетягування: затисни ⠿ і тягни. Біля краю екрана сторінка гортається сама ---- */
+function sortable(box,sel,axis,onDone){
+  box.addEventListener("pointerdown",e=>{
+    const h=e.target.closest(".dh");if(!h)return;
+    const it=h.closest(sel);if(!it||!box.contains(it))return;
+    e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(_){}
+    const r=it.getBoundingClientRect(),ph=document.createElement("div");
+    ph.className=it.className+" ph";ph.style.width=r.width+"px";ph.style.height=r.height+"px";ph.style.aspectRatio="auto";
+    box.insertBefore(ph,it);
+    const ox=e.clientX-r.left,oy=e.clientY-r.top;
+    it.classList.add("drag");it.style.width=r.width+"px";it.style.height=r.height+"px";it.style.left=r.left+"px";it.style.top=r.top+"px";
+    let px=e.clientX,py=e.clientY,raf=0,live=true;
+    function hit(){
+      it.style.left=(px-ox)+"px";it.style.top=(py-oy)+"px";
+      const el=document.elementFromPoint(px,py),t=el&&el.closest(sel);
+      if(!t||!box.contains(t)){
+        const L=[...box.querySelectorAll(sel)].filter(x=>x!==it&&x!==ph);if(!L.length)return;
+        const f=L[0].getBoundingClientRect(),l=L[L.length-1].getBoundingClientRect();
+        if(py<f.top)box.insertBefore(ph,L[0]);else if(py>l.bottom)box.insertBefore(ph,L[L.length-1].nextSibling);
+        return;
+      }
+      if(t===it||t===ph)return;
+      const tr=t.getBoundingClientRect();
+      const before=axis==="y"?py<tr.top+tr.height/2:px<tr.left+tr.width/2;
+      box.insertBefore(ph,before?t:t.nextSibling);
+    }
+    function loop(){
+      if(!live)return;
+      const H=innerHeight,z=110;let d=0;
+      if(py<z+70)d=-Math.ceil((z+70-py)/5);else if(py>H-z)d=Math.ceil((py-(H-z))/5);
+      if(d){window.scrollBy(0,Math.max(-26,Math.min(26,d)));}
+      hit();raf=requestAnimationFrame(loop);
+    }
+    function mv(ev){px=ev.clientX;py=ev.clientY}
+    function end(){
+      live=false;cancelAnimationFrame(raf);
+      h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",end);h.removeEventListener("pointercancel",end);
+      it.classList.remove("drag");["width","height","left","top"].forEach(k=>it.style[k]="");
+      box.insertBefore(it,ph);ph.remove();
+      onDone([...box.querySelectorAll(sel)].map(x=>x.dataset.id));
+    }
+    h.addEventListener("pointermove",mv);h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+    try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}
+    loop();
+  });
+}
+async function saveOrder(table,list,ids,cols){
+  const by=new Map(list.map(x=>[x.id,x]));const arr=ids.map(id=>by.get(id)).filter(Boolean);
+  const rows=arr.map((x,i)=>{const o={id:x.id,position:i};cols.forEach(c=>o[c]=x[c]);return o});
+  arr.forEach((x,i)=>x.position=i);
+  const r=await sb.from(table).upsert(rows,{onConflict:"id"});
+  if(r.error)toast("Не вдалося зберегти порядок: "+r.error.message);else toast("Порядок збережено ✓");
+  loadContent();
+}
+async function topPf(id){const ids=[id,...PF.map(x=>x.id).filter(x=>x!==id)];await saveOrder("portfolio_items",PF,ids,["url","home"])}
+async function topFl(id){const ids=[id,...FL.map(x=>x.id).filter(x=>x!==id)];await saveOrder("flash_items",FL,ids,["url","title","status","client","note"])}
+document.addEventListener("DOMContentLoaded",()=>{
+  sortable($("pgrid"),".pi","x",ids=>{PF=ids.map(id=>PF.find(x=>x.id===id));saveOrder("portfolio_items",PF,ids,["url","home"])});
+  sortable($("flist"),".fi","y",ids=>{FL=ids.map(id=>FL.find(x=>x.id===id));saveOrder("flash_items",FL,ids,["url","title","status","client","note"])});
+});
 async function upPf(inp){
   const fs=[...inp.files];if(!fs.length)return;$("pgrid").classList.add("busy");
   let min=PF.length?Math.min(...PF.map(x=>x.position)):0,n=0;
@@ -517,12 +584,6 @@ async function upPf(inp){
     toast("Додано ✓");
   }catch(e){toast("Помилка: "+(e.message||e))}
   inp.value="";$("pgrid").classList.remove("busy");loadContent();
-}
-async function mvPf(i,d){
-  const j=i+d;if(j<0||j>=PF.length)return;
-  const a=PF[i],b=PF[j];let pa=a.position,pb=b.position;if(pa===pb){pa=i;pb=j}
-  const r=await Promise.all([sb.from("portfolio_items").update({position:pb}).eq("id",a.id),sb.from("portfolio_items").update({position:pa}).eq("id",b.id)]);
-  if(r[0].error||r[1].error)toast("Помилка");loadContent();
 }
 async function homePf(id){const x=PF.find(q=>q.id===id);const r=await sb.from("portfolio_items").update({home:!x.home}).eq("id",id);if(r.error)toast(r.error.message);loadContent()}
 async function delPf(id){
@@ -540,11 +601,11 @@ const FST={free:["Вільно","#7dffb1"],reserved:["Заброньовано",
 function renderFl(){
   $("flc").textContent=FL.length+" шт.";
   $("flimp").style.display=FL.length?"none":"block";
-  $("flist").innerHTML=FL.length?FL.map((x,i)=>`<div class="fi"><img src="${esc(x.url)}" loading="lazy">
+  $("flist").innerHTML=FL.length?FL.map((x,i)=>`<div class="fi" data-id="${x.id}"><img src="${esc(x.url)}" loading="lazy" draggable="false"><button class="dh" aria-label="Перетягнути">⠿</button>
     <div class="m"><input value="${esc(x.title||"")}" placeholder="Назва (необовʼязково)" onchange="fSet('${x.id}',{title:this.value.trim()})">
     <span class="tag" style="--c:${FST[x.status][1]}">${FST[x.status][0]}</span>${x.client?` <small style="color:#aaa">${esc(x.client)}</small>`:""}
     <div class="row"><button class="btn ok" style="padding:8px 11px;font-size:12px" onclick="fRes('${x.id}')">🔒 Забронювати</button><button class="btn red" style="padding:8px 11px;font-size:12px" onclick="fSet('${x.id}',{status:'done'})">✔ Набитий</button><button class="ghost" style="font-size:12px" onclick="fSet('${x.id}',{status:'free',client:null})">↩ Вільно</button></div>
-    <div class="row"><button class="ghost" onclick="mvFl(${i},-1)">‹</button><button class="ghost" onclick="mvFl(${i},1)">›</button><button class="ghost" onclick="delFl('${x.id}')">🗑</button></div></div></div>`).join(""):'<div class="empty">Ескізів ще немає. Поки база порожня, сайт показує старі ескізи зі своїх файлів. Додай нові або натисни «Імпортувати».</div>';
+    <div class="row"><button class="ghost" onclick="topFl('${x.id}')">⤒ На початок</button><button class="ghost" onclick="delFl('${x.id}')">🗑</button></div></div></div>`).join(""):'<div class="empty">Ескізів ще немає. Поки база порожня, сайт показує старі ескізи зі своїх файлів. Додай нові або натисни «Імпортувати».</div>';
 }
 async function fSet(id,d){const r=await sb.from("flash_items").update(d).eq("id",id);if(r.error)toast(r.error.message);else toast("Збережено ✓");loadContent()}
 function fRes(id){const n=prompt("Кому бронюємо? (імʼя клієнта)");if(n===null)return;fSet(id,{status:"reserved",client:n.trim()||null})}
@@ -554,10 +615,6 @@ async function upFl(inp){
     const url=await putFile("flash",await shrink(f,1600),"jpg");const r=await sb.from("flash_items").insert({url,position:min-(fs.length-n+1)});if(r.error)throw r.error}
     toast("Додано ✓")}catch(e){toast("Помилка: "+(e.message||e))}
   inp.value="";loadContent();
-}
-async function mvFl(i,d){
-  const j=i+d;if(j<0||j>=FL.length)return;const a=FL[i],b=FL[j];let pa=a.position,pb=b.position;if(pa===pb){pa=i;pb=j}
-  await Promise.all([sb.from("flash_items").update({position:pb}).eq("id",a.id),sb.from("flash_items").update({position:pa}).eq("id",b.id)]);loadContent();
 }
 async function delFl(id){
   if(!confirm("Видалити ескіз?"))return;const x=FL.find(q=>q.id===id),p=objPath(x.url);
