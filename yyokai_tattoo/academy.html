@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>YYOKAI Academy</title>
+<title>YYOKAI | Кабінет</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
@@ -53,9 +53,9 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
    ['YouTube','https://www.youtube.com/@yyokai.tattoo','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>'],
    ['Pinterest','https://www.pinterest.com/yyokaitattoo','<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Georgia,serif" fill="#fff" stroke="none">P</text>'],
    ['Telegram','https://t.me/yyokaitattoo','<path d="M21.5 3.5L2.5 10.8l6 2.2 2 6.4 3.2-3.9 5.2 3.8z"/><path d="M8.5 13l9-6.5"/>']];
-  var links=[['Головна','./'],['Про майстра','./#about'],['Портфоліо','portfolio.html'],['Ціни','./#price'],['Вільні ескізи','esciz.html'],['Academy','academy.html'],['Функції','./#tools'],['Запис на сеанс','book.html'],['Контакти','./#map']];
+  var links=[['Головна','./'],['Про майстра','./#about'],['Портфоліо','portfolio.html'],['Ціни','./#price'],['Вільні ескізи','esciz.html'],['Школа','school.html'],['Кабінет','academy.html'],['Функції','./#tools'],['Запис на сеанс','book.html'],['Контакти','./#map']];
   document.body.insertAdjacentHTML('afterbegin',
-   '<header class="hdr"><a href="./" class="logo">YYOKAI</a><nav><a href="academy.html" aria-label="Кабінет Academy"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.4-6.6 8.5-6.6s7.7 2.2 8.5 6.6"/></svg></a><button class="pill w" id="mb" type="button">Меню</button></nav></header>'+
+   '<header class="hdr"><a href="./" class="logo">YYOKAI</a><nav><a href="academy.html" aria-label="Кабінет"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.4-6.6 8.5-6.6s7.7 2.2 8.5 6.6"/></svg></a><button class="pill w" id="mb" type="button">Меню</button></nav></header>'+
    '<nav class="menu" id="menu">'+links.map(function(l){return '<a href="'+l[1]+'">'+l[0]+'</a>'}).join('')+'</nav>');
   document.body.insertAdjacentHTML('beforeend','<footer class="sf"><b>YYOKAI</b>Студія Timeline, Львів<div class="so"></div>© 2026 YYOKAI Tattoo</footer>');
   document.querySelectorAll('.so').forEach(function(b){b.innerHTML=SOC.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener" aria-label="'+x[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">'+x[2]+'</svg></a>'}).join('')});
@@ -66,137 +66,464 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
   var i=new Image();i.onload=function(){document.documentElement.style.setProperty('--logo',"url('logo.png')");document.documentElement.classList.add('has-logo')};i.src='logo.png';
 })();
 
-});</script>
-<style>
-.w{max-width:560px;margin:0 auto;padding:108px var(--g) 40px}
-.hd{text-align:center}
-h1{font-size:clamp(2.2rem,11vw,3.4rem);line-height:1.05;margin:18px 0 10px}
-.sub{color:var(--dim)}.hd .sub{max-width:34ch;margin:0 auto}
-.tabs{display:flex;gap:26px;margin-bottom:22px}
-.tabs button{background:none;border:0;color:var(--dim);font:400 13px var(--d);padding:0 0 10px;border-bottom:1px solid transparent;cursor:pointer;letter-spacing:.03em}
+});</script><style>
+.w{max-width:600px;margin:0 auto;padding:104px var(--g) 40px}
+.hd{text-align:center;margin-bottom:6px}
+h1{font:400 clamp(2rem,10vw,3rem)/1.05 var(--d);margin:12px 0 6px}
+.sub{color:var(--dim)}
+.h3{font:400 1.15rem var(--d);margin-bottom:10px}
+.card{margin-top:14px}
+.tabs{display:flex;gap:20px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:var(--dim);font:400 12px var(--d);padding:0 0 9px;border-bottom:1px solid transparent;cursor:pointer;letter-spacing:.04em}
 .tabs button.on{color:var(--t);border-color:var(--a1)}
-label{display:block;font-size:13px;color:var(--dim);margin:16px 0 6px}
-input{width:100%;padding:14px;background:var(--bg);border:1px solid var(--line);color:var(--t);font:400 16px var(--b);outline:none;border-radius:12px}
-input:focus{border-color:var(--a1)}
-.btn{display:inline-block;margin-top:22px;padding:15px 28px;border:0;border-radius:99px;background:#2b2c2f;color:var(--t);font:600 12px var(--d);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
-.btn:hover{background:var(--t);color:#000}.btn:disabled{opacity:.5}
+label{display:block;font-size:13px;color:var(--dim);margin:14px 0 6px}
+input,textarea,select{width:100%;padding:14px;background:var(--bg);border:1px solid var(--line);color:var(--t);font:400 16px var(--b);outline:none;border-radius:12px;margin-top:2px}
+textarea{resize:vertical;margin:12px 0 8px}input[type=file]{margin:6px 0;padding:11px;font-size:14px}
+input:focus,textarea:focus{border-color:var(--a1)}
+.btn{display:inline-block;margin-top:16px;padding:14px 24px;border:0;border-radius:99px;background:#2b2c2f;color:var(--t);font:600 12px var(--d);letter-spacing:.06em;cursor:pointer;text-align:center;transition:background .25s,transform .15s}
+.btn:hover{background:var(--t);color:#000}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
 .btn.s{background:var(--a1);color:#fff}.btn.s:hover{background:var(--t);color:#000}
-.msg{margin-top:16px;font-size:14px;color:#f08a7a}.msg.ok{color:#9fd3a8}
-.pf{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.pf h2{font:400 1.2rem var(--d)}.pf p{color:var(--dim);font-size:14px}
-.wait{display:flex;gap:18px;align-items:flex-start}
-.wait p{color:var(--dim)}.wait b{display:block;color:var(--t);font:400 1.1rem var(--d);margin-bottom:6px}
-.course{margin-top:34px}.course h2{font:400 clamp(1.4rem,6vw,2rem)/1.15 var(--d)}
-.bar{height:2px;background:var(--line);margin:14px 0 8px}.bar i{display:block;height:100%;background:var(--a1);transition:width .6s var(--ease)}
-.les{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:16px 0;color:var(--t);font:400 16px var(--b);cursor:pointer}
-.les span{width:24px;height:24px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
-.les.d span{background:var(--a1);border-color:var(--a1);color:#fff}
-.view h2{font:400 clamp(1.4rem,6vw,2rem)/1.15 var(--d);margin-bottom:18px}
-.view .vid{aspect-ratio:16/9;margin-bottom:20px;background:#000;border-radius:14px;overflow:hidden}
-.view iframe,.view video{width:100%;height:100%;border:0}
-.view .txt{white-space:pre-wrap;max-width:62ch}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-</style>
-
-</head>
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.msg{margin-top:12px;font-size:14px;color:#f08a7a}.msg.ok{color:#9fd3a8}
+.stp{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px 0 4px}
+.stp div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--dim);flex:none}
+.stp i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:400 12px var(--d);font-style:normal}
+.stp .on i{border-color:var(--a1);color:#fff;background:var(--a2)}.stp .on{color:var(--t)}
+.stp .dn i{background:var(--a1);border-color:var(--a1);color:#fff}
+.stp b{flex:1;height:1px;background:var(--line);margin-bottom:20px;max-width:48px}
+.rc{padding:12px 14px;border-radius:12px;background:#1d1d20;margin-bottom:18px;font-size:14px}.rc a{color:var(--a1)}
+.hero2{background:linear-gradient(160deg,#241210,var(--card));margin-top:18px}
+.hero2 .top{display:flex;align-items:center;gap:14px}.who{flex:1;min-width:0}.who h2{font:400 1.2rem var(--d);overflow:hidden;text-overflow:ellipsis}.who p{color:var(--dim);font-size:14px}
+.pb{background:var(--a2);color:#fff;padding:2px 8px;border-radius:6px;font:500 11px var(--d);letter-spacing:.06em}
+.gh{background:none;border:1px solid var(--line);color:var(--dim);border-radius:99px;padding:8px 14px;font:500 11px var(--d);cursor:pointer}
+.xp{margin-top:20px}.xpl{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim)}.xpl b{color:var(--t);font:400 1.3rem var(--d)}
+.bar{height:8px;border-radius:4px;background:rgba(233,229,220,.1);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a2),var(--a1));border-radius:4px;transition:width .9s var(--ease)}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.mini div{background:rgba(0,0,0,.3);border-radius:14px;padding:12px 6px;text-align:center}.mini b{display:block;font:400 1.1rem var(--d)}.mini span{font-size:11px;color:var(--dim)}
+.qs{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.qs i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;flex:none;font-style:normal}
+.qs.d i{background:var(--a1);border-color:var(--a1);color:#fff}.qs.d span{color:var(--dim);text-decoration:line-through}.qs span,.qs a{flex:1}.qs a{color:var(--a1)}
+.qs em{font-style:normal;font-size:12px;color:var(--a1);flex:none}
+.cont{display:block;width:100%;text-align:left;margin-top:14px;padding:22px;border:0;border-radius:22px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;cursor:pointer;animation:pulse 2.4s ease-in-out infinite;transition:transform .2s}
+.cont:active{transform:scale(.98)}.cont small{display:block;font:500 11px var(--d);letter-spacing:.14em;text-transform:uppercase;opacity:.8}.cont b{display:block;font:400 1.15rem/1.25 var(--d);margin:8px 0}.cont em{font-style:normal;font-size:13px;opacity:.9}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,58,38,.45)}50%{box-shadow:0 0 0 12px rgba(214,58,38,0)}}
+.ch{display:flex;gap:14px;align-items:center;margin-bottom:8px}.rg{width:64px;height:64px;flex:none}
+.les{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 0;color:var(--t);font:400 15px var(--b);cursor:pointer}
+.les span{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.les.d span{background:var(--a1);border-color:var(--a1);color:#fff}.les em{font-style:normal;font-size:12px;color:var(--dim);flex:none}.les.lk{opacity:.55}
+.tag{font-size:11px;color:var(--a1);margin-left:6px}
+.bg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.b{background:#1d1d20;border-radius:14px;padding:12px 6px;text-align:center;filter:grayscale(1);opacity:.4;transition:all .4s}
+.b.on{filter:none;opacity:1;background:#241210;box-shadow:inset 0 0 0 1px rgba(214,58,38,.5)}
+.b i{display:block;font-size:26px;font-style:normal}.b b{display:block;font:400 11px/1.2 var(--d);margin-top:6px}.b span{display:block;font-size:10px;color:var(--dim);margin-top:4px;line-height:1.3}
+.payb{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px}.payb small{color:var(--dim)}
+.view h3{margin-bottom:14px}.yt{display:block;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:14px 0}.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:transform .5s var(--ease)}.yt:hover img{transform:scale(1.04)}.yt i{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 8px rgba(214,58,38,.25)}.yt i::after{content:'';position:absolute;left:27px;top:20px;border-left:20px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}.yt span{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.7);padding:6px 12px;border-radius:99px;font:500 12px var(--b)}.vid{aspect-ratio:16/9;margin-bottom:18px;background:#000;border-radius:14px;overflow:hidden}.vid iframe,.vid video{width:100%;height:100%;border:0}
+.txt{white-space:pre-wrap;max-width:62ch}
+.hwb{margin-top:22px;padding:18px;border-radius:16px;background:#1d1d20}.hwb h4{font:400 1rem var(--d);margin-bottom:8px}
+.hwi{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border-left:3px solid var(--dim)}.hwi.approved{border-color:#6fbf7c}.hwi.revision{border-color:#e0a030}.hwi p{font-size:14px;color:var(--dim);margin-top:4px}.hwi .fb{color:var(--t)}
+.ai{padding:14px 0;border-top:1px solid var(--line)}.ai span{display:block;font-size:13px;color:var(--dim)}.ai p{margin-top:6px;font-size:14px}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:#1d1d20;border:1px solid var(--a1);border-radius:99px;padding:12px 20px;font-size:14px;z-index:210;opacity:0;transition:all .4s var(--ease);white-space:nowrap;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mdl{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:220;display:grid;place-items:center;padding:20px;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+.mb{background:var(--card);border:1px solid var(--a1);border-radius:26px;padding:34px 26px;text-align:center;max-width:340px;animation:pop .5s var(--ease)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.mb .big{width:96px;height:96px;margin:0 auto 14px;background:var(--a2);color:#f6e9e5;display:grid;place-items:center;font:400 56px/1 'Hiragino Mincho ProN','Yu Mincho',serif;border-radius:6px;transform:rotate(-4deg)}
+.mb h3{font:400 1.4rem var(--d);margin-bottom:6px}.mb p{color:var(--dim)}
+</style></head>
 <body>
 <div class="w">
-  <div class="hd"><span class="seal">学</span>
-  <h1>Academy</h1>
-  <p class="sub">Освітня платформа YYOKAI для майстрів, які тільки починають.</p></div>
-
-  <section class="card" id="auth">
-    <div class="tabs"><button id="tl" class="on" onclick="mode('login')">Вхід</button><button id="tr" onclick="mode('register')">Реєстрація</button></div>
-    <div id="rn" style="display:none"><label for="name">Імʼя та прізвище</label><input id="name" autocomplete="name"></div>
-    <label for="em">Email</label><input id="em" type="email" autocomplete="email">
-    <label for="pw">Пароль</label><input id="pw" type="password" autocomplete="current-password" placeholder="Мінімум 6 символів">
-    <button class="btn s" id="go" onclick="submit()">Увійти</button>
-    <p class="msg" id="msg"></p>
-  </section>
-
-  <section id="app" style="display:none">
-    <div class="card pf"><div><h2 id="pn"></h2><p id="pe"></p></div><button class="btn" style="margin:0" onclick="out()">Вийти</button></div>
-    <div class="card wait" id="wait" style="display:none"><span class="seal">待</span><div><b>Профіль створено</b><p>Майстер перевірить заявку та відкриє доступ до уроків. Ми повідомимо, коли це станеться, а поки можна зайти пізніше.</p></div></div>
-    <div id="cour"></div>
-    <div class="card view" id="view" style="display:none"></div>
-  </section>
+  <div class="hd"><h1 data-en="Cabinet">Кабінет</h1><p class="sub" data-en="Lessons, progress, homework and certificates in one place.">Уроки, прогрес, домашні та сертифікати в одному місці.</p></div>
+  <section id="auth"></section>
+  <section id="app" style="display:none"></section>
 </div>
-
 <script>
 const SB_URL="https://jtilygljejobpljcfqrd.supabase.co";
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aWx5Z2xqZWpvYnBsamNmcXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MjAwNTEsImV4cCI6MjExMTE5NjA1MX0.crPkRj0M5DV8kFbCU6i07P5uK71Oe54IuXfbI57bHeQ";
+window.YY=window.YY||{};YY.t=YY.t||function(u){return u};YY.lang=YY.lang||function(){return"uk"};
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
-let M="login",user=null,courses=[],lessons=[],done=new Set();
+const L=(u,e)=>YY.t(u,e);
+const lk=t=>t.replace(/(https?:\/\/[^\s<]+)/g,u=>{const m=u.replace(/&amp;/g,"&"),id=(typeof ytId==="function")&&ytId(m);return id?'</div>'+ytCard(id,m)+'<div class="txt">':'<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--a1);text-decoration:underline">'+u+'</a>'});
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const CARD="4149609059817330",TG="https://t.me/yyokaitattoo";
+const PLANS=[{"id": "start", "name": "START", "usd": 10, "price": "$10", "per": "/ міс", "per_en": "/ mo", "ua": "Швидкі посібники для самостійного старту.", "en": "Quick guides for a self-driven start."}, {"id": "pro", "name": "PRO", "usd": 30, "price": "$30", "per": "/ міс", "per_en": "/ mo", "ua": "Усе зі START + домашні завдання та перевірка спікером онлайн.", "en": "Everything in START + homework reviewed online by the speaker."}, {"id": "group", "name": "GROUP", "usd": 350, "price": "$350", "per": "8 тижнів", "per_en": "8 weeks", "ua": "Спільний онлайн-курс у групі 10–15 майстрів.", "en": "A shared online course in a cohort of 10–15 artists."}, {"id": "lab", "name": "LAB", "usd": 500, "price": "$500", "per": "2 місяці", "per_en": "2 months", "ua": "Інтенсив з особистим куратором. Без живих моделей.", "en": "Intensive with a personal curator. No live models."}, {"id": "mentor", "name": "MENTOR", "usd": 800, "price": "$800", "per": "3 місяці", "per_en": "3 months", "ua": "Повний курс тату-майстра з особистим наставництвом.", "en": "Full tattoo-artist course with personal mentorship."}];
+const RANKN={start:0,pro:1,group:2,lab:3,mentor:4};
+const RANKS=[{x:0,k:"見",u:"Учень",e:"Apprentice"},{x:150,k:"弟",u:"Послідовник",e:"Disciple"},{x:400,k:"職",u:"Майстер-початківець",e:"Junior artist"},{x:800,k:"匠",u:"Ремісник",e:"Craftsman"},{x:1500,k:"師",u:"Сенсей",e:"Sensei"}];
+const LC="id,course_id,title,position,min_plan,xp,hw_prompt";
+let M="login",user=null,prof=null,isAdm=false,enr=[],certs=[],courses=[],lessons=[],done=new Map(),hw=[],sel=null,cur=null,adminTab="pay",adm={},lastBadges=null;
 
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
-function say(t,ok){const m=$("msg");m.textContent=t;m.className="msg"+(ok?" ok":"")}
-function mode(m){
-  M=m;$("tl").classList.toggle("on",m==="login");$("tr").classList.toggle("on",m==="register");
-  $("rn").style.display=m==="register"?"block":"none";
-  $("go").textContent=m==="register"?"Створити профіль":"Увійти";
-  $("pw").autocomplete=m==="register"?"new-password":"current-password";say("");
+/* ---------- ефекти ---------- */
+function confetti(n){
+  n=n||110;const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200";document.body.appendChild(c);
+  const x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const col=["#d63a26","#e9e5dc","#a82a1a","#f0b44c","#ffffff"];
+  const P=[...Array(n)].map(()=>({x:c.width/2+(Math.random()-.5)*120,y:c.height*.62,vx:(Math.random()-.5)*13,vy:-Math.random()*15-5,s:Math.random()*7+4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[Math.random()*col.length|0]}));
+  let f=0;(function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.42;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});if(++f<130)requestAnimationFrame(t);else c.remove()})();
+  try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
 }
-if(location.hash==="#register")mode("register");
+function toast(h){const t=document.createElement("div");t.className="toast";t.innerHTML=h;document.body.appendChild(t);requestAnimationFrame(()=>t.classList.add("on"));setTimeout(()=>{t.classList.remove("on");setTimeout(()=>t.remove(),400)},3600)}
+function countUp(el,a,b){const d=900,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+function modal(h){const m=document.createElement("div");m.className="mdl";m.innerHTML='<div class="mb">'+h+'<button class="btn s" onclick="this.closest(\'.mdl\').remove()">'+L("Продовжити","Continue")+'</button></div>';document.body.appendChild(m)}
 
+/* ---------- гейміфікація ---------- */
+function rankOf(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r.x)i=j});return i}
+function dayKey(d){const x=new Date(d);return x.getFullYear()+"-"+(x.getMonth()+1)+"-"+x.getDate()}
+function streak(){
+  const s=new Set();done.forEach(v=>s.add(dayKey(v)));hw.forEach(h=>s.add(dayKey(h.created_at)));
+  let d=new Date(),n=0;if(!s.has(dayKey(d)))d.setDate(d.getDate()-1);
+  while(s.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function myPlan(){const a=enr.find(e=>e.status==="active");return a?a.plan:(isAdm?"mentor":(prof&&prof.approved?prof.plan:null))}
+function myRank(){if(isAdm)return 99;const p=myPlan();return p?RANKN[p]:-1}
+function testDone(){try{return !!localStorage.getItem("yy_level")}catch(e){return false}}
+function xpTotal(){
+  let x=20+(testDone()?20:0)+(enr.some(e=>e.status==="active")?30:0);
+  lessons.forEach(l=>{if(done.has(l.id))x+=l.xp||50});
+  hw.forEach(h=>{x+=30;if(h.status==="approved")x+=70});return x}
+const BADGES=[
+ {id:"first",i:"🔥",u:"Перший крок",e:"First step",du:"Пройди перший урок",de:"Finish your first lesson",f:c=>c.n>=1},
+ {id:"five",i:"📚",u:"Розігрів",e:"Warm-up",du:"Пройди 5 уроків",de:"Finish 5 lessons",f:c=>c.n>=5},
+ {id:"all",i:"🏯",u:"Програма пройдена",e:"Program complete",du:"Пройди всі уроки",de:"Finish all lessons",f:c=>c.t>0&&c.n>=c.t},
+ {id:"s3",i:"⚡",u:"Серія 3 дні",e:"3-day streak",du:"Навчайся 3 дні поспіль",de:"Learn 3 days in a row",f:c=>c.s>=3},
+ {id:"s7",i:"🌊",u:"Серія 7 днів",e:"7-day streak",du:"Навчайся 7 днів поспіль",de:"Learn 7 days in a row",f:c=>c.s>=7},
+ {id:"hw",i:"✍️",u:"Перша домашка",e:"First homework",du:"Здай домашнє завдання",de:"Submit homework",f:c=>c.h>=1},
+ {id:"ok",i:"🎯",u:"Схвалено майстром",e:"Approved by the master",du:"Отримай схвалення домашки",de:"Get homework approved",f:c=>c.a>=1},
+ {id:"rank",i:"🥋",u:"Новий ступінь",e:"New rank",du:"Досягни ступеня «Послідовник»",de:"Reach rank “Disciple”",f:c=>c.r>=1},
+ {id:"cert",i:"🎓",u:"Сертифікат",e:"Certified",du:"Отримай сертифікат",de:"Earn a certificate",f:c=>c.c>=1}];
+function ctx(){return{n:lessons.filter(l=>done.has(l.id)).length,t:lessons.length,s:streak(),h:hw.length,a:hw.filter(h=>h.status==="approved").length,r:rankOf(xpTotal()),c:certs.length}}
+function earned(){const c=ctx();return BADGES.filter(b=>b.f(c)).map(b=>b.id)}
+
+/* ---------- крок-індикатор ---------- */
+function steps(active){
+  const S=[["1",L("Тест","Test")],["2",L("Профіль","Profile")],["3",L("Тариф","Plan")],["4",L("Навчання","Learn")]];
+  return '<div class="stp">'+S.map((s,i)=>'<div class="'+(i<active?"dn":i===active?"on":"")+'"><i>'+(i<active?"✓":s[0])+'</i><span>'+s[1]+'</span></div>').join("<b></b>")+'</div>'}
+
+/* ---------- вхід / реєстрація ---------- */
+function authUI(){
+  let lv=null,pl=null;try{lv=localStorage.getItem("yy_level");pl=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
+  const P=PLANS.find(p=>p.id===pl);
+  $("auth").innerHTML=steps(testDone()?1:0)+
+  '<div class="card">'+
+  (P?'<p class="rc">'+L("Твій вибір","Your choice")+': <b>'+P.name+' · '+P.price+'</b>'+(lv?' · '+L("рівень","level")+' '+lv:'')+'</p>':'<p class="rc"><a href="level-test.html">'+L("Пройди тест рівня за 2 хвилини","Take the 2-minute level test")+' →</a></p>')+
+  '<div class="tabs"><button id="tl" class="'+(M==="login"?"on":"")+'" onclick="mode(\'login\')">'+L("Вхід","Sign in")+'</button><button id="tr" class="'+(M==="register"?"on":"")+'" onclick="mode(\'register\')">'+L("Реєстрація","Register")+'</button></div>'+
+  (M==="register"?'<label for="name">'+L("Імʼя та прізвище","Full name")+'</label><input id="name" autocomplete="name">':'')+
+  '<label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">'+L("Пароль","Password")+'</label><input id="pw" type="password" autocomplete="'+(M==="register"?"new-password":"current-password")+'" placeholder="'+L("Мінімум 6 символів","At least 6 characters")+'">'+
+  '<button class="btn s" id="go" onclick="submit()">'+(M==="register"?L("Створити профіль","Create profile"):L("Увійти","Sign in"))+'</button><p class="msg" id="msg"></p>'+
+  (M==="register"?'<p class="sub" style="font-size:13px;margin-top:14px">'+L("Після реєстрації прийде лист: підтверди email і поверніся сюди, щоб увійти.","After registering you will get an email: confirm it and come back here to sign in.")+'</p>':'')+'</div>'}
+function mode(m){M=m;authUI();if(typeof say==="function")say("")}
+function say(t,ok){const m=$("msg");if(!m)return;m.textContent=t;m.className="msg"+(ok?" ok":"")}
 async function submit(){
-  const email=$("em").value.trim(),password=$("pw").value,name=$("name").value.trim();
-  if(!email||password.length<6)return say("Введи email і пароль (мінімум 6 символів).");
+  const email=$("em").value.trim(),password=$("pw").value,name=$("name")?$("name").value.trim():"";
+  if(!email||password.length<6)return say(L("Введи email і пароль (мінімум 6 символів).","Enter email and password (at least 6 characters)."));
   $("go").disabled=true;
   if(M==="register"){
-    if(name.length<2){$("go").disabled=false;return say("Вкажи імʼя та прізвище.")}
-    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:location.origin+location.pathname}});
+    if(name.length<2){$("go").disabled=false;return say(L("Вкажи імʼя та прізвище.","Enter your full name."))}
+    let lv="";try{lv=localStorage.getItem("yy_level")||""}catch(e){}
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,level:lv},emailRedirectTo:location.origin+location.pathname}});
     $("go").disabled=false;
-    if(error)return say(error.message.includes("registered")?"Цей email уже зареєстровано. Увійди.":"Не вдалося створити профіль: "+error.message);
-    if(!data.session)return say("Перевір пошту: ми надіслали лист для підтвердження email.",true);
+    if(error)return say(error.message.includes("registered")?L("Цей email уже зареєстровано. Увійди.","This email is already registered. Sign in."):L("Не вдалося створити профіль: ","Could not create profile: ")+error.message);
+    if(!data.session)return say(L("Перевір пошту: ми надіслали лист для підтвердження email.","Check your inbox: we sent a confirmation email."),true);
   }else{
     const {error}=await sb.auth.signInWithPassword({email,password});
     $("go").disabled=false;
-    if(error)return say(error.message.includes("confirm")?"Підтверди email за листом, який ми надіслали.":"Невірний email або пароль.");
+    if(error)return say(error.message.includes("confirm")?L("Підтверди email за листом, який ми надіслали.","Confirm your email using the message we sent."):L("Невірний email або пароль.","Wrong email or password."));
   }
   boot();
 }
 async function out(){await sb.auth.signOut();location.reload()}
 
+/* ---------- завантаження ---------- */
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){$("auth").style.display="block";$("app").style.display="none";return}
+  if(!session){$("auth").style.display="block";$("app").style.display="none";authUI();return}
   user=session.user;$("auth").style.display="none";$("app").style.display="block";
-  const {data:p}=await sb.from("profiles").select("*").eq("id",user.id).maybeSingle();
-  $("pn").textContent=(p&&p.full_name)||user.email;$("pe").textContent=user.email;
-  if(!p||!p.approved){$("wait").style.display="flex";$("cour").innerHTML="";return}
-  $("wait").style.display="none";load();
+  $("app").innerHTML='<div class="card"><p class="sub">'+L("Завантаження…","Loading…")+'</p></div>';
+  const r=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).maybeSingle(),sb.rpc("is_admin"),
+    sb.from("enrollments").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("certificates").select("*").eq("user_id",user.id),
+    sb.from("courses").select("*").order("position"),sb.from("lessons").select(LC).order("position"),sb.from("progress").select("lesson_id,done_at").eq("user_id",user.id),
+    sb.from("homework").select("*").eq("user_id",user.id).order("created_at",{ascending:false})]);
+  prof=r[0].data;isAdm=r[1].data===true;enr=r[2].data||[];certs=r[3].data||[];courses=r[4].data||[];lessons=r[5].data||[];
+  done=new Map((r[6].data||[]).map(x=>[x.lesson_id,x.done_at]));hw=r[7].data||[];
+  lastBadges=earned();render();
 }
-async function load(){
-  const r=await Promise.all([sb.from("courses").select("*").order("position"),sb.from("lessons").select("*").order("position"),sb.from("progress").select("lesson_id")]);
-  const er=r.find(x=>x.error);if(er){$("cour").innerHTML=`<p class="msg">Не вдалося завантажити уроки: ${esc(er.error.message)}</p>`;return}
-  courses=r[0].data;lessons=r[1].data;done=new Set(r[2].data.map(x=>x.lesson_id));render();
-}
+
+/* ---------- головний екран ---------- */
+function ring(p){const R=26,C=2*Math.PI*R;return '<svg class="rg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--a1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" fill="#e9e5dc" font-family="Unbounded">'+Math.round(p*100)+'%</text></svg>'}
 function render(){
-  $("cour").innerHTML=courses.length?courses.map(c=>{
-    const ls=lessons.filter(l=>l.course_id===c.id),n=ls.filter(l=>done.has(l.id)).length;
-    return `<div class="course"><h2>${esc(c.title)}</h2><p class="sub">${esc(c.description||"")}</p>
-      <div class="bar"><i style="width:${ls.length?Math.round(n/ls.length*100):0}%"></i></div><p class="sub" style="font-size:13px;margin-bottom:6px">Пройдено ${n} з ${ls.length}</p>
-      ${ls.map(l=>`<button class="les ${done.has(l.id)?"d":""}" onclick="openL('${l.id}')"><span>${done.has(l.id)?"✓":""}</span>${esc(l.title)}</button>`).join("")}</div>`;
-  }).join(""):`<div class="card"><p class="sub">Уроки з’являться тут найближчим часом.</p></div>`;
+  if(!user)return;
+  const xp=xpTotal(),ri=rankOf(xp),R=RANKS[ri],N=RANKS[ri+1],pr=N?(xp-R.x)/(N.x-R.x):1,st=streak(),plan=myPlan(),act=enr.find(e=>e.status==="active"),pend=enr.find(e=>e.status==="pending");
+  const total=lessons.length,nd=lessons.filter(l=>done.has(l.id)).length;
+  let h='';
+  // hero
+  h+='<div class="card hero2"><div class="top"><span class="seal">'+R.k+'</span><div class="who"><h2>'+esc((prof&&prof.full_name)||user.email)+'</h2><p>'+L(R.u,R.e)+(plan?' · <b class="pb">'+plan.toUpperCase()+'</b>':'')+'</p></div><button class="gh" onclick="out()">'+L("Вийти","Sign out")+'</button></div>'+
+   '<div class="xp"><div class="xpl"><span><b id="xpn">'+xp+'</b> XP</span><span>'+(N?L("до ступеня «","to rank “")+L(N.u,N.e)+"»: "+(N.x-xp):L("максимальний ступінь","max rank"))+'</span></div><div class="bar"><i style="width:'+Math.round(pr*100)+'%"></i></div></div>'+
+   '<div class="mini"><div><b>'+(st?"🔥 "+st:"—")+'</b><span>'+L("днів поспіль","day streak")+'</span></div><div><b>'+nd+'/'+total+'</b><span>'+L("уроків","lessons")+'</span></div><div><b>'+earned().length+'/'+BADGES.length+'</b><span>'+L("досягнень","badges")+'</span></div></div></div>';
+  // статус оплати / вибір тарифу
+  if(!act&&!isAdm){
+    if(pend){const p=PLANS.find(x=>x.id===pend.plan);
+      h+=steps(2)+'<div class="card"><h3 class="h3">⏳ '+L("Оплату перевіряє майстер","Payment is being checked")+'</h3><p class="sub">'+L("Тариф","Plan")+' <b>'+(p?p.name:"")+'</b>. '+L("Зазвичай підтверджуємо протягом доби. Ти отримаєш доступ автоматично, просто онови сторінку.","We usually confirm within a day. Access opens automatically, just refresh this page.")+'</p><div class="row"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати майстру","Message the master")+'</a><button class="btn" onclick="boot()">'+L("Оновити","Refresh")+'</button></div></div>'}
+    else h+=planPick()}
+  // квести
+  if(!(testDone()&&act&&nd>0&&(hw.length>0||myRank()<1))){
+    const Q=[[true,L("Створити профіль","Create profile"),20],[testDone(),L("Пройти тест рівня","Take the level test"),20,"level-test.html"],[!!act||isAdm,L("Обрати тариф і оплатити","Choose a plan and pay"),30],[nd>0,L("Пройти перший урок","Finish the first lesson"),50]];
+    if(myRank()>=1)Q.push([hw.length>0,L("Здати першу домашку","Submit first homework"),30]);
+    h+='<div class="card"><h3 class="h3">'+L("Твої перші кроки","Your first steps")+'</h3>'+Q.map(q=>'<div class="qs '+(q[0]?"d":"")+'"><i>'+(q[0]?"✓":"")+'</i>'+(q[3]&&!q[0]?'<a href="'+q[3]+'">'+q[1]+'</a>':'<span>'+q[1]+'</span>')+'<em>+'+q[2]+' XP</em></div>').join("")+'</div>'}
+  // продовжити
+  const nxt=lessons.find(l=>!done.has(l.id)&&myRank()>=RANKN[l.min_plan]);
+  if(nxt)h+='<button class="cont" onclick="openL(\''+nxt.id+'\')"><small>'+L("Продовжити навчання","Continue learning")+'</small><b>'+esc(nxt.title)+'</b><em>+'+(nxt.xp||50)+' XP →</em></button>';
+  else if(total&&nd===total)h+='<div class="card" style="text-align:center"><div style="font-size:42px">🏯</div><h3 class="h3">'+L("Усі уроки пройдено!","All lessons done!")+'</h3><p class="sub">'+L("Напиши майстру про сертифікат.","Message the master about your certificate.")+'</p></div>';
+  h+='<div id="view"></div>';
+  // курси
+  if(courses.length){
+    h+=courses.map(c=>{const ls=lessons.filter(l=>l.course_id===c.id),n=ls.filter(l=>done.has(l.id)).length;
+      return '<div class="card course"><div class="ch">'+ring(ls.length?n/ls.length:0)+'<div><h3 class="h3">'+esc(c.title)+'</h3><p class="sub" style="font-size:14px">'+esc(c.description||"")+'</p></div></div>'+
+       ls.map(l=>{const lock=myRank()<RANKN[l.min_plan],d=done.has(l.id);
+        return '<button class="les '+(d?"d":"")+(lock?" lk":"")+'" onclick="openL(\''+l.id+'\')"><span>'+(d?"✓":lock?"🔒":"")+'</span><div style="flex:1">'+esc(l.title)+(l.hw_prompt?' <small class="tag">✍ '+L("домашка","homework")+'</small>':"")+'</div><em>'+(lock?l.min_plan.toUpperCase():"+"+(l.xp||50))+'</em></button>'}).join("")+'</div>'}).join("")}
+  else if(act||isAdm)h+='<div class="card"><p class="sub">'+L("Уроки зʼявляться тут найближчим часом.","Lessons will appear here soon.")+'</p></div>';
+  // досягнення
+  const E=earned();
+  h+='<div class="card"><h3 class="h3">'+L("Досягнення","Achievements")+'</h3><div class="bg">'+BADGES.map(b=>'<div class="b '+(E.includes(b.id)?"on":"")+'" title="'+esc(L(b.du,b.de))+'"><i>'+b.i+'</i><b>'+L(b.u,b.e)+'</b><span>'+L(b.du,b.de)+'</span></div>').join("")+'</div></div>';
+  // сертифікати
+  if(certs.length)h+='<div class="card"><h3 class="h3">🎓 '+L("Мої сертифікати","My certificates")+'</h3>'+certs.map(c=>'<a class="les" href="certificate.html?c='+encodeURIComponent(c.code)+'"><span>✓</span>'+esc(c.code)+(c.revoked?" ("+L("відкликано","revoked")+")":"")+'</a>').join("")+'</div>';
+  // допомога
+  h+='<div class="card" style="text-align:center"><p class="sub">'+L("Є питання? Майстер на звʼязку.","Questions? The master is here.")+'</p><a class="btn" href="'+TG+'" target="_blank" rel="noopener">Telegram</a></div>';
+  if(isAdm)h+='<div id="adm"></div>';
+  $("app").innerHTML=h;
+  if(cur)openL(cur,true);
+  if(isAdm)renderAdmin();
 }
-function emb(u){
-  const m=String(u).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
-  return m?`<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls playsinline></video>`;
+function planPick(){
+  let rec=null;try{rec=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
+  if(!sel&&rec&&PLANS.find(p=>p.id===rec))sel=rec;
+  const P=PLANS.find(p=>p.id===sel);
+  return steps(2)+'<div class="card"><h3 class="h3">'+L("Обери тариф","Choose a plan")+'</h3><p class="sub" style="font-size:14px">'+L("Не впевнений? ","Not sure? ")+'<a href="level-test.html" style="color:var(--a1)">'+L("Пройди тест рівня","Take the level test")+'</a> · <a href="school.html#plans" style="color:var(--a1)">'+L("порівняти тарифи","compare plans")+'</a></p>'+
+   PLANS.map(p=>'<button class="les '+(sel===p.id?"d":"")+'" onclick="choose(\''+p.id+'\')" style="align-items:flex-start"><span>'+(sel===p.id?"✓":"")+'</span><div><b style="font:400 1rem var(--d)">'+p.name+' · '+p.price+' <small style="color:var(--dim)">'+L(p.per,p.per_en)+'</small></b><div class="sub" style="font-size:14px">'+L(p.ua,p.en)+'</div></div></button>').join("")+
+   (P?'<div class="payb"><p>'+L("До сплати","To pay")+': <b>'+P.price+'</b> <small>('+L("у гривні за курсом на день оплати, точну суму підтвердить майстер у Telegram","in UAH at the day’s rate, the master confirms the exact amount in Telegram")+')</small></p><p style="margin-top:10px">'+L("Картка для переказу","Card for transfer")+':</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+CARD+'\');this.textContent=\''+L("Скопійовано ✓","Copied ✓")+'\'">4149 6090 5981 7330 · '+L("копіювати","copy")+'</button><p class="sub" style="font-size:13px;margin-top:10px">'+L("У призначенні платежу вкажи імʼя та тариф ","Put your name and the plan in the payment note: ")+P.name+'.</p><button class="btn s" id="paid" onclick="paid()">'+L("Я оплатив","I paid")+'</button><p class="msg" id="pm"></p></div>':'<p class="sub" style="margin-top:14px">'+L("Обери тариф, і зʼявляться реквізити.","Pick a plan to see payment details.")+'</p>')+'</div>'}
+function choose(id){sel=id;try{localStorage.setItem("yy_pick",id)}catch(e){}render()}
+async function paid(){
+  const p=PLANS.find(x=>x.id===sel);if(!p)return;$("paid").disabled=true;
+  const {error}=await sb.from("enrollments").insert({user_id:user.id,plan:p.id,price_usd:p.usd});
+  if(error){$("paid").disabled=false;$("pm").textContent=L("Не вдалося надіслати: ","Could not send: ")+error.message;return}
+  confetti(60);boot();
 }
-function openL(id){
-  const l=lessons.find(x=>x.id===id);if(!l)return;
-  const d=done.has(id),v=$("view");
-  v.innerHTML=`<h2>${esc(l.title)}</h2>${l.video_url?`<div class="vid">${emb(l.video_url)}</div>`:""}<div class="txt">${esc(l.body||"")}</div>
-    <div class="row"><button class="btn ${d?"":"s"}" onclick="mark('${id}')">${d?"Пройдено ✓ (зняти відмітку)":"Позначити пройденим"}</button><button class="btn" onclick="$('view').style.display='none'">Закрити</button></div>`;
-  v.style.display="block";v.scrollIntoView({behavior:"smooth"});
+
+/* ---------- урок ---------- */
+async function openL(id,keep){
+  const l=lessons.find(x=>x.id===id);if(!l)return;cur=id;
+  const v=$("view");if(!v)return;
+  const lock=myRank()<RANKN[l.min_plan];
+  if(lock){v.innerHTML='<div class="card"><h3 class="h3">🔒 '+esc(l.title)+'</h3><p class="sub">'+L("Цей урок відкривається з тарифом ","This lesson unlocks with the plan ")+'<b>'+l.min_plan.toUpperCase()+'</b>.</p><div class="row"><a class="btn s" href="school.html#plans">'+L("Дивитись тарифи","See plans")+'</a><button class="btn" onclick="cur=null;$(\'view\').innerHTML=\'\'">'+L("Закрити","Close")+'</button></div></div>';if(!keep)v.scrollIntoView({behavior:"smooth"});return}
+  const {data}=await sb.rpc("lesson_body",{p_id:id});const b=(data&&data[0])||{};
+  const d=done.has(id),mine=hw.filter(h=>h.lesson_id===id),canHw=l.hw_prompt&&myRank()>=1;
+  let h='<div class="card view"><h3 class="h3" style="font-size:1.4rem">'+esc(l.title)+'</h3>'+(b.video_url?'<div class="vid">'+emb(b.video_url)+'</div>':'')+'<div class="txt">'+lk(esc(b.body||""))+'</div>';
+  if(l.hw_prompt){
+    h+='<div class="hwb"><h4>✍ '+L("Домашнє завдання","Homework")+'</h4><p>'+esc(l.hw_prompt)+'</p>';
+    if(mine.length)h+=mine.map(x=>'<div class="hwi '+x.status+'"><b>'+({submitted:L("На перевірці","In review"),approved:L("Схвалено ✓","Approved ✓"),revision:L("На доопрацювання","Needs revision")}[x.status])+'</b>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.feedback?'<p class="fb">💬 '+esc(x.feedback)+'</p>':'')+'</div>').join("");
+    if(canHw&&!(mine[0]&&mine[0].status==="approved")){
+      h+='<textarea id="hwt" rows="3" placeholder="'+L("Твоя відповідь або коментар","Your answer or comment")+'"></textarea><input id="hwf" type="file" accept="image/*,video/*" multiple><p class="sub" style="font-size:12px">'+L("До 3 файлів, фото або відео до 50 МБ","Up to 3 files, photos or videos up to 50 MB")+'</p><button class="btn s" id="hws" onclick="sendHw(\''+id+'\')">'+L("Здати домашку (+30 XP)","Submit homework (+30 XP)")+'</button><p class="msg" id="hwm"></p>'}
+    else if(!canHw)h+='<p class="sub">'+L("Перевірка домашніх відкривається з тарифом PRO і вище. ","Homework review unlocks with PRO and above. ")+'<a href="school.html#plans" style="color:var(--a1)">'+L("Тарифи","Plans")+'</a></p>';
+    h+='</div>'}
+  h+='<div class="row"><button class="btn '+(d?"":"s")+'" onclick="mark(\''+id+'\')">'+(d?L("Пройдено ✓ (зняти)","Done ✓ (undo)"):L("Завершити урок +","Complete lesson +")+(l.xp||50)+" XP")+'</button><button class="btn" onclick="cur=null;$(\'view\').innerHTML=\'\'">'+L("Закрити","Close")+'</button></div></div>';
+  v.innerHTML=h;if(!keep)v.scrollIntoView({behavior:"smooth"});
+}
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:null}
+function ytCard(id,url){return '<a class="yt" href="'+esc(url)+'" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><i></i><span>'+L("Дивитись на YouTube","Watch on YouTube")+'</span></a>'}
+function emb(u){const id=ytId(u);return id?ytCard(id,u):'<video src="'+esc(u)+'" controls playsinline></video>'}
+function celebrate(before,xp0){
+  const xp1=xpTotal(),r0=rankOf(xp0),r1=rankOf(xp1),now=earned(),nb=now.filter(x=>!before.includes(x));
+  lastBadges=now;
+  if(xp1>xp0){toast('⚡ <b>+'+(xp1-xp0)+' XP</b>')}
+  if(r1>r0){confetti(220);setTimeout(()=>modal('<div class="big">'+RANKS[r1].k+'</div><h3>'+L("Новий ступінь!","New rank!")+'</h3><p>'+L(RANKS[r1].u,RANKS[r1].e)+'</p>'),500)}
+  else if(xp1>xp0||nb.length)confetti(90);
+  nb.forEach((id,i)=>{const b=BADGES.find(x=>x.id===id);setTimeout(()=>toast(b.i+' <b>'+L(b.u,b.e)+'</b>'),900+i*1200)});
 }
 async function mark(id){
+  const l=lessons.find(x=>x.id===id),before=earned(),xp0=xpTotal();
   const r=done.has(id)?await sb.from("progress").delete().eq("lesson_id",id).eq("user_id",user.id):await sb.from("progress").insert({user_id:user.id,lesson_id:id});
-  if(r.error)return alert("Не вдалося зберегти: "+r.error.message);
-  done.has(id)?done.delete(id):done.add(id);render();openL(id);
+  if(r.error)return alert(L("Не вдалося зберегти: ","Could not save: ")+r.error.message);
+  if(done.has(id))done.delete(id);else done.set(id,new Date().toISOString());
+  render();celebrate(before,xp0);
 }
+async function sendHw(lid){
+  const t=$("hwt").value.trim(),fs=[...$("hwf").files].slice(0,3),m=$("hwm");
+  if(!t&&!fs.length){m.textContent=L("Додай текст або файл.","Add text or a file.");return}
+  $("hws").disabled=true;m.textContent=L("Завантажую…","Uploading…");
+  const paths=[];
+  for(const f of fs){
+    if(f.size>52428800){m.textContent=L("Файл більший за 50 МБ.","File is larger than 50 MB.");$("hws").disabled=false;return}
+    const p=user.id+"/"+Date.now()+"-"+f.name.replace(/[^\w.-]/g,"_");
+    const u=await sb.storage.from("hw").upload(p,f);if(u.error){m.textContent=u.error.message;$("hws").disabled=false;return}paths.push(p)}
+  const before=earned(),xp0=xpTotal();
+  const {data,error}=await sb.from("homework").insert({user_id:user.id,lesson_id:lid,text:t,files:paths}).select().single();
+  if(error){m.textContent=error.message;$("hws").disabled=false;return}
+  hw.unshift(data);render();celebrate(before,xp0);
+}
+
+/* ---------- адмін ---------- */
+async function loadAdmin(){
+  const r=await Promise.all([sb.from("enrollments").select("*").order("created_at",{ascending:false}).limit(100),sb.from("homework").select("*").order("created_at",{ascending:false}).limit(100),sb.from("profiles").select("id,full_name,email,plan,level,approved,created_at").order("created_at",{ascending:false}).limit(200)]);
+  adm.enr=r[0].data||[];adm.hw=r[1].data||[];adm.pf=r[2].data||[];adm.pm=new Map(adm.pf.map(p=>[p.id,p]));
+  for(const h of adm.hw){h.urls=[];for(const f of(h.files||[])){const s=await sb.storage.from("hw").createSignedUrl(f,3600);if(s.data)h.urls.push(s.data.signedUrl)}}
+}
+async function renderAdmin(){
+  const el=$("adm");if(!el)return;
+  if(!adm.pf){el.innerHTML='<div class="card"><p class="sub">Admin…</p></div>';await loadAdmin()}
+  const nm=id=>{const p=adm.pm.get(id);return p?esc((p.full_name||"")+" · "+(p.email||"")):id};
+  const pe=adm.enr.filter(e=>e.status==="pending"),ph=adm.hw.filter(h=>h.status==="submitted");
+  const tabs=[["pay","💳 "+L("Оплати","Payments")+(pe.length?" ("+pe.length+")":"")],["hw","✍ "+L("Домашні","Homework")+(ph.length?" ("+ph.length+")":"")],["cert","🎓 "+L("Сертифікат","Certificate")],["st",L("Учні","Students")]];
+  let h='<div class="card adm"><h3 class="h3">⚙ '+L("Панель майстра","Master panel")+'</h3><div class="tabs">'+tabs.map(t=>'<button class="'+(adminTab===t[0]?"on":"")+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>').join("")+'</div>';
+  if(adminTab==="pay")h+=(adm.enr.length?adm.enr.map(e=>'<div class="ai"><b>'+nm(e.user_id)+'</b><span>'+e.plan.toUpperCase()+' · $'+e.price_usd+' · '+e.status+' · '+new Date(e.created_at).toLocaleDateString()+'</span>'+(e.status==="pending"?'<div class="row"><button class="btn s" onclick="enrSet(\''+e.id+'\',\'active\',\''+e.plan+'\')">'+L("Підтвердити","Approve")+'</button><button class="btn" onclick="enrSet(\''+e.id+'\',\'cancelled\')">'+L("Відхилити","Reject")+'</button></div>':'')+'</div>').join(""):'<p class="sub">—</p>');
+  if(adminTab==="hw")h+=(adm.hw.length?adm.hw.map(x=>{const l=lessons.find(q=>q.id===x.lesson_id);return '<div class="ai"><b>'+nm(x.user_id)+'</b><span>'+esc(l?l.title:"")+' · '+x.status+'</span>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.urls||[]).map(u=>/\.(mp4|mov|webm)/i.test(u)?'<video src="'+u+'" controls playsinline style="width:100%;border-radius:12px;margin-top:8px"></video>':'<img src="'+u+'" style="width:100%;border-radius:12px;margin-top:8px">').join("")+
+    '<textarea id="fb'+x.id+'" rows="2" placeholder="'+L("Відгук","Feedback")+'">'+esc(x.feedback||"")+'</textarea><div class="row"><button class="btn s" onclick="hwSet(\''+x.id+'\',\'approved\')">'+L("Схвалити","Approve")+'</button><button class="btn" onclick="hwSet(\''+x.id+'\',\'revision\')">'+L("На доопрацювання","Revision")+'</button></div></div>'}).join(""):'<p class="sub">—</p>');
+  if(adminTab==="cert")h+='<label>Email</label><input id="ce" type="email"><label>'+L("Тариф","Plan")+'</label><select id="cp">'+["pro","group","lab","mentor"].map(p=>'<option value="'+p+'">'+p.toUpperCase()+'</option>').join("")+'</select><button class="btn s" onclick="issue()">'+L("Видати сертифікат","Issue certificate")+'</button><p class="msg ok" id="cm"></p>';
+  if(adminTab==="st")h+=adm.pf.map(p=>'<div class="ai"><b>'+esc(p.full_name||"")+'</b><span>'+esc(p.email||"")+' · '+(p.plan||"—")+' · '+L("рівень","level")+' '+(p.level||"—")+'</span></div>').join("");
+  el.innerHTML=h+'</div>';
+}
+async function enrSet(id,st,plan){
+  const upd={status:st};if(st==="active"){const d=new Date();d.setDate(d.getDate()+(plan==="start"||plan==="pro"?31:150));upd.access_until=d.toISOString().slice(0,10)}
+  const {error}=await sb.from("enrollments").update(upd).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin();
+}
+async function hwSet(id,st){
+  const fb=$("fb"+id).value.trim();
+  const {error}=await sb.from("homework").update({status:st,feedback:fb,reviewed_at:new Date().toISOString()}).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin();
+}
+async function issue(){
+  const {data,error}=await sb.rpc("admin_issue_certificate",{p_email:$("ce").value.trim(),p_plan:$("cp").value});
+  $("cm").textContent=error?error.message:L("Код: ","Code: ")+data;
+}
+window.addEventListener("yylang",()=>{user?render():authUI()});
 boot();
+
 </script>
-</body>
-</html>
+<script>/*i18n-inline*/
+/* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
+   Українська = оригінал у HTML. Англійська = словник нижче + атрибути data-en / data-en-ph / data-en-html. */
+(function(){
+var D={
+"Меню":"Menu","Головна":"Home","Про майстра":"About","Портфоліо":"Portfolio","Ціни":"Prices","Вільні ескізи":"Flash designs",
+"Academy":"Academy","Школа":"School","Функції":"Tools","Запис на сеанс":"Book a session","Контакти":"Contacts","Записатися":"Book now",
+"YYOKAI Tattoo, Львів":"YYOKAI Tattoo, Lviv","Вітаю":"Welcome",
+"Тут можна переглянути роботи, обрати вільний час і записатися на сеанс. Разом створимо тату, яке буде саме вашим.":"Browse the work, pick a free time and book a session. Together we'll create a tattoo that is truly yours.",
+"Стиль":"Style","Японська графіка":"Japanese graphic","Fine-line":"Fine-line","Мінімалізм":"Minimalism","Персонажі: оні, кіцуне, юрей":"Characters: oni, kitsune, yurei","Соцмережі":"Social",
+"Біографія":"Bio","Шість років у тату: від окремих ескізів до великих сюжетних композицій. Кожна робота будується навколо персонажа, оні, кіцуне чи юрея, і переосмислена у власній графічній мові.":"Six years in tattooing: from single sketches to large narrative compositions. Every piece is built around a character — oni, kitsune or yurei — reinterpreted in my own graphic language.",
+"Років досвіду":"Years of experience","Основних напрямів":"Core styles","Передоплата, грн":"Deposit, UAH","послуги":"services","Що я":"What I","роблю":"do",
+"Татуювання":"Tattooing","Японська графіка та fine-line. Від ідеї й ескізу до готової роботи.":"Japanese graphic and fine-line. From idea and sketch to the finished piece.",
+"Готові роботи, які можна забронювати без довгого узгодження.":"Ready-made designs you can reserve without long discussion.",
+"Навчання":"Education","YYOKAI Academy: онлайн-платформа з уроками для майстрів, які тільки починають.":"YYOKAI Academy: an online platform with lessons for artists just starting out.",
+"Львів, студія Timeline":"Lviv, Timeline studio","вул. Стрийська, 108, ЖК Національний.":"108 Stryiska St., Natsionalnyi residential complex.",
+"вартість":"pricing","Ціна":"Price","за послугу":"per service","Залежить від розміру, деталізації та часу сеансу.":"Depends on size, detail and session length.",
+"Мінімальна":"Minimum","невеликі роботи, ескізи, доповнення":"small pieces, sketches, add-ons","грн":"UAH","Середня":"Medium","деталізовані роботи середнього розміру":"detailed mid-size pieces",
+"Цілий день":"Full day","великі композиції, повний сеанс":"large compositions, full session",
+"Передоплата 500 грн":"Deposit 500 UAH","повністю зараховується у вартість сеансу. Це не окрема плата.":"is fully credited toward the session price. It is not a separate fee.",
+"портфоліо":"portfolio","картці загоєння":"healing card","Студія Timeline, Львів":"Timeline studio, Lviv","Мої":"My","роботи":"work","Переглянь свіжі роботи та ескізи. Новинки першими з’являються в Instagram.":"See fresh work and sketches. New pieces appear on Instagram first.",
+"Більше робіт":"More work",
+"Освітня платформа для тих, хто входить у професію. Створи профіль, відкрий уроки та стеж за власним прогресом. Доступ до матеріалів відкриває майстер після підтвердження.":"An education platform for those entering the profession. Create a profile, open lessons and track your progress. Access is granted by the master after confirmation.",
+"Створити профіль":"Create profile","Увійти":"Sign in","функції":"tools","Корисні":"Useful","інструменти":"tools",
+"Власний надпис":"Custom lettering","Конструктор у японській графіці":"Builder in Japanese graphic style","для клієнтів":"for clients",
+"Картка загоєння":"Healing card","Догляд за свіжим тату крок за кроком":"Fresh tattoo aftercare step by step",
+"Створити стенсіл":"Make a stencil","Фото в чистий контур без Photoshop":"Photo to clean outline, no Photoshop","для майстрів":"for artists",
+"Game YYOKAI":"Game YYOKAI","Гра з бонусами для клієнтів":"A game with bonuses for clients","Game: INKAI":"Game: INKAI","Знищуй йокаїв, набирай бали":"Destroy yokai, score points","приз: тату до 7000 грн":"prize: a tattoo up to 7000 UAH",
+"питання":"questions","Що вам":"What you","потрібно знати":"need to know","Як записатися на сеанс?":"How do I book a session?",
+"Відкрий":"Open the","сторінку запису":"booking page",
+", обери дату й час у календарі, залиш імʼя, телефон та ідею. Фото-референси можна додати до трьох. Майстер підтвердить запис після передоплати.":", pick a date and time in the calendar, leave your name, phone and idea. You can add up to three reference photos. The master confirms after the deposit.",
+"Навіщо передоплата?":"Why a deposit?","Вона закріплює за тобою дату й час. Передоплата 500 грн повністю зараховується у вартість сеансу. Реквізити зʼявляться одразу після заявки.":"It reserves your date and time. The 500 UAH deposit is fully credited toward the session price. Payment details appear right after you submit.",
+"Як доглядати за тату після сеансу?":"How do I care for the tattoo after the session?","Покрокова інструкція є в":"A step-by-step guide is in the",
+"Чи проводите навчання для майстрів?":"Do you teach artists?","Так, на платформі":"Yes, on the platform",
+"контакти":"contacts","Запис":"Booking","на сеанс":"a session","Обери дату та час у календарі":"Pick a date and time in the calendar","Опиши ідею й додай фото":"Describe your idea and add photos","Внеси передоплату 500 грн та отримай підтвердження":"Pay the 500 UAH deposit and get confirmation",
+"студія":"studio","Де":"Where to","знайти":"find","Студія Timeline":"Timeline studio","Львів, вул. Стрийська, 108, ЖК Національний":"Lviv, 108 Stryiska St., Natsionalnyi complex",
+"Кабінет Academy":"Academy cabinet","Нагору":"Back to top","Назад":"Back","Далі":"Next",
+"Карта: Львів, вул. Стрийська, 108, ЖК Національний":"Map: Lviv, 108 Stryiska St., Natsionalnyi complex",
+/* book */
+"‹ На головну":"‹ Home","Заявка на тату. Майстер підтвердить запис після передоплати.":"Tattoo request. The master confirms your booking after the deposit.",
+"Мої заявки":"My requests","＋ Нова заявка":"＋ New request","Дата і час":"Date and time","Обери дату і час":"Pick date and time",
+"Пн":"Mon","Вт":"Tue","Ср":"Wed","Чт":"Thu","Пт":"Fri","Сб":"Sat","Нд":"Sun","Вільний час":"Free time","Імʼя *":"Name *","Телефон *":"Phone *",
+"Нік Telegram / Instagram":"Telegram / Instagram handle","Ідея":"Idea","Місце на тілі та розмір":"Body placement and size","Ідея тату":"Tattoo idea",
+"Фото / референси (до 3)":"Photos / references (up to 3)","До 3 фото, кожне до 50 MB":"Up to 3 photos, each up to 50 MB","Надіслати заявку":"Submit request",
+"Рука, 10x15 см":"Arm, 10x15 cm","Стиль, референси, побажання...":"Style, references, wishes...",
+"Очікуйте відповіді від майстра":"Wait for the master's reply","Очікуємо передоплату":"Waiting for the deposit","Запис підтверджено, чекаємо тебе!":"Booking confirmed, we're waiting for you!",
+"Сеанс у процесі":"Session in progress","Сеанс проведено. Дякуємо!":"Session done. Thank you!","Запис скасовано майстром":"Booking cancelled by the master",
+"Максимум 3 фото, обрано перші 3.":"Maximum 3 photos, the first 3 were chosen.","Обери дату у календарі. Закреслені дні недоступні.":"Pick a date in the calendar. Crossed-out days are unavailable.",
+"Обери дату і час.":"Pick a date and time.","Вкажи імʼя.":"Enter your name.","Введи номер повністю: 9 цифр після +380.":"Enter the full number: 9 digits after +380.",
+"Надсилаю...":"Sending...","Фото більше 50 MB":"Photo larger than 50 MB","Цей час щойно зайняли, обери інший.":"This time was just taken, pick another.","Цей час закритий.":"This time is closed.",
+"Скопійовано ✓":"Copied ✓","Копіювати":"Copy","Імʼя":"Name","Вільно":"Available","Заброньовано":"Reserved","Завантаження…":"Loading…",
+/* portfolio / esciz / lettering / zagoenya */
+"YYOKAI tattoo робота":"YYOKAI tattoo work","скоро":"soon","Ескіз YYOKAI":"YYOKAI design","Вже набитий":"Already tattooed",
+"Кожен ескіз в одному екземплярі. Заброньовані роботи більше не повторюються.":"Each design exists once. Reserved pieces are never repeated.",
+"Введи текст і обери шрифт, щоб побачити, як він виглядатиме.":"Type text and pick a font to see how it will look.","Зберегти фото":"Save photo",
+"Утримуй фото пальцем і обери «Зберегти».":"Press and hold the photo and choose “Save”.","Введіть текст...":"Type text...","Надпис":"Lettering",
+"Відкрити помічника":"Open assistant","Музика":"Music","Пам'ятка клієнта":"Client guide","Варіант А: плівка":"Option A: film","Перші 5 днів":"First 5 days","Не знімати! Плівка дихає, але не пропускає воду.":"Do not remove! The film breathes but keeps water out.",
+"Рідина (сукровиця) під плівкою — це норма.":"Fluid (plasma) under the film is normal.","Не чесати через плівку.":"Do not scratch through the film.",
+"На 5-й день: обережно зніміть під теплою водою.":"On day 5: gently remove it under warm water.","Варіант Б: пелюшка":"Option B: pad","Дні 1–4 (активний догляд)":"Days 1–4 (active care)",
+"Зніміть пелюшку через 2-4 години.":"Remove the pad after 2–4 hours.","Промийте теплою водою з рідким милом (без тертя).":"Wash with warm water and liquid soap (no rubbing).",
+"Промокніть паперовим рушником.":"Pat dry with a paper towel.","Нанесіть тонкий шар Бепантену або про-крему.":"Apply a thin layer of Bepanthen or an aftercare cream.",
+"Повторюйте 3-4 рази на день.":"Repeat 3–4 times a day.","Етап 3":"Stage 3","Дні 5–14 (лущення)":"Days 5–14 (peeling)","Тату почне лущитися і свербіти.":"The tattoo will start to peel and itch.",
+"НЕ ЧУХАТИ і не здирати шкіру! Можна вирвати пігмент.":"DO NOT scratch or pick the skin! You can pull out pigment.","Зволожуйте кремом 2-3 рази на день.":"Moisturize with cream 2–3 times a day.",
+"Категорично не можна":"Strictly forbidden","Басейни, сауни, гарячі ванни, відкриті водойми.":"Pools, saunas, hot baths, open water.","Спортзал (надмірне потіння та тертя).":"Gym (excess sweating and friction).",
+"Алкоголь (підвищує тиск і вимиває фарбу).":"Alcohol (raises blood pressure and washes out ink).","Пряме сонце (використовуйте SPF 50+).":"Direct sun (use SPF 50+).",
+/* школа / сертифікат на головній */
+"Школа та тарифи":"School and plans","Перевірка сертифіката":"Certificate check","сертифікат":"certificate","Перевірити":"Check","сертифікат ":"certificate",
+"Введи код із сертифіката YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School certificate to confirm it is genuine.",
+"Пройти тест рівня":"Take the level test","Дивитись тарифи":"See plans",
+/* спільне для сторінок школи/кабінету */
+"Тест рівня":"Level test","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
+"Пароль":"Password","Імʼя":"Name","Телефон":"Phone","Надіслати":"Send","Скасувати":"Cancel","Закрити":"Close","Зберегти":"Save","Завантаження…":"Loading…","Помилка":"Error"
+};
+var L='uk';try{L=localStorage.getItem('yy_lang')||'uk'}catch(e){}
+var TAGS={SCRIPT:1,STYLE:1,NOSCRIPT:1};
+var orig=new WeakMap(), attrOrig=new WeakMap(), busy=false;
+var PFX={"Не вдалося завантажити календар:":"Could not load calendar:","Обрано:":"Selected:","Завантажую фото":"Uploading photo","Не вдалося надіслати:":"Could not send:"};
+function tr(s){var k=s.trim();if(!k)return null;var v=D[k];if(v)return s.replace(k,v);
+  for(var p in PFX){if(k.indexOf(p)===0)return s.replace(p,PFX[p])}
+  if(/ з \d/.test(k)&&/(Обрано|Завантажую|\d)/.test(k)){var r=s.replace(/ з (\d+)/g,' of $1').replace(/^(\s*)Обрано:/,'$1Selected:');if(r!==s)return r}
+  return null}
+function skip(n){var p=n.parentNode;while(p&&p.nodeType===1){if(TAGS[p.tagName]||p.tagName==='TEXTAREA'||p.hasAttribute('data-noi18n'))return true;p=p.parentNode}return false}
+function node(n){
+  if(n.nodeType===3){
+    if(skip(n))return;
+    if(L==='en'){var t=orig.has(n)?orig.get(n):n.nodeValue;var r=tr(t);if(r!==null){if(!orig.has(n))orig.set(n,n.nodeValue);if(n.nodeValue!==r)n.nodeValue=r}}
+    else if(orig.has(n)){n.nodeValue=orig.get(n);orig.delete(n)}
+    return}
+  if(n.nodeType!==1||TAGS[n.tagName]||n.hasAttribute('data-noi18n'))return;
+  // data-en: переклад усього вузла (textContent); data-en-html: з розміткою
+  var en=n.getAttribute('data-en'),eh=n.getAttribute('data-en-html'),ep=n.getAttribute('data-en-ph');
+  if(en!==null||eh!==null){
+    if(!n.__ua){n.__ua=(eh!==null)?n.innerHTML:n.textContent}
+    if(L==='en'){if(eh!==null)n.innerHTML=eh;else n.textContent=en}
+    else{if(eh!==null)n.innerHTML=n.__ua;else n.textContent=n.__ua}
+    return}
+  ['placeholder','title','aria-label','alt'].forEach(function(a){
+    var key=a==='placeholder'&&ep!==null?'data-en-ph':null;
+    var cur=n.getAttribute(a);if(cur===null)return;
+    var m=attrOrig.get(n)||{};if(!(a in m)){m[a]=cur;attrOrig.set(n,m)}
+    var base=m[a];
+    if(L==='en'){var r=(key&&ep)||D[base.trim()];if(r&&cur!==r)n.setAttribute(a,r)}
+    else if(cur!==base)n.setAttribute(a,base)});
+  for(var c=n.firstChild;c;c=c.nextSibling)node(c);
+}
+function run(root){busy=true;try{node(root||document.body)}finally{busy=false}}
+function apply(){document.documentElement.lang=L==='en'?'en':'uk';run();syncBtn();document.title=(L==='en'&&document.documentElement.getAttribute('data-title-en'))||document.title;
+  try{window.dispatchEvent(new CustomEvent('yylang',{detail:L}))}catch(e){}}
+function set(l){L=l;try{localStorage.setItem('yy_lang',l)}catch(e){}apply()}
+var btns=[];
+function syncBtn(){btns.forEach(function(b){b.textContent=L==='en'?'UA':'EN';b.setAttribute('aria-label',L==='en'?'Українська':'English')})}
+function mkBtn(){
+  var b=document.createElement('button');b.type='button';b.className='yylang';b.setAttribute('data-noi18n','');
+  b.style.cssText='font:600 11px/1 Montserrat,sans-serif;letter-spacing:.14em;color:#e9e5dc;background:transparent;border:1px solid rgba(233,229,220,.28);border-radius:99px;padding:8px 12px;cursor:pointer;margin-left:8px';
+  b.onclick=function(){set(L==='en'?'uk':'en')};btns.push(b);return b}
+function inject(){
+  if(document.querySelector('.yylang'))return;
+  var nav=document.querySelector('.hdr nav, .bar nav, header nav, nav');
+  if(nav){nav.insertBefore(mkBtn(),nav.firstChild)}
+  else{var b=mkBtn();b.style.cssText+=';position:fixed;top:12px;right:12px;z-index:60;background:rgba(9,9,10,.7)';document.body.appendChild(b)}
+  syncBtn()}
+window.YY=window.YY||{};
+YY.lang=function(){return L};YY.setLang=set;
+YY.t=function(ua,en){return L==='en'?en:ua};
+YY.dict=function(o){for(var k in o)D[k]=o[k];if(L==='en')run()};
+function init(){inject();apply();
+  new MutationObserver(function(ms){if(busy||L!=='en')return;busy=true;try{ms.forEach(function(m){m.addedNodes.forEach(function(n){node(n)});if(m.type==='characterData')node(m.target)})}finally{busy=false}})
+   .observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+</body></html>
