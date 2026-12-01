@@ -53,7 +53,7 @@ h3{font:400 1.3rem/1.25 var(--d)}
 .hero{position:relative;height:100svh;min-height:560px;overflow-x:clip}.hvw{position:absolute;inset:0;overflow:hidden}
 .hv,.pt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hv{filter:grayscale(.5) contrast(1.05);opacity:0;transition:opacity 1s linear}.hv.a{opacity:.85}
-.pt{object-position:60% 25%;filter:grayscale(1);mix-blend-mode:lighten}
+.bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:contrast(1.05) brightness(.9);opacity:.9}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.05) 38%,transparent 58%,var(--bg))}
 .mk{position:absolute;left:50%;top:calc(50% + 38px);transform:translate(-50%,-50%);z-index:2}
 .mono{font:600 clamp(8rem,52vw,26rem)/.8 var(--d);letter-spacing:-.03em;white-space:nowrap;padding:0 .13em 0 .1em;background:linear-gradient(180deg,rgba(214,58,38,.9),rgba(130,30,18,.6));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transition:opacity 1.4s var(--ease) .5s}
@@ -172,11 +172,7 @@ footer a.l{color:var(--a1)}
 <main>
   <section class="hero" id="top">
     <h1 class="sr">YYOKAI Tattoo, Львів</h1>
-    <div class="hvw">
-    <video class="hv a" id="vA" muted playsinline preload="auto" autoplay><source src="videopodlogo2.mov" type="video/mp4"></video>
-    <video class="hv" id="vB" muted playsinline preload="none"><source src="videopodlogo2.mov" type="video/mp4"></video>
-    <img class="pt" src="portrait.jpg" alt="" onerror="this.remove()">
-    </div>
+    <div class="hvw"><img class="bgp" src="mask121.PNG" alt="" fetchpriority="high" decoding="async" onerror="this.remove()"></div>
     <div class="mk" aria-hidden="true"><div class="mono">YY</div><div class="tt">TATTOO</div></div>
     <i class="vl a"></i><i class="vl b"></i>
   </section>
@@ -317,26 +313,11 @@ var SOC=[
 document.querySelectorAll('.so').forEach(function(b){b.innerHTML=SOC.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener" aria-label="'+x[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8">'+x[2]+'</svg></a>'}).join('')});
 (function(){var i=new Image();i.onload=function(){document.documentElement.style.setProperty('--logo',"url('logo.png')");document.documentElement.classList.add('has-logo')};i.src='logo.png'})();
 function go(d){var c=document.getElementById('car');c.scrollBy({left:d*c.clientWidth*.9,behavior:'smooth'})}
-(function(){
-  var a=document.getElementById('vA'),b=document.getElementById('vB'),act=a,sb=b,x=0,pre=0;
-  function swap(){
-    if(x)return;x=1;
-    try{sb.currentTime=0;sb.play().catch(function(){})}catch(e){}
-    sb.classList.add('a');act.classList.remove('a');
-    setTimeout(function(){try{act.pause()}catch(e){}var t=act;act=sb;sb=t;pre=0;x=0},1000);
-  }
-  [a,b].forEach(function(v){v.addEventListener('timeupdate',function(){
-    if(v!==act||!v.duration)return;
-    if(!pre&&v.currentTime>=v.duration*.5){pre=1;sb.preload='auto';sb.load()}
-    if(v.duration-v.currentTime<=1)swap();
-  })});
-})();
+
 (function(){
   var hero=document.getElementById('top'),ld=document.getElementById('ld'),cta=document.getElementById('cta'),up=document.getElementById('up');
   function start(){
     ld.classList.add('done');hero.classList.add('on');
-    var v=document.getElementById('vA'),p=v.play&&v.play();
-    if(p&&p.catch)p.catch(function(){var f=function(){v.play().catch(function(){})};addEventListener('touchstart',f,{once:true});addEventListener('click',f,{once:true})});
   }
   var n=0,lv=document.getElementById('lv'),t=setInterval(function(){
     n+=Math.floor(Math.random()*5)+2;
