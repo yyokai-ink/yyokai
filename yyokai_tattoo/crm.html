@@ -166,6 +166,11 @@ textarea{min-height:64px}
     <div class="list" id="llist"></div>
     <div class="fh">Тариф уроку: урок бачить той, у кого тариф не нижчий (START < PRO < MENTOR). Курс = модуль програми: 8 модулів START, ще 7 у PRO. Тест після уроку: рядки «Питання | вірна | хибна | хибна», прохід від 70%. Домашка є лише там, де заповнене поле «Домашнє завдання»; диплом видається після схвалення всіх домашніх.</div>
   </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">📋 Контрольні роботи модулів</h2></div>
+    <div class="list" id="mtlist"><div class="fh">Завантаження…</div></div>
+    <div class="fh">Контрольна відкривається учню після всіх уроків модуля. Якщо власних питань немає, вона збирається автоматично з самостійних робіт уроків (випадкові питання). Наступний модуль відкривається після зарахованої контрольної. Потрібні school12.sql і school13.sql.</div>
+  </section>
   </div>
   <div id="v7" style="display:none">
   <section class="card">
@@ -233,6 +238,27 @@ textarea{min-height:64px}
     <div class="list" id="enrlist"><div class="fh">Завантаження…</div></div>
     <div class="fh">Учень натиснув «Я оплатив(ла)» → заявка тут. Перевір, чи прийшли гроші, і натисни «Підтвердити» (доступ відкриється одразу) або «Відхилити».</div>
   </section></div>
+<div id="v13" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">✍️ Домашні завдання</h2><button class="ghost" onclick="loadHw()">Оновити</button></div>
+    <div class="list" id="hwlist"><div class="fh">Завантаження…</div></div>
+    <div class="fh">Схвалено: учень отримує зарахування. На доопрацювання: учень бачить твій коментар і здає ще раз.</div>
+  </section></div>
+  <div id="v14" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">🎓 Дипломи</h2><button class="ghost" onclick="loadStud()">Оновити</button></div>
+    <div class="list" id="dplist"><div class="fh">Завантаження…</div></div>
+    <p class="msg" id="dpm" style="color:#7dffb1"></p>
+    <div class="fh">Диплом можна видати, коли пройдені всі уроки та схвалені всі домашні. Інакше доступна кнопка «Видати всупереч».</div>
+  </section></div>
+  <div id="v15" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">👥 Учні</h2><span style="color:#aaa;font-size:12px" id="stc"></span></div>
+    <div class="list" id="stlist"><div class="fh">Завантаження…</div></div>
+  </section></div>
+  <div id="v16" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">🏷 Промокоди</h2></div>
+    <div class="list" id="pclist"></div>
+    <div class="item" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default"><b>Новий промокод</b><div class="row" style="margin:0"><input id="pc1" placeholder="CODE" style="flex:1;text-transform:uppercase"><input id="pc2" type="number" min="1" max="90" placeholder="%" style="width:90px"></div><button class="btn" onclick="pcAdd()">Додати</button></div>
+    <div class="fh">Знижка 1–90% на тариф школи. Учень вводить код в кабінеті при оплаті.</div>
+  </section></div>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -246,6 +272,10 @@ textarea{min-height:64px}
   <div class="head"><h2 style="margin:0">Меню</h2><button class="nav" onclick="menu(0)">×</button></div>
   <div class="mgrid">
     <button onclick="tab(12)" style="grid-column:1/-1;border-color:rgba(229,9,47,.5)"><span>🔑</span>Доступ до школи <b id="enrb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
+    <button onclick="tab(13)"><span>✍️</span>Домашні <b id="hwb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
+    <button onclick="tab(14)"><span>🎓</span>Дипломи <b id="dpb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
+    <button onclick="tab(15)"><span>👥</span>Учні</button>
+    <button onclick="tab(16)"><span>🏷</span>Промокоди</button>
     <button onclick="tab(4)"><span>🖼</span>Портфоліо</button>
     <button onclick="tab(5)"><span>✏️</span>Ескізи</button>
     <button onclick="tab(6)"><span>🎓</span>Курси й уроки</button>
@@ -322,12 +352,28 @@ textarea{min-height:64px}
     <div><label>XP за урок</label><input id="l_xp" type="number" inputmode="numeric"></div>
     <div><label>Порядок (число)</label><input id="l_position" type="number" inputmode="numeric"></div>
     <div><label>Показувати учням</label><select id="l_published"><option value="true">Так</option><option value="false">Ні (чернетка)</option></select></div>
+    <div class="full"><label>🎯 Ціль уроку (1–2 речення)</label><textarea id="l_goal" style="min-height:60px"></textarea></div>
+    <div><label>Тривалість (хвилин)</label><input id="l_minutes" type="number" inputmode="numeric"></div>
+    <div class="full"><label>Що учень дізнається (кожен рядок один пункт)</label><textarea id="l_learn" style="min-height:70px"></textarea></div>
     <div class="full"><label>Відео: посилання YouTube або завантаж файл (до 50 МБ)</label><input id="l_video_url" placeholder="https://youtu.be/..."><label class="up" style="margin:6px 0 0;padding:10px">⬆ Завантажити відео<input type="file" accept="video/*" style="display:none" onchange="upL(this,'video')"></label></div>
     <div class="full"><label>Текст уроку</label><textarea id="l_body" style="min-height:160px"></textarea><label class="up" style="margin:6px 0 0;padding:10px">📎 Прикріпити файл (PDF, фото) у текст<input type="file" style="display:none" onchange="upL(this,'file')"></label></div>
+    <div class="full"><label>🔑 Ключові терміни (кожен рядок: Термін | пояснення)</label><textarea id="l_terms" style="min-height:70px" placeholder="Стерилізація | повне знищення мікроорганізмів"></textarea></div>
+    <div class="full"><label>🛠 Практичне завдання (не домашка, а вправа до уроку)</label><textarea id="l_practice" style="min-height:60px"></textarea></div>
+    <div class="full"><label>✅ Критерії оцінки (за що ставиш оцінку)</label><textarea id="l_criteria" style="min-height:60px"></textarea></div>
+    <div class="full"><label>📎 Додаткові матеріали (кожен рядок: Назва | https://посилання або файл)</label><textarea id="l_materials" style="min-height:60px"></textarea></div>
     <div class="full"><label>Тест після уроку (кожен рядок: Питання | вірна відповідь | хибна 1 | хибна 2). Порожньо: тесту не буде</label><textarea id="l_quiz" placeholder="Що таке асептика? | Робота без мікробів | Робота в рукавичках | Дезінфекція стола"></textarea></div>
     <div class="full"><label>Домашнє завдання (залиш порожнім, якщо без домашки)</label><textarea id="l_hw_prompt"></textarea></div>
   </div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn red" id="ldel" onclick="delL()">Видалити</button><button class="btn" style="padding:10px 28px" onclick="saveL()">Зберегти</button></div>
+</div></section>
+<section class="wrap" id="tmodal"><div class="modal">
+  <div class="head"><h2 id="tmt" style="margin:0">Контрольна</h2><button class="nav" onclick="$('tmodal').classList.remove('open')">×</button></div>
+  <div class="fg">
+    <div><label>Прохідний бал, % (гігієна: став 90)</label><input id="t_pass" type="number" inputmode="numeric" min="1" max="100"></div>
+    <div><label>Скільки питань у спробі</label><input id="t_cnt" type="number" inputmode="numeric" min="3" max="40"></div>
+    <div class="full"><label>Власні питання контрольної. Формат: Питання | вірна | хибна | хибна || пояснення. Кілька вірних: познач плюсом +вірна. Порожньо: питання беруться з уроків модуля</label><textarea id="t_q" style="min-height:200px" placeholder="Чим стерилізація відрізняється від дезінфекції? | Знищує всі форми мікроорганізмів | Знижує кількість мікробів | Те саме || Стерилізація знищує все, дезінфекція лише частину"></textarea></div>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" style="padding:10px 28px" onclick="saveT()">Зберегти</button></div>
 </div></section>
 <div class="toast" id="toast"></div>
 
@@ -349,7 +395,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function norm(p){let s=String(p||"").replace(/[^\d+]/g,"");if(!s)return"";if(s[0]==="+")return s;if(s.startsWith("380"))return"+"+s;if(s[0]==="0"&&s.length===10)return"+38"+s;return s}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("open");setTimeout(()=>t.classList.remove("open"),3800)}
 function menu(o){$("menu").classList.toggle("open",!!o)}
-function tab(n){menu(0);if(n===12)loadEnr();for(let i=0;i<13;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===16)loadPc();for(let i=0;i<17;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
   for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
@@ -744,7 +790,7 @@ async function loadExtra(){
   const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
-  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();
+  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
 }
 function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
@@ -769,6 +815,37 @@ async function upHero(inp){const f=inp.files[0];if(!f)return;if(f.size>45*104857
   try{toast("Завантажую відео…");const url=await putFile("site",f,(f.name.split(".").pop()||"mp4").toLowerCase());const r=await sb.from("settings").upsert({key:"school_hero",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_hero=url;rHero();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e)+" (виконай school11.sql)")}inp.value=""}
 async function clrHero(){const r=await sb.from("settings").upsert({key:"school_hero",value:""},{onConflict:"key"});if(r.error)return toast(r.error.message);SS.school_hero="";rHero();toast("Прибрано")}
 function rHero(){const on=typeof SS.school_hero==="string"&&SS.school_hero;$("heroinfo").textContent=on?"Відео задано ✓":"Не задано, показується стандартне. Потрібен school11.sql.";$("heroclr").style.display=on?"inline-block":"none"}
+
+/* ---- домашні, дипломи, учні, промокоди (перенесено з кабінету) ---- */
+let HW=[],STU=[],PRG=[],PCS=[];
+const hwSt={submitted:"На перевірці",approved:"Схвалено ✓",revision:"На доопрацюванні"};
+async function hwCount(){const r=await sb.from("homework").select("id",{count:"exact",head:true}).eq("status","submitted");const b=$("hwb"),n=r.count||0;if(b){b.style.display=n?"inline-block":"none";b.textContent=n}}
+async function loadHw(){const r=await sb.from("homework").select("*").order("created_at",{ascending:false}).limit(80);const el=$("hwlist");if(r.error){el.innerHTML='<div class="fh">'+esc(r.error.message)+'</div>';return}
+  HW=r.data||[];const ids=[...new Set(HW.map(x=>x.user_id))];const pr=ids.length?await sb.from("profiles").select("id,full_name,email").in("id",ids):{data:[]};const P=new Map((pr.data||[]).map(p=>[p.id,p]));
+  for(const h of HW){h.urls=[];for(const f of(h.files||[])){const u=await sb.storage.from("hw").createSignedUrl(f,3600);if(u.data)h.urls.push(u.data.signedUrl)}}
+  const pend=HW.filter(h=>h.status==="submitted"),b=$("hwb");b.style.display=pend.length?"inline-block":"none";b.textContent=pend.length;
+  const row=h=>{const l=(LS||[]).find(q=>q.id===h.lesson_id),p=P.get(h.user_id)||{};return '<div class="item" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default"><div><b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b><br><span style="color:#aaa;font-size:12px">'+esc(l?l.title:"урок")+' · '+(hwSt[h.status]||h.status)+' · '+new Date(h.created_at).toLocaleDateString()+'</span></div>'+
+    (h.text?'<div style="white-space:pre-wrap;color:#ddd">'+esc(h.text)+'</div>':'')+(h.urls||[]).map(u=>/\.(mp4|mov|webm)/i.test(u)?'<video src="'+u+'" controls playsinline style="width:100%;border-radius:12px"></video>':'<img src="'+u+'" style="width:100%;border-radius:12px">').join("")+
+    '<textarea id="fb'+h.id+'" rows="2" placeholder="Коментар учню">'+esc(h.feedback||"")+'</textarea><div class="row" style="margin:0"><button class="btn ok" style="flex:1" onclick="hwSet(\''+h.id+'\',\'approved\')">✓ Схвалити</button><button class="btn red" style="flex:1" onclick="hwSet(\''+h.id+'\',\'revision\')">↩ На доопрацювання</button></div></div>'};
+  el.innerHTML=(pend.length?'<div class="fh" style="color:#ffb86b">Очікують перевірки ('+pend.length+')</div>'+pend.map(row).join(""):'<div class="fh">Нових домашок немає.</div>')+(HW.length>pend.length?'<div class="fh" style="margin-top:12px">Перевірені</div>'+HW.filter(h=>h.status!=="submitted").map(row).join(""):"")}
+async function hwSet(id,st){const fb=$("fb"+id).value.trim();const r=await sb.from("homework").update({status:st,feedback:fb,reviewed_at:new Date().toISOString()}).eq("id",id);if(r.error)return toast(r.error.message);toast(st==="approved"?"Схвалено ✓":"Повернуто на доопрацювання");loadHw()}
+async function loadStud(){const r=await Promise.all([sb.from("profiles").select("id,full_name,email,plan,level,created_at,source,tg,exp").order("created_at",{ascending:false}).limit(300),sb.rpc("admin_progress")]);
+  STU=r[0].data||[];PRG=r[1].data||[];const rd=PRG.filter(x=>!x.diploma&&x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total),b=$("dpb");if(b){b.style.display=rd.length?"inline-block":"none";b.textContent=rd.length}
+  const sc=$("stc");if(sc)sc.textContent=STU.length+" учнів";
+  const st=$("stlist");if(st)st.innerHTML=STU.length?STU.map(p=>{const g=PRG.find(x=>x.user_id===p.id);return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:2px"><div><b style="display:inline">'+esc(p.full_name||"—")+'</b>'+(p.tg?' · '+esc(p.tg):'')+'</div><span style="color:#aaa;font-size:12px">'+esc(p.email||"")+(p.plan?' · '+esc(String(p.plan).toUpperCase()):'')+(g?' · уроки '+g.l_done+'/'+g.l_total+' · домашні '+g.h_ok+'/'+g.h_total:'')+(p.source?' · '+esc(p.source):'')+'</span></div>'}).join(""):'<div class="fh">Поки немає.</div>';
+  const dl=$("dplist");if(dl)dl.innerHTML=PRG.length?PRG.map(x=>{const ready=x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total;return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(x.full_name||x.email||"")+'</b><br><span style="color:#aaa;font-size:12px">'+esc(String(x.plan||"").toUpperCase())+' · уроки '+x.l_done+'/'+x.l_total+' · домашні '+x.h_ok+'/'+x.h_total+'</span></div>'+
+    (x.diploma?'<div style="color:#7dffb1">✓ Диплом: '+esc(x.diploma)+'</div>':'<button class="btn '+(ready?'ok':'red')+'" onclick="issueD(\''+esc(x.email)+'\',\''+x.plan+'\','+(ready?'false':'true')+')">'+(ready?'🎓 Видати диплом':'Видати всупереч (не готово)')+'</button>')+'</div>'}).join(""):'<div class="fh">Поки немає учнів з тарифом.</div>'}
+async function issueD(email,plan,force){if(force&&!confirm("Учень ще не виконав усіх умов. Видати диплом все одно?"))return;
+  const r=await sb.rpc("admin_issue_certificate",{p_email:email,p_plan:plan,p_force:!!force});if(r.error)return toast(r.error.message);$("dpm").textContent="Код диплома: "+r.data;toast("Диплом видано ✓");loadStud()}
+async function loadPc(){const r=await sb.from("promo_codes").select("*").order("code");PCS=r.data||[];$("pclist").innerHTML=PCS.length?PCS.map(p=>'<div class="item" style="cursor:default"><div style="flex:1"><b style="display:inline">'+esc(p.code)+' · −'+p.percent+'%</b><br><span style="color:#aaa;font-size:12px">'+(p.active?"активний":"вимкнено")+(p.note?' · '+esc(p.note):'')+'</span></div><button class="ghost" onclick="pcTog(\''+esc(p.code)+'\','+(!p.active)+')">'+(p.active?"Вимкнути":"Увімкнути")+'</button></div>').join(""):'<div class="fh">Поки немає промокодів.</div>'}
+async function pcTog(c,a){const r=await sb.from("promo_codes").update({active:a}).eq("code",c);if(r.error)return toast(r.error.message);loadPc()}
+async function pcAdd(){const c=$("pc1").value.trim().toUpperCase(),p=parseInt($("pc2").value);if(!c||!(p>=1&&p<=90))return toast("Код і знижка 1–90%");const r=await sb.from("promo_codes").insert({code:c,percent:p});if(r.error)return toast(r.error.message);$("pc1").value="";$("pc2").value="";loadPc()}
+let MTS=[],editT=null;
+async function loadMT(){const r=await sb.from("module_tests").select("*");MTS=r.data||[];const el=$("mtlist");if(r.error){el.innerHTML='<div class="fh">Виконай school13.sql</div>';return}
+  el.innerHTML=CO.length?CO.map(c=>{const t=MTS.find(x=>x.course_id===c.id),n=t&&Array.isArray(t.questions)?t.questions.length:0;return '<button class="item" onclick="openT(\''+c.id+'\')"><div style="flex:1;text-align:left"><b>'+esc(c.title)+'</b><br><span style="color:#aaa;font-size:12px">прохідний '+(t?t.pass_pct:80)+'% · '+(t?t.q_count:10)+' питань · власних: '+n+(n?'':' (авто з уроків)')+'</span></div><span>›</span></button>'}).join(""):'<div class="fh">Спочатку створи курси.</div>'}
+function openT(cid){editT=cid;const c=CO.find(x=>x.id===cid),t=MTS.find(x=>x.course_id===cid)||{};$("tmt").textContent="Контрольна: "+(c?c.title:"");$("t_pass").value=t.pass_pct||80;$("t_cnt").value=t.q_count||10;$("t_q").value=quizToText(t.questions);$("tmodal").classList.add("open")}
+async function saveT(){const d={course_id:editT,pass_pct:Math.min(100,Math.max(1,Number($("t_pass").value)||80)),q_count:Math.min(40,Math.max(3,Number($("t_cnt").value)||10)),questions:parseQuiz($("t_q").value)};
+  const r=await sb.from("module_tests").upsert(d,{onConflict:"course_id"});if(r.error)return toast("Помилка: "+r.error.message+" (виконай school13.sql)");$("tmodal").classList.remove("open");toast("Збережено ✓");loadMT()}
 async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
   const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
 async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
@@ -826,7 +903,8 @@ function openL(id){
   editL=id||null;const l=id?LS.find(x=>x.id===id):{course_id:CO[0].id,min_plan:lplan==="all"?"start":lplan,xp:50,position:LS.length+1,published:true};
   $("l_course_id").innerHTML=CO.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
   ["course_id","title","min_plan","xp","position","published","video_url","body","hw_prompt"].forEach(k=>{$("l_"+k).value=l[k]==null?"":String(l[k])});
-  $("l_quiz").value=Array.isArray(l.quiz)?l.quiz.map(q=>[q.q,q.o[q.c],...q.o.filter((_,i)=>i!==q.c)].join(" | ")).join("\n"):"";
+  const mm=l.meta||{};$("l_goal").value=mm.goal||"";$("l_minutes").value=mm.minutes||"";$("l_learn").value=(mm.learn||[]).join("\n");$("l_terms").value=(mm.terms||[]).map(t=>t.join(" | ")).join("\n");$("l_practice").value=mm.practice||"";$("l_criteria").value=mm.criteria||"";$("l_materials").value=(mm.materials||[]).map(t=>t.join(" | ")).join("\n");
+  $("l_quiz").value=quizToText(l.quiz);
   $("ldel").style.display=id?"inline-block":"none";$("lt").textContent=id?"Редагувати урок":"Новий урок";$("lmodal").classList.add("open");
 }
 async function upL(inp,kind){
@@ -836,14 +914,23 @@ async function upL(inp,kind){
     toast("Завантажено ✓ (не забудь зберегти урок)")}catch(e){toast("Помилка: "+(e.message||e))}
   inp.value="";
 }
+function shuf(a,seed){const o=a.map((v,i)=>({v,i,k:(i*7+seed)%a.length}));o.sort((x,y)=>x.k-y.k||x.i-y.i);return o}
 function parseQuiz(t){
-  const r=t.split("\n").map(x=>x.split("|").map(y=>y.trim()).filter(Boolean)).filter(a=>a.length>=3).map(a=>{const o=a.slice(1),c=0;const sh=o.map((v,i)=>({v,i,k:(i*7+a[0].length)%o.length}));sh.sort((x,y)=>x.k-y.k||x.i-y.i);return{q:a[0],o:sh.map(x=>x.v),c:sh.findIndex(x=>x.i===0)}});
+  const r=String(t||"").split("\n").map(row=>{let e="";const k=row.indexOf("||");if(k>=0){e=row.slice(k+2).trim();row=row.slice(0,k)}return {p:row.split("|").map(y=>y.trim()).filter(Boolean),e}}).filter(x=>x.p.length>=3).map(x=>{
+    const a=x.p,raw=a.slice(1),plus=raw.some(v=>v[0]==="+"),vals=raw.map(v=>v.replace(/^\+\s*/,"")),okIdx=plus?raw.map((v,i)=>v[0]==="+"?i:-1).filter(i=>i>=0):[0];
+    const sh=shuf(vals,a[0].length),map=okIdx.map(i=>sh.findIndex(z=>z.i===i)).sort((p,q)=>p-q);
+    const q={q:a[0],o:sh.map(z=>z.v),c:plus&&okIdx.length>1?map:map[0]};if(x.e)q.e=x.e;return q});
   return r.length?r:null}
+function quizToText(qs){return Array.isArray(qs)?qs.map(q=>{const cs=Array.isArray(q.c)?q.c:[q.c],multi=Array.isArray(q.c)&&q.c.length>1,ok=q.o.filter((_,i)=>cs.includes(i)).map(v=>(multi?"+":"")+v),bad=q.o.filter((_,i)=>!cs.includes(i));return [q.q,...ok,...bad].join(" | ")+(q.e?" || "+q.e:"")}).join("\n"):""}
+function lines(id){return $(id).value.split("\n").map(x=>x.trim()).filter(Boolean)}
+function pairs(id){return lines(id).map(x=>{const i=x.indexOf("|");return i<0?[x,""]:[x.slice(0,i).trim(),x.slice(i+1).trim()]})}
+function buildMeta(){const m={goal:$("l_goal").value.trim(),minutes:Number($("l_minutes").value)||null,learn:lines("l_learn"),terms:pairs("l_terms"),practice:$("l_practice").value.trim(),criteria:$("l_criteria").value.trim(),materials:pairs("l_materials").filter(x=>x[1])};
+  Object.keys(m).forEach(k=>{const v=m[k];if(v==null||v===""||(Array.isArray(v)&&!v.length))delete m[k]});return Object.keys(m).length?m:null}
 async function saveL(){
-  const d={course_id:$("l_course_id").value,title:$("l_title").value.trim(),min_plan:$("l_min_plan").value,xp:Number($("l_xp").value)||50,position:Number($("l_position").value)||0,published:$("l_published").value==="true",video_url:$("l_video_url").value.trim()||null,body:$("l_body").value,hw_prompt:$("l_hw_prompt").value.trim()||null,quiz:parseQuiz($("l_quiz").value)};
+  const d={course_id:$("l_course_id").value,title:$("l_title").value.trim(),min_plan:$("l_min_plan").value,xp:Number($("l_xp").value)||50,position:Number($("l_position").value)||0,published:$("l_published").value==="true",video_url:$("l_video_url").value.trim()||null,body:$("l_body").value,hw_prompt:$("l_hw_prompt").value.trim()||null,quiz:parseQuiz($("l_quiz").value),meta:buildMeta()};
   if(!d.title)return toast("Вкажи назву");
   const r=editL?await sb.from("lessons").update(d).eq("id",editL):await sb.from("lessons").insert(d);
-  if(r.error)return toast("Помилка: "+r.error.message);$("lmodal").classList.remove("open");toast("Збережено ✓");loadContent();
+  if(r.error)return toast("Помилка: "+r.error.message+(/meta/.test(r.error.message)?" (виконай school12.sql)":""));$("lmodal").classList.remove("open");toast("Збережено ✓");loadContent();
 }
 async function delL(){
   if(!editL||!confirm("Видалити урок?"))return;const r=await sb.from("lessons").delete().eq("id",editL);
