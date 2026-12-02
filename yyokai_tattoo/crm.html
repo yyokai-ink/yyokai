@@ -206,6 +206,8 @@ textarea{min-height:64px}
     <div class="row"><input id="svurl" placeholder="https://youtu.be/…" style="flex:1"><button class="btn" onclick="saveSv()">Зберегти</button></div>
     <label style="margin-top:14px">Моє фото (блок «Чому мені можна довіряти»)</label>
     <div class="row" style="align-items:center"><img id="prv" style="width:64px;height:80px;object-fit:cover;border-radius:10px;display:none"><label class="up" style="margin:0">＋ Завантажити фото<input type="file" accept="image/*" style="display:none" onchange="upPr(this)"></label></div>
+    <label style="margin-top:14px">Аватар у чаті «Спитай мене про головне» (квадратне фото обличчя)</label>
+    <div class="row" style="align-items:center"><img id="avv" style="width:56px;height:56px;object-fit:cover;border-radius:50%;display:none"><label class="up" style="margin:0">＋ Завантажити аватар<input type="file" accept="image/*" style="display:none" onchange="upAv(this)"></label></div>
     <label style="margin-top:14px">Фото блоку «Диплом» (на всю ширину)</label>
     <div class="pgrid" id="dpgrid"></div>
     <div class="fh">Фото показується на всю ширину під заголовком «Твій іменний диплом». Поки його немає, на сайті порожня рамка. Потрібен school7.sql.</div>
@@ -802,12 +804,14 @@ async function delSw(id){
 /* ---- відео, дипломи, партнери ---- */
 let PT=[],editPt=null,SS={school_video:"",school_diplomas:[],school_portrait:""};
 async function loadExtra(){
-  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero"]);
+  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero","school_avatar"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);
-  $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
+  $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();rAv();
   $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();loadShip();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
 }
+function rAv(){const i=$("avv");if(i&&SS.school_avatar){i.src=SS.school_avatar;i.style.display="block"}}
+async function upAv(inp){const f=inp.files[0];if(!f)return;try{toast("Завантажую…");const url=await putFile("site",await shrink(f,600),"jpg");const r=await sb.from("settings").upsert({key:"school_avatar",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_avatar=url;rAv();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e)+" (виконай school17.sql)")}inp.value=""}
 function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
 async function upPr(inp){const f=inp.files[0];if(!f)return;try{toast("Завантажую…");const url=await putFile("site",await shrink(f,1400),"jpg");const r=await sb.from("settings").upsert({key:"school_portrait",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_portrait=url;rPr();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e))}inp.value=""}
 const PKF={mono:[["MONO_TOKEN","Токен мерчанта Mono"]],liqpay:[["LIQPAY_PUBLIC","Public key"],["LIQPAY_PRIVATE","Private key"]],wayforpay:[["WFP_ACCOUNT","Merchant account"],["WFP_SECRET","Secret key"],["WFP_DOMAIN","Домен сайту (без https)"]]};
