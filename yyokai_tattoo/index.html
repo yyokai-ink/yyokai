@@ -161,9 +161,10 @@ footer a.l{color:var(--a1)}
   <a href="esciz.html">Вільні ескізи</a>
   <a href="school.html">Школа</a>
   <a href="academy.html">Кабінет</a>
+  <a href="#shop" onclick="tm()" id="mshop" style="display:none">Шоп</a>
   <a href="#tools" onclick="tm()">Функції</a>
   <a href="book.html">Запис на сеанс</a>
-  <a href="#verify" onclick="tm()">Перевірка сертифіката</a>
+  <a href="#verify" onclick="tm()">Перевірка диплома</a>
   <a href="#map" onclick="tm()">Контакти</a>
 </nav>
 <a href="book.html" class="pill cta" id="cta">Записатися</a>
@@ -237,8 +238,15 @@ footer a.l{color:var(--a1)}
       <span class="seal">学</span>
       <h2 style="margin-top:22px">YYOKAI <span class="g">Academy</span></h2>
       <p style="max-width:40ch;margin:12px auto 0">Освітня платформа для тих, хто входить у професію. Створи профіль, відкрий уроки та стеж за власним прогресом. Доступ до матеріалів відкриває майстер після підтвердження.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px"><a class="pill r" href="school.html">Школа та тарифи</a><a class="pill" href="level-test.html">Тест рівня</a><a class="pill" href="academy.html#register">Створити профіль</a><a class="pill" href="academy.html#login">Увійти</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px"><a class="pill r" href="school.html">Школа та тарифи</a><a class="pill" href="level-test.html">Гра-тест рівня</a><a class="pill" href="academy.html#register">Створити профіль</a><a class="pill" href="academy.html#login">Увійти</a></div>
     </div>
+  </section>
+
+  <section class="sec" id="shop" style="display:none">
+    <p class="k" data-en="shop">шоп</p>
+    <h2 data-en-html="Partners <span class='g'>&amp; discounts</span>">Партнери <span class="g">та знижки</span></h2>
+    <p style="margin-top:10px" data-en="Useful products and services from partners. Academy students can exchange XP for discounts.">Корисні товари та сервіси від партнерів. Учні Academy обмінюють XP на знижки.</p>
+    <div id="shopl" style="display:grid;gap:12px;margin-top:22px"></div>
   </section>
 
   <section class="sec" id="tools">
@@ -254,10 +262,10 @@ footer a.l{color:var(--a1)}
   </section>
 
   <section class="sec" id="verify">
-    <p class="k">сертифікат</p>
-    <h2>Перевірити <span class="g">сертифікат</span></h2>
+    <p class="k">диплом</p>
+    <h2>Перевірити <span class="g">диплом</span></h2>
     <div class="card" style="margin-top:22px">
-      <p style="color:var(--dim)">Введи код із сертифіката YYOKAI Tattoo School, щоб переконатися, що він справжній.</p>
+      <p style="color:var(--dim)">Введи код із диплома YYOKAI Tattoo School, щоб переконатися, що він справжній.</p>
       <form id="vf" style="display:flex;gap:8px;margin-top:16px"><input id="vc" placeholder="YY-2026-XXXXXX" maxlength="20" autocomplete="off" style="flex:1;min-width:0;padding:14px 18px;border-radius:99px;border:1px solid var(--line);background:#0c0c0e;color:var(--t);font:400 16px var(--b);text-transform:uppercase;outline:none"><button class="pill r" type="submit" style="padding:14px 22px">Перевірити</button></form>
       <div id="vr" style="margin-top:16px;display:none"></div>
     </div>
@@ -269,14 +277,14 @@ footer a.l{color:var(--a1)}
     <details style="margin-top:24px"><summary>Як записатися на сеанс?</summary><p>Відкрий <a href="book.html">сторінку запису</a>, обери дату й час у календарі, залиш імʼя, телефон та ідею. Фото-референси можна додати до трьох. Майстер підтвердить запис після передоплати.</p></details>
     <details><summary>Навіщо передоплата?</summary><p>Вона закріплює за тобою дату й час. Передоплата 500 грн повністю зараховується у вартість сеансу. Реквізити зʼявляться одразу після заявки.</p></details>
     <details><summary>Як доглядати за тату після сеансу?</summary><p>Покрокова інструкція є в <a href="zagoenya.html">картці загоєння</a>.</p></details>
-    <details><summary>Чи проводите навчання для майстрів?</summary><p data-en-html='Yes. <a href="school.html">YYOKAI School</a> has five plans: from monthly guides to mentorship with live-model practice. Start with the <a href="level-test.html">level test</a>.'>Так. У <a href="school.html">YYOKAI School</a> п’ять тарифів: від щомісячних посібників до наставництва з практикою на моделях. Почни з <a href="level-test.html">тесту рівня</a>.</p></details>
+    <details><summary>Чи проводите навчання для майстрів?</summary><p data-en-html='Yes. <a href="school.html">YYOKAI School</a> has 15 modules and three plans (START, PRO, MENTOR): from choosing your first machine to clients and pricing. Not sure which? Play the <a href="level-test.html">level test</a>.'>Так. У <a href="school.html">YYOKAI School</a> 15 модулів і три тарифи (START, PRO, MENTOR): від вибору першої машинки до клієнтів і цін. Не знаєш, який твій? Пройди <a href="level-test.html">гра-тест</a>.</p></details>
   </section>
 
   <section class="sec" id="book">
     <p class="k">контакти</p>
     <h2>Запис <span class="g">на сеанс</span></h2>
     <ol class="steps"><li>Обери дату та час у календарі</li><li>Опиши ідею й додай фото</li><li>Внеси передоплату 500 грн та отримай підтвердження</li></ol>
-    <a class="pill r" href="book.html">Записатися</a>
+    <div style="display:flex;justify-content:center;margin-top:28px"><a class="pill r" href="book.html">Записатися</a></div>
   </section>
 
   <section class="sec" id="map">
@@ -339,7 +347,7 @@ fetch("https://jtilygljejobpljcfqrd.supabase.co/rest/v1/portfolio_items?select=u
 <script>
 (function(){
 var f=document.getElementById("vf"),o=document.getElementById("vr"),c=document.getElementById("vc"),SBU="https://jtilygljejobpljcfqrd.supabase.co";
-var PN={start:"START",pro:"PRO",group:"GROUP",lab:"LAB",mentor:"MENTOR"};
+var PN={start:"START",pro:"PRO",mentor:"MENTOR"};
 function L(u,e){return (window.YY&&YY.lang&&YY.lang()==="en")?e:u}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
 f.addEventListener("submit",function(e){
@@ -347,10 +355,10 @@ f.addEventListener("submit",function(e){
   o.style.display="block";o.innerHTML='<p style="color:var(--dim)">'+L("Перевіряю...","Checking...")+'</p>';
   fetch(SBU+"/rest/v1/rpc/verify_certificate",{method:"POST",headers:{apikey:window.__YYK,Authorization:"Bearer "+window.__YYK,"Content-Type":"application/json"},body:JSON.stringify({p_code:code})})
   .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){
-    if(!a.length){o.innerHTML='<p style="color:#f08a7a">'+L("Сертифікат із таким кодом не знайдено. Перевір код.","No certificate with this code. Check the code.")+'</p>';return}
+    if(!a.length){o.innerHTML='<p style="color:#f08a7a">'+L("Диплом із таким кодом не знайдено. Перевір код.","No diploma with this code. Check the code.")+'</p>';return}
     var r=a[0],d=new Date(r.issued_on+"T00:00:00").toLocaleDateString(L("uk-UA","en-GB"),{day:"numeric",month:"long",year:"numeric"});
-    if(r.revoked){o.innerHTML='<p style="color:#f08a7a">'+L("Сертифікат відкликано.","This certificate has been revoked.")+'</p>';return}
-    o.innerHTML='<p style="color:#9fd3a8;font-weight:500">✓ '+L("Сертифікат справжній","Certificate is genuine")+'</p><p style="margin-top:8px"><b>'+esc(r.full_name)+'</b><br><span style="color:var(--dim)">'+esc(PN[r.plan]||r.plan)+' · '+esc(d)+'</span></p><a class="pill" style="margin-top:14px;padding:12px 20px;font-size:11px" href="certificate.html?c='+encodeURIComponent(code)+'">'+L("Відкрити сертифікат","Open certificate")+'</a>';
+    if(r.revoked){o.innerHTML='<p style="color:#f08a7a">'+L("Диплом відкликано.","This diploma has been revoked.")+'</p>';return}
+    o.innerHTML='<p style="color:#9fd3a8;font-weight:500">✓ '+L("Диплом справжній","Diploma is genuine")+'</p><p style="margin-top:8px"><b>'+esc(r.full_name)+'</b><br><span style="color:var(--dim)">'+esc(PN[r.plan]||r.plan)+' · '+esc(d)+'</span></p><a class="pill" style="margin-top:14px;padding:12px 20px;font-size:11px" href="diploma.html?c='+encodeURIComponent(code)+'">'+L("Відкрити диплом","Open diploma")+'</a>';
   }).catch(function(){o.innerHTML='<p style="color:#f08a7a">'+L("Помилка зʼєднання. Спробуй пізніше.","Connection error. Try again later.")+'</p>'});
 });
 })();
@@ -386,19 +394,19 @@ care:{l:"Догляд за тату",k:["догляд","уход","загоєн"
  t:"Догляд залежить від захисту: плівка або пелюшка. Головне: не чесати й не здирати лущення, без басейну, сауни, алкоголю та прямого сонця (SPF 50+). Повна покрокова інструкція є в картці загоєння.",
  a:[["Картка загоєння","zagoenya.html"]],c:["health","msg"]},
 school:{l:"Навчання (школа)",k:["навчан","обучен","курс","школ","урок","вчитис","учиться","учень","учні","ученик","початківц","новачк","новичк","наставн","ментор","тарифи","тариф","підписк","подписк","school","learn","course","lesson","teach","mentor","plan","plans","subscription"],
- t:"YYOKAI School: програма тату-майстра з 9 модулів.\nТарифи:\n• START $10/міс: швидкі посібники;\n• PRO $30/міс: домашні та перевірка спікером;\n• GROUP $350: онлайн-курс у групі 10–15 майстрів, 8 тижнів;\n• LAB $500: 2 місяці з особистим куратором;\n• MENTOR $800: 3 місяці наставництва та практика на 1–2 моделях у студії.\nНа старших тарифах видаються онлайн- та фізичний сертифікат.",
- a:[["Пройти тест рівня","level-test.html"],["Усі тарифи","school.html#plans"]],c:["pay","certver","academybuy"]},
+ t:"YYOKAI School: онлайн-навчання з татуювання, 15 модулів, 3 тарифи, разова оплата.\n• START $99: модулі 1–8, доступ 3 місяці, диплом про проходження;\n• PRO $199: усі 15 модулів, доступ 6 місяців, диплом, перевірка домашніх;\n• MENTOR $449: усе з PRO + особисте ведення й зворотний звʼязок, доступ 12 місяців.\nУ кожному модулі: уроки, тест і домашка. Диплом про проходження видається після перевірки домашніх. Практика у студії на моделях: окремо, після диплома.",
+ a:[["Пройти гра-тест","level-test.html"],["Тарифи","school.html#plans"]],c:["pay","certver","academybuy"]},
 pay:{l:"Оплата курсу",k:["оплат курс","як оплатити","як сплатити","оплатити курс","pay for","payment","how to pay","paid"],
- t:"Оплата курсу:\n1. Створи профіль і обери тариф у кабінеті.\n2. Переказ на картку за реквізитами в кабінеті.\n3. Натисни «Я оплатив». Майстер підтвердить оплату й відкриє доступ.",
+ t:"Оплата курсу:\n1. Створи профіль і обери тариф у кабінеті (є промокод: введи його на сторінці оплати).\n2. Переказ на картку за реквізитами в кабінеті.\n3. Натисни «Я оплатив». Майстер підтвердить оплату й відкриє доступ.",
  a:[["Створити профіль","academy.html#register"],["Увійти","academy.html#login"]],c:["school","msg"]},
-certver:{l:"Сертифікат",k:["сертифікат","сертификат","диплом","перевірити сертифікат","certificate","diploma","verify","code"],
- t:"Після завершення навчання видається онлайн-сертифікат (PRO, GROUP, LAB, MENTOR) та фізичний (GROUP, LAB, MENTOR). Кожен має унікальний код, який можна перевірити на цій сторінці.",
- a:[["Перевірити сертифікат","#verify"]],c:["school"]},
+certver:{l:"Диплом",k:["сертифікат","сертификат","диплом","перевірити диплом","certificate","diploma","verify","code"],
+ t:"Після проходження всіх уроків тарифу й схвалених домашніх майстер видає диплом про проходження. Це не державна кваліфікація, а підтвердження пройденої програми. Кожен диплом має унікальний код, який можна перевірити на цій сторінці.",
+ a:[["Перевірити диплом","#verify"]],c:["school"]},
 academy:{l:"Кабінет Academy",k:["академ","academy","кабінет","кабинет","увійти","вхід","пароль"],
- t:"Кабінет Academy: уроки, прогрес та сертифікати. Доступ до матеріалів відкривається після підтвердження оплати обраного тарифу.",
+ t:"Кабінет: уроки, прогрес, домашні та дипломи. Доступ (3, 6 або 12 місяців залежно від тарифу) відкривається після підтвердження оплати.",
  a:[["Відкрити кабінет","academy.html"]],c:["school","academybuy"]},
 academybuy:{l:"Як отримати доступ",k:["купити курс","купить курс","купити","купить","доступ","реєстр","регистр","створити профіль","профіль","профил","вартість курс","ціна курс","коштує курс","скільки коштує курс","сколько стоит курс","оплатити курс","кабінет","кабинет","увійти","вхід","пароль"],
- t:"Як отримати доступ:\n1. Пройди тест рівня (за бажанням).\n2. Створи профіль у кабінеті.\n3. Обери тариф, сплати й натисни «Я оплатив».\n4. Майстер підтвердить оплату й відкриє уроки.",
+ t:"Як отримати доступ:\n1. Пройди гра-тест (за бажанням).\n2. Створи профіль у кабінеті.\n3. Обери тариф, сплати й натисни «Я оплатив».\n4. Майстер підтвердить оплату й відкриє уроки.",
  a:[["Створити профіль","academy.html#register"],["Увійти","academy.html#login"],["Тарифи","school.html#plans"]],c:["school","pay"]},
 place:{l:"Де студія",k:["студі","адрес","де ви","де знаход","де вас","де студ","де знайти","де розташ","где","как добраться","як дістатися","локац","карта","мапа","стрийськ","парковк"],
  t:"Студія Timeline, Львів, вул. Стрийська, 108, ЖК Національний.",
@@ -442,11 +450,11 @@ consult:{l:"Consultation and idea",k:["consultation","idea","custom","reference"
 flash:{l:"Flash designs",k:["flash","ready designs","ready-made"],t:"Flash designs are ready-made pieces, each available once. The page shows which are free and which are already tattooed. Pick a free one and open the fitting.",a:["Flash designs"]},
 portfolio:{l:"Work",k:["portfolio","work","examples","show me","style","japanese","fine-line","kitsune","yurei","oni"],t:"You can see the work in the portfolio and on Instagram. Main directions: Japanese graphic and fine-line.",a:["Portfolio","Instagram"]},
 care:{l:"Aftercare",k:["aftercare","care","healing","ointment","bepanthen","film","itch","peeling","pool","sauna","gym","alcohol","sun"],t:"Care depends on the cover: film or pad. The key rules: don't scratch or pick the peeling, no pool, sauna, alcohol or direct sun (SPF 50+). A full step-by-step guide is on the healing card.",a:["Healing card"]},
-school:{l:"Learning (school)",t:"YYOKAI School: a tattoo-artist program of 9 modules.\nPlans:\n• START $10/mo: quick guides;\n• PRO $30/mo: homework and speaker review;\n• GROUP $350: online cohort of 10–15 artists, 8 weeks;\n• LAB $500: 2 months with a personal curator;\n• MENTOR $800: 3 months of mentorship plus practice on 1–2 models in the studio.\nHigher plans include an online and a physical certificate.",a:["Take the level test","All plans"]},
-pay:{l:"Paying for the course",t:"Paying for the course:\n1. Create a profile and choose a plan in your cabinet.\n2. Transfer to the card shown in the cabinet.\n3. Press “I paid”. The master confirms the payment and opens access.",a:["Create profile","Sign in"]},
-certver:{l:"Certificate",t:"After completing the program you receive an online certificate (PRO, GROUP, LAB, MENTOR) and a physical one (GROUP, LAB, MENTOR). Each has a unique code that can be verified on this page.",a:["Verify a certificate"]},
-academy:{l:"Academy cabinet",t:"The Academy cabinet holds lessons, progress and certificates. Access to materials opens after your chosen plan is confirmed.",a:["Open cabinet"]},
-academybuy:{l:"How to get access",t:"How to get access:\n1. Take the level test (optional).\n2. Create a profile in the cabinet.\n3. Choose a plan, pay and press “I paid”.\n4. The master confirms the payment and opens the lessons.",a:["Create profile","Sign in","Plans"]},
+school:{l:"Learning (school)",t:"YYOKAI School: online tattoo training, 15 modules, 3 plans, one-time payment.\n• START $99: modules 1–8, 3 months of access, completion diploma;\n• PRO $199: all 15 modules, 6 months of access, diploma, homework review;\n• MENTOR $449: everything in PRO + personal guidance and feedback, 12 months of access.\nEvery module has lessons, a test and homework. A completion diploma is issued after your homework is reviewed. Studio practice on models is separate, after the diploma.",a:["Play the level test","Plans"]},
+pay:{l:"Paying for the course",t:"Paying for the course:\n1. Create a profile and choose a plan in your cabinet (have a promo code? enter it on the payment page).\n2. Transfer to the card shown in the cabinet.\n3. Press “I paid”. The master confirms the payment and opens access.",a:["Create profile","Sign in"]},
+certver:{l:"Diploma",t:"After you finish all lessons of your plan and your homework is approved, the master issues a completion diploma. It is not a state qualification, it confirms the programme you completed. Each diploma has a unique code that can be verified on this page.",a:["Verify a diploma"]},
+academy:{l:"Academy cabinet",t:"The cabinet holds lessons, progress, homework and diplomas. Access (3, 6 or 12 months depending on the plan) opens once your payment is confirmed.",a:["Open cabinet"]},
+academybuy:{l:"How to get access",t:"How to get access:\n1. Play the level test (optional).\n2. Create a profile in the cabinet.\n3. Choose a plan, pay and press “I paid”.\n4. The master confirms the payment and opens the lessons.",a:["Create profile","Sign in","Plans"]},
 place:{l:"Where is the studio",k:["where","address","location","map","how to get","parking","studio"],t:"Timeline studio, Lviv, 108 Stryiska St., Natsionalnyi residential complex.",a:["Open on map","Directions"]},
 status:{l:"Request status",k:["status","my request","confirmed","waiting"],t:"You can see your request status on the booking page, it updates automatically:\n• “Wait for the master’s reply”;\n• “Booking confirmed” after the payment check;\n• “Booking cancelled” if the master cancels.",a:["Booking page"]},
 cancel:{l:"Reschedule or cancel",k:["cancel","reschedule","move","change date","can't come"],t:"To reschedule or cancel, message the master with your name and the date and time of the booking.",a:["Message the master","Instagram"]},
@@ -595,7 +603,7 @@ var D={
 "Введи код із сертифіката YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School certificate to confirm it is genuine.",
 "Пройти тест рівня":"Take the level test","Дивитись тарифи":"See plans",
 /* спільне для сторінок школи/кабінету */
-"Тест рівня":"Level test","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
+"Тест рівня":"Level test","Гра-тест рівня":"Level test (game)","Перевірка диплома":"Diploma check","диплом":"diploma","Диплом":"Diploma","Перевірити диплом":"Verify diploma","Школа та шляхи":"School and tracks","Введи код із диплома YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School diploma to make sure it is genuine.","Шляхи":"Tracks","Пройти гра-тест":"Play the level test","Дивитись шляхи":"See tracks","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
 "Пароль":"Password","Імʼя":"Name","Телефон":"Phone","Надіслати":"Send","Скасувати":"Cancel","Закрити":"Close","Зберегти":"Save","Завантаження…":"Loading…","Помилка":"Error"
 };
 var L='uk';try{L=localStorage.getItem('yy_lang')||'uk'}catch(e){}
@@ -657,5 +665,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script>(function(){var U="https://jtilygljejobpljcfqrd.supabase.co",K=window.__YYK;function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]})}
+fetch(U+"/rest/v1/partners_public?select=*&place=in.(shop,both)&order=position.asc",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.json()}).then(function(a){if(!a||!a.map||!a.length)return;
+document.getElementById("shopl").innerHTML=a.map(function(p){var t=(p.image_url?'<img src="'+e(p.image_url)+'" alt="" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:16px;margin-bottom:14px">':"")+'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font:600 1.05rem var(--d)">'+e(p.name)+'</b>'+(p.discount?'<span class="g" style="font:700 .95rem var(--d);white-space:nowrap">'+e(p.discount)+'</span>':"")+'</div>'+(p.descr?'<p style="margin-top:8px;font-size:14px;color:var(--dim)">'+e(p.descr)+'</p>':"");
+return p.url?'<a class="card" style="margin:0;display:block" href="'+e(p.url)+'" target="_blank" rel="noopener">'+t+'</a>':'<div class="card" style="margin:0">'+t+'</div>'}).join("");document.getElementById("shop").style.display="block";var m=document.getElementById("mshop");if(m)m.style.display=""}).catch(function(){})})();</script>
 </body>
 </html>
