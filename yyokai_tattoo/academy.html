@@ -439,6 +439,8 @@ async function saveTg(){await sb.rpc("set_profile_extra",{p_tg:$("ptg").value.tr
 /* ---------- оплата ---------- */
 const CARD_FMT="4149 6090 5981 7330";
 function price(p){return Math.max(1,Math.round(p.usd*(100-promo.pct)/100))}
+var PM="manual";
+try{sb.from("settings").select("value").eq("key","pay_mode").maybeSingle().then(function(r){var v=r&&r.data&&r.data.value;if(v&&v!==PM){PM=String(v);if(view==="pay")render()}}).catch(function(){})}catch(e){}
 function payV(){
   const P=planOf(sel);
   const pend=enr.filter(e=>e.status==="pending");
@@ -452,12 +454,23 @@ function payV(){
    '<label class="chk"><input type="checkbox" id="o1" onchange="payBtn()"><span>'+L("Я приймаю ","I accept the ")+'<a href="legal.html#offer" target="_blank">'+L("Публічну оферту","Public offer")+'</a>'+L(" і "," and ")+'<a href="legal.html#refund" target="_blank">'+L("Правила повернення","Refund policy")+'</a>.</span></label>'+
    '<label class="chk"><input type="checkbox" id="o2" onchange="payBtn()"><span>'+L("Я прошу відкрити доступ до цифрового курсу одразу після оплати й розумію, що після початку надання контенту право на повернення може бути обмежене.","I ask to open access to the digital course right after payment and understand that once content is provided the right to a refund may be limited.")+'</span></label>'+
    '<p class="sub" style="font-size:12px;margin:6px 0 12px">'+L("Кнопка оплати стане активною після підтвердження обох пунктів.","The pay button becomes active once both items are confirmed.")+'</p>'+
-   '<p class="sub" style="margin-bottom:8px">'+L("Картка для переказу","Card for transfer")+':</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+CARD+'\');this.textContent=\''+L("Скопійовано ✓","Copied ✓")+'\'">'+CARD_FMT+' · '+L("копіювати","copy")+'</button>'+
+   (PM!=="manual"?'<button class="btn s wide" id="cardpay" disabled onclick="payCard()">'+L("Оплатити карткою · $","Pay by card · $")+price(P)+'</button><p class="msg" id="cm2"></p><p class="sub" style="margin:14px 0 8px;font-size:13px">'+L("Або переказ на картку:","Or transfer to a card:")+'</p>':'')+
+   '<p class="sub" style="margin-bottom:8px">'+(PM!=="manual"?'':L("Картка для переказу","Card for transfer")+':')+'</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+CARD+'\');this.textContent=\''+L("Скопійовано ✓","Copied ✓")+'\'">'+CARD_FMT+' · '+L("копіювати","copy")+'</button>'+
    '<p class="sub" style="font-size:13px;margin:10px 0">'+L("Сума в гривні за курсом на день оплати, точну суму підтвердить майстер у Telegram. У призначенні вкажи імʼя та тариф ","The amount is in UAH at the day’s rate; the master confirms the exact sum in Telegram. Put your name and the plan in the note: ")+P.name+'.</p>'+
    '<button class="btn s wide" id="paid" disabled onclick="paid()">'+L("Я оплатив(ла) · $","I paid · $")+price(P)+'</button><p class="msg" id="pm"></p></div>'+
    '<div class="row" style="justify-content:center;margin-top:10px"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Проблеми з оплатою?","Payment problems?")+'</a></div>';
   return h}
-function payBtn(){const b=$("paid");if(b)b.disabled=!($("o1").checked&&$("o2").checked)}
+function payBtn(){const ok=$("o1").checked&&$("o2").checked;const b=$("paid");if(b)b.disabled=!ok;const c=$("cardpay");if(c)c.disabled=!ok}
+async function payCard(){
+  const p=planOf(sel);if(!p)return;const b=$("cardpay"),m=$("cm2");b.disabled=true;m.className="msg";m.textContent=L("Готуємо оплату…","Preparing payment…");
+  try{
+    const {data:ss}=await sb.auth.getSession();const tok=ss&&ss.session&&ss.session.access_token;
+    const r=await fetch(SB_URL+"/functions/v1/pay?a=create",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok,"apikey":SB_KEY},body:JSON.stringify({plan:p.id,promo:promo.pct?promo.code:""})});
+    const j=await r.json();
+    if(!r.ok||!j.url)throw new Error(j.error||"error");
+    if(j.fields){const f=document.createElement("form");f.method="POST";f.action=j.url;Object.keys(j.fields).forEach(function(k){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=j.fields[k];f.appendChild(i)});document.body.appendChild(f);f.submit()}
+    else location.href=j.url;
+  }catch(e){b.disabled=false;m.textContent=L("Не вдалося почати оплату. Спробуй ще раз або переказ на картку.","Could not start payment. Try again or use the card transfer.")}}
 async function applyPromo(){const c=$("pcode").value.trim().toUpperCase();if(!c){promo={code:"",pct:0};return render()}
   const {data}=await sb.rpc("check_promo",{p_code:c});promo={code:c,pct:Number(data)||0};render();if(!promo.pct){const m=$("pcm");if(m){m.className="msg";m.textContent=L("Промокод не знайдено.","Promo code not found.")}}}
 async function paid(){
