@@ -180,6 +180,7 @@ details.f{border-top:1px solid var(--line);padding:12px 0}details.f summary{curs
 .mb{text-align:left;margin:16px 0;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.mb>b{display:block;font:600 13px var(--d);margin-bottom:6px}.mb p{margin:4px 0;color:var(--dim)}.ml{padding-left:18px;color:var(--dim)}.ml li{margin:3px 0}.trm b{color:var(--t)}
 .les.cur{border-color:var(--a1);background:rgba(228,36,27,.08)}.les.tst{margin-top:6px;border-style:dashed}.les.lk{opacity:.5}.tag.cur{background:var(--a1);color:#fff}
 .qres{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}.qres.ok{border-color:rgba(125,255,177,.5)}.qres.bad{border-color:rgba(228,36,27,.4)}.qres p{margin:4px 0}.wl{margin-top:8px}.wl p{color:var(--dim);font-size:14px}
+.vid.soonv{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;border-radius:16px;border:1px dashed var(--line);background:rgba(255,255,255,.03);color:var(--dim);padding:20px}
 @media(prefers-reduced-motion:reduce){.btn.s::before{animation:none}}
 </style></head>
 <body>
@@ -476,24 +477,25 @@ function lessonV(){
   if(!b){fetchLesson(l.id);return back+'<div class="card"><p class="sub">'+L("Завантаження…","Loading…")+'</p></div>'}
   const d=done.has(l.id),mine=hw.filter(h=>h.lesson_id===l.id),qz=Array.isArray(b.quiz)&&b.quiz.length?b.quiz:null;
   const m=b.meta||{},co=courses.find(c=>c.id===l.course_id),li=function(arr){return '<ul class="ml">'+arr.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'};
-  const stp=[[L("Відео","Video"),!!b.video_url],[L("Конспект","Notes"),!!b.body],[L("Практика","Practice"),!!m.practice],[L("Домашка","Homework"),!!l.hw_prompt],[L("Тест","Test"),!!qz]].filter(function(x){return x[1]});
+  const stp=[[L("Відео","Video"),true],[L("Конспект","Notes"),!!b.body],[L("Практика","Practice"),!!m.practice],[L("Домашка","Homework"),!!l.hw_prompt],[L("Тест","Test"),!!qz]].filter(function(x){return x[1]});
   let h=back+'<div class="card view"><div class="k" style="font:500 11px var(--d);letter-spacing:.14em;color:var(--a1)">'+(co?esc(co.title).toUpperCase():"")+(m.minutes?' · '+m.minutes+' '+L("ХВ","MIN"):'')+'</div><h3 class="h3" style="font-size:1.35rem;margin-top:6px">'+esc(l.title)+'</h3>'+
     '<div class="stp">'+stp.map(function(x,i){return '<span><i>'+(i+1)+'</i>'+x[0]+'</span>'}).join("")+'</div>'+
+    (b.video_url?'<div class="vid">'+emb(b.video_url)+'</div>':'<div class="vid soonv"><span>🎬 '+L("Відео до цього уроку зʼявиться незабаром","The video for this lesson is coming soon")+'</span></div>')+
     (m.goal?'<div class="mb"><b>🎯 '+L("Ціль уроку","Lesson goal")+'</b><p>'+esc(m.goal)+'</p></div>':'')+
     (Array.isArray(m.learn)&&m.learn.length?'<div class="mb"><b>'+L("Що ти дізнаєшся","What you will learn")+'</b>'+li(m.learn)+'</div>':'')+
-    (b.video_url?'<div class="vid">'+emb(b.video_url)+'</div>':'')+'<div class="txt">'+lk(esc(b.body||""))+'</div>'+
+    '<div class="txt">'+lk(esc(b.body||""))+'</div>'+
     (Array.isArray(m.terms)&&m.terms.length?'<div class="mb"><b>🔑 '+L("Ключові терміни","Key terms")+'</b>'+m.terms.map(function(t){return '<p class="trm"><b>'+esc(t[0])+'</b>'+(t[1]?' — '+esc(t[1]):'')+'</p>'}).join("")+'</div>':'')+
     (m.practice?'<div class="mb"><b>🛠 '+L("Практичне завдання","Practice task")+'</b><p>'+lk(esc(m.practice))+'</p></div>':'')+
     (m.criteria?'<div class="mb"><b>✅ '+L("Критерії оцінки","Assessment criteria")+'</b><p>'+lk(esc(m.criteria))+'</p></div>':'')+
     (Array.isArray(m.materials)&&m.materials.length?'<div class="mb"><b>📎 '+L("Додаткові матеріали","Extra materials")+'</b>'+m.materials.map(function(x){return '<p><a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a></p>'}).join("")+'</div>':'')+
     '</div>';
-  if(qz){if(SEQ)h+='<div class="card quiz"><h4 class="h3">📝 '+L("Самостійна робота","Quiz")+'</h4>'+(d?'<p class="sub">✓ '+L("Зараховано.","Passed.")+'</p>':'<p class="sub" style="margin-bottom:8px">'+L("Прохідний бал 70%. Після зарахування відкриється наступний урок.","Pass mark 70%. The next lesson unlocks after you pass.")+'</p>'+qz.map(function(q,i){return qHtml(q,i,"q")}).join("")+'<button class="btn s wide" id="qb" onclick="submitQuiz(\''+l.id+'\')">'+L("Здати","Submit")+'</button><p class="msg" id="qm"></p>')+quizRes(l.id,qz)+'</div>';
-    else h+='<div class="card quiz"><h4 class="h3">🧠 '+L("Тест модуля","Module test")+'</h4>'+(d?'<p class="sub">✓ '+L("Тест пройдено.","Test passed.")+'</p>':qz.map((q,i)=>'<div class="qq"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>'+q.o.map((o,j)=>'<label class="chk"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join("")+'</div>').join("")+'<button class="btn s" onclick="checkQuiz(\''+l.id+'\')">'+L("Перевірити","Check")+'</button><p class="msg" id="qm"></p>')+'</div>'}
   if(l.hw_prompt){
     h+='<div class="card hwb"><h4 class="h3">✍ '+L("Домашнє завдання","Homework")+'</h4><p>'+esc(l.hw_prompt)+'</p>';
     if(mine.length)h+=mine.map(x=>'<div class="hwi '+x.status+'"><b>'+({submitted:L("На перевірці","In review"),approved:L("Схвалено ✓","Approved ✓"),revision:L("На доопрацювання","Needs revision")}[x.status])+'</b>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.feedback?'<p class="fb">💬 '+esc(x.feedback)+'</p>':'')+'</div>').join("");
-    if(!mine.some(x=>x.status==="approved"))h+='<textarea id="hwt" rows="3" placeholder="'+L("Твоя відповідь або коментар","Your answer or comment")+'"></textarea><input id="hwf" type="file" accept="image/*,video/*" multiple><p class="sub" style="font-size:12px">'+L("До 3 файлів, фото або відео до 50 МБ","Up to 3 files, photos or videos up to 50 MB")+'</p><button class="btn s" id="hws" onclick="sendHw(\''+l.id+'\')">'+L("Здати домашку (+30 XP)","Submit homework (+30 XP)")+'</button><p class="msg" id="hwm"></p>';
+    if(!mine.some(x=>x.status==="approved"))h+=(Array.isArray(m.checklist)&&m.checklist.length?'<div class="mb"><b>☑ '+L("Чеклист перед здачею","Checklist before submitting")+'</b>'+m.checklist.map(function(x,i){return '<label class="chk"><input type="checkbox" class="hck" value="'+i+'"><span>'+esc(x)+'</span></label>'}).join("")+'</div>':'')+'<textarea id="hwt" rows="3" placeholder="'+L("Твоя відповідь або коментар","Your answer or comment")+'"></textarea>'+(m.hw_type==="text"?'':'<input id="hwf" type="file" accept="'+(m.hw_type==="photo"?"image/*":m.hw_type==="video"?"video/*":"image/*,video/*")+'" multiple>')+'<p class="sub" style="font-size:12px">'+L("До 3 файлів, фото або відео до 50 МБ","Up to 3 files, photos or videos up to 50 MB")+'</p><button class="btn s" id="hws" onclick="sendHw(\''+l.id+'\')">'+L("Здати домашку (+30 XP)","Submit homework (+30 XP)")+'</button><p class="msg" id="hwm"></p>';
     h+='</div>'}
+  if(qz){if(SEQ)h+='<div class="card quiz"><h4 class="h3">📝 '+L("Самостійна робота","Quiz")+'</h4>'+(d?'<p class="sub">✓ '+L("Зараховано.","Passed.")+'</p>':'<p class="sub" style="margin-bottom:8px">'+L("Прохідний бал 70%. Після зарахування відкриється наступний урок.","Pass mark 70%. The next lesson unlocks after you pass.")+'</p>'+qz.map(function(q,i){return qHtml(q,i,"q")}).join("")+'<button class="btn s wide" id="qb" onclick="submitQuiz(\''+l.id+'\')">'+L("Здати","Submit")+'</button><p class="msg" id="qm"></p>')+quizRes(l.id,qz)+'</div>';
+    else h+='<div class="card quiz"><h4 class="h3">🧠 '+L("Тест модуля","Module test")+'</h4>'+(d?'<p class="sub">✓ '+L("Тест пройдено.","Test passed.")+'</p>':qz.map((q,i)=>'<div class="qq"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>'+q.o.map((o,j)=>'<label class="chk"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join("")+'</div>').join("")+'<button class="btn s" onclick="checkQuiz(\''+l.id+'\')">'+L("Перевірити","Check")+'</button><p class="msg" id="qm"></p>')+'</div>'}
   if(!qz)h+='<div class="row" style="margin-top:14px"><button class="btn '+(d?"":"s")+'" onclick="mark(\''+l.id+'\')">'+(d?L("Пройдено ✓ (зняти)","Done ✓ (undo)"):L("Завершити урок +","Complete lesson +")+(l.xp||50)+" XP")+'</button></div>';
   return h}
 async function fetchLesson(id){const {data}=await sb.rpc("lesson_body",{p_id:id});LB[id]=(data&&data[0])||{body:"",video_url:null,quiz:null,meta:null};if(view==="lesson"&&curL===id)render()}
@@ -600,8 +602,11 @@ async function mark(id){
   render();celebrate(before,xp0);
 }
 async function sendHw(lid){
-  const t=$("hwt").value.trim(),fs=[...$("hwf").files].slice(0,3),m=$("hwm");
+  const m=$("hwm"),cks=[].slice.call(document.querySelectorAll(".hck"));
+  if(cks.length&&cks.some(function(c){return !c.checked})){m.textContent=L("Познач усі пункти чеклиста.","Tick all checklist items.");return}
+  const t=$("hwt").value.trim(),fs=$("hwf")?[...$("hwf").files].slice(0,3):[];
   if(!t&&!fs.length){m.textContent=L("Додай текст або файл.","Add text or a file.");return}
+  const lm=(LB[lid]&&LB[lid].meta)||{};if((lm.hw_type==="photo"||lm.hw_type==="video")&&!fs.length){m.textContent=lm.hw_type==="photo"?L("Додай фото роботи.","Add a photo of your work."):L("Додай відео.","Add a video.");return}
   $("hws").disabled=true;m.textContent=L("Завантажую…","Uploading…");
   const paths=[];
   for(const f of fs){
