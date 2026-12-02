@@ -179,10 +179,12 @@ textarea{min-height:64px}
   <section class="card">
     <div class="head"><h2 style="margin:0">💳 Оплата карткою (еквайринг)</h2></div>
     <label>Спосіб оплати в кабінеті учня</label>
-    <select id="pmode" style="width:100%"><option value="manual">Ручний переказ (зараз)</option><option value="mono">Plata by Mono</option><option value="liqpay">LiqPay</option><option value="wayforpay">WayForPay</option></select>
+    <select id="pmode" style="width:100%" onchange="drawKeys()"><option value="manual">Ручний переказ (зараз)</option><option value="mono">Plata by Mono</option><option value="liqpay">LiqPay</option><option value="wayforpay">WayForPay</option></select>
     <label style="margin-top:12px">Курс USD → UAH (для рахунку в гривні)</label>
     <div class="row"><input id="pfx" type="number" step="0.01" min="1" placeholder="41.50" style="flex:1"><button class="btn" onclick="savePay()">Зберегти</button></div>
-    <div class="fh">Ключі провайдера додаються в Supabase → Edge Functions → Secrets (див. pay-setup.md). Тут лише перемикач. Потрібен school9.sql.</div>
+    <div id="pk" style="margin-top:12px"></div>
+    <button class="btn" style="margin-top:10px" onclick="saveKeys()">Зберегти ключі</button>
+    <div class="fh">Ключі бачить лише адмін, назад у форму вони не підставляються (порожнє поле = не змінювати). Потрібні school9.sql і school10.sql. Перед реальними грошима перевір у тестовому режимі провайдера.</div>
     <h3 style="margin:16px 0 6px">Останні платежі</h3><div id="paylist" class="fh">—</div>
   </section>
   </div>
@@ -733,11 +735,17 @@ async function loadExtra(){
   const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
-  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();
+  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
 }
 function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
 async function upPr(inp){const f=inp.files[0];if(!f)return;try{toast("Завантажую…");const url=await putFile("site",await shrink(f,1400),"jpg");const r=await sb.from("settings").upsert({key:"school_portrait",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_portrait=url;rPr();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e))}inp.value=""}
+const PKF={mono:[["MONO_TOKEN","Токен мерчанта Mono"]],liqpay:[["LIQPAY_PUBLIC","Public key"],["LIQPAY_PRIVATE","Private key"]],wayforpay:[["WFP_ACCOUNT","Merchant account"],["WFP_SECRET","Secret key"],["WFP_DOMAIN","Домен сайту (без https)"]]};
+let PKS=new Set();
+async function drawKeys(){const r=await sb.from("pay_secrets").select("key");PKS=new Set((r.data||[]).map(x=>x.key));const m=$("pmode").value,f=PKF[m];const el=$("pk");
+  el.innerHTML=f?f.map(x=>'<label>'+x[1]+(PKS.has(x[0])?' <span style="color:#7dffb1">✓ збережено</span>':'')+'</label><input id="pk_'+x[0]+'" type="password" autocomplete="off" placeholder="'+(PKS.has(x[0])?'•••••• (залиш порожнім, щоб не міняти)':'встав значення')+'">').join(""):'<div class="fh">Для ручного переказу ключі не потрібні.</div>'}
+async function saveKeys(){const f=PKF[$("pmode").value];if(!f)return toast("Оберіть провайдера");const rows=[];f.forEach(x=>{const v=$("pk_"+x[0]).value.trim();if(v)rows.push({key:x[0],value:v})});
+  if(!rows.length)return toast("Нічого не змінено");const r=await sb.from("pay_secrets").upsert(rows,{onConflict:"key"});toast(r.error?r.error.message+" (виконай school10.sql)":"Ключі збережено ✓");drawKeys()}
 async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
   const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
 async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
