@@ -47,12 +47,12 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
 /* Спільна шапка, меню, соцмережі та логотип для academy.html і book.html */
 (function(){
   var SOC=[
-   ['Instagram','https://instagram.com/yyokai.tattoo','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#fff"/>'],
-   ['Threads','https://www.threads.net/@yyokai.tattoo','<text x="12" y="17.5" text-anchor="middle" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#fff" stroke="none">@</text>'],
-   ['TikTok','https://www.tiktok.com/@yyokai.tattoo','<path d="M16.5 3c.3 2.3 1.7 3.9 4 4.1v3c-1.5 0-2.9-.5-4-1.3v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3z" fill="#fff" stroke="none"/>'],
-   ['YouTube','https://www.youtube.com/@yyokai.tattoo','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>'],
-   ['Pinterest','https://www.pinterest.com/yyokaitattoo','<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Georgia,serif" fill="#fff" stroke="none">P</text>'],
-   ['Telegram','https://t.me/yyokaitattoo','<path d="M21.5 3.5L2.5 10.8l6 2.2 2 6.4 3.2-3.9 5.2 3.8z"/><path d="M8.5 13l9-6.5"/>']];
+   ['Instagram','https://www.instagram.com/yyokai.tattoo?lqvp=MXhhNGJvNmZ5ZnljNQ==','<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#fff"/>'],
+   ['Threads','https://www.threads.com/@yyokai.tattoo?igshid=NTc4MTIwNjQ2YQ==','<text x="12" y="17.5" text-anchor="middle" font-size="19" font-family="Arial,sans-serif" font-weight="700" fill="#fff" stroke="none">@</text>'],
+   ['TikTok','https://www.tiktok.com/@yyokai.ink','<path d="M16.5 3c.3 2.3 1.7 3.9 4 4.1v3c-1.5 0-2.9-.5-4-1.3v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.1a2.7 2.7 0 1 0 1.8 2.5V3z" fill="#fff" stroke="none"/>'],
+   ['YouTube','https://youtube.com/@darkarchive_docs?si=tFIle6sLPRQXtyrh','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9l5 3-5 3z" fill="#fff"/>'],
+   ['Pinterest','https://pin.it/1THPh2kh9','<circle cx="12" cy="12" r="9"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Georgia,serif" fill="#fff" stroke="none">P</text>'],
+   ['Telegram','https://t.me/yyokai_ink','<path d="M21.5 3.5L2.5 10.8l6 2.2 2 6.4 3.2-3.9 5.2 3.8z"/><path d="M8.5 13l9-6.5"/>']];
   var links=[['Головна','./'],['Про майстра','./#about'],['Портфоліо','portfolio.html'],['Ціни','./#price'],['Вільні ескізи','esciz.html'],['Школа','school.html'],['Кабінет','academy.html'],['Функції','./#tools'],['Запис на сеанс','book.html'],['Контакти','./#map']];
   document.body.insertAdjacentHTML('afterbegin',
    '<header class="hdr"><a href="./" class="logo">YYOKAI</a><nav><a href="academy.html" aria-label="Кабінет"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.4-6.6 8.5-6.6s7.7 2.2 8.5 6.6"/></svg></a><button class="pill w" id="mb" type="button">Меню</button></nav></header>'+
@@ -217,7 +217,7 @@ function rt(src){
   fp();fl();ft();return o.join("")}
 const lk=t=>t.replace(/(https?:\/\/[^\s<]+)/g,u=>{const m=u.replace(/&amp;/g,"&"),id=(typeof ytId==="function")&&ytId(m);return id?'</div>'+ytCard(id,m)+'<div class="txt">':'<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--a1);text-decoration:underline">'+u+'</a>'});
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
-const CARD="4149609059817330",TG="https://t.me/yyokaitattoo";
+const CARD="4149609059817330",TG="https://t.me/yyokai_ink";
 const PLANS=[{"id": "start", "name": "START", "title": ["Старт", "Start"], "usd": 99, "price": "$99", "days": 90, "months": 3, "mods": 8, "ua": "Твій перший крок у професію: від безпеки та вибору обладнання до практики й підготовки до першого клієнта.", "en": "Your first step into the profession: from safety and choosing equipment to practice and preparing for your first client.", "badge": null}, {"id": "pro", "name": "PRO", "title": ["Про", "Pro"], "usd": 199, "price": "$199", "days": 180, "months": 6, "mods": 15, "ua": "Повна програма: усе зі START плюс композиція, персонажі, fine-line, фони, клієнти, ціни, портфоліо і власний стиль.", "en": "The full program: everything in START plus composition, characters, fine-line, backgrounds, clients, pricing, portfolio and your own style.", "badge": ["ХІТ", "BEST"]}, {"id": "mentor", "name": "MENTOR", "title": ["Ментор", "Mentor"], "usd": 449, "price": "$449", "days": 365, "months": 12, "mods": 15, "ua": "Усе з PRO та особиста підтримка протягом 12 місяців: розбори робіт, дзвінки, відповіді на питання.", "en": "Everything in PRO plus personal support for 12 months: work reviews, calls, answers to your questions.", "badge": ["VIP", "VIP"]}];
 const RANKS=[{x:0,k:"見",u:"Учень",e:"Apprentice"},{x:150,k:"弟",u:"Послідовник",e:"Disciple"},{x:400,k:"職",u:"Майстер-початківець",e:"Junior artist"},{x:800,k:"匠",u:"Ремісник",e:"Craftsman"},{x:1500,k:"師",u:"Сенсей",e:"Sensei"}];
 const LC="id,course_id,title,position,min_plan,xp,hw_prompt";
@@ -569,7 +569,7 @@ function chatV(){
   const QA=[[L("Як перевіряються домашні?","How is homework reviewed?"),L("Я переглядаю роботу та пишу відгук. Статус бачиш у розділі «ДЗ».","I review your work and write feedback. You see the status in the “HW” tab.")],[L("Коли видається диплом?","When is the diploma issued?"),L("Коли пройдено всі уроки тарифу й схвалено всі домашні. Диплом зʼявиться в профілі.","Once all lessons of your plan are done and all homework is approved. The diploma appears in your profile.")],[L("Скільки діє доступ?","How long does access last?"),L("START 3 місяці, PRO 6 місяців, MENTOR 12 місяців від підтвердження оплати.","START 3 months, PRO 6 months, MENTOR 12 months from payment confirmation.")]];
   return '<h2 class="hh" style="margin:6px 0 14px">'+L("Зв’язок","Contact")+'</h2><div class="card"><h3 class="h3">Telegram</h3><p class="sub" style="margin-bottom:14px">'+(mentor?L("У тебе тариф MENTOR: пиши мені, надсилай роботи й питання, домовляймось про дзвінки.","You have MENTOR: message me, send works and questions, and we will arrange calls."):L("Питання по курсу, оплаті чи доступу? Пиши мені.","Questions about the course, payment or access? Message me."))+'</p><a class="btn s" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати в Telegram","Message on Telegram")+'</a></div>'+
    '<div class="card"><h3 class="h3">'+L("Часті питання","FAQ")+'</h3>'+QA.map(x=>'<details class="f"><summary>'+x[0]+'</summary><p class="sub">'+x[1]+'</p></details>').join("")+'</div>'+
-   '<div class="card"><h3 class="h3">Instagram</h3><a class="btn" href="https://instagram.com/yyokai.tattoo" target="_blank" rel="noopener">@yyokai.tattoo</a></div>'}
+   '<div class="card"><h3 class="h3">Instagram</h3><a class="btn" href="https://www.instagram.com/yyokai.tattoo?lqvp=MXhhNGJvNmZ5ZnljNQ==" target="_blank" rel="noopener">@yyokai.tattoo</a></div>'}
 
 /* ---------- профіль ---------- */
 function profileV(){
