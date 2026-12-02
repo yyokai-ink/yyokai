@@ -67,140 +67,310 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
 })();
 
 });</script><style>
-.W{max-width:1060px;margin:0 auto;padding:0 var(--g)}
-.hero{padding:120px 0 40px;text-align:center}
-.eyebrow{font:500 11px var(--d);letter-spacing:.24em;text-transform:uppercase;color:var(--a1);margin-bottom:18px;display:block}
-.hero h1{font:400 clamp(2rem,9vw,4rem)/1.08 var(--d);max-width:18ch;margin:0 auto 18px}
-.hero p.l{color:var(--dim);max-width:46ch;margin:0 auto 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:40px auto 0;max-width:620px}
-.stats div{background:var(--card);border-radius:18px;padding:18px 8px}
-.stats b{display:block;font:400 clamp(1.3rem,6vw,2rem) var(--d)}.stats span{font-size:12px;color:var(--dim)}
-section.s{padding:64px 0 0}
-h2.t{font:400 clamp(1.5rem,6.5vw,2.4rem)/1.12 var(--d);margin-bottom:12px}
-.lead{color:var(--dim);max-width:54ch;margin-bottom:26px}
-.g3{display:grid;gap:12px;grid-template-columns:1fr}
-.g3 .card{margin:0}.g3 h3{font:400 1.05rem var(--d);margin-bottom:8px}.g3 p{color:var(--dim);font-size:15px}
-.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
-.steps li{background:var(--card);border-radius:18px;padding:20px 20px 20px 66px;position:relative;counter-increment:s}
-.steps li::before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--a2);display:grid;place-items:center;font:400 14px var(--d)}
-.steps b{font:400 1rem var(--d);display:block;margin-bottom:4px}.steps p{color:var(--dim);font-size:15px}
-.mods{list-style:none}
-.mods li{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
-.mods i{font:400 1rem var(--d);color:var(--a1);font-style:normal;flex:none;width:30px}
-.mods b{font:400 1rem var(--d);display:block;margin-bottom:4px}.mods p{color:var(--dim);font-size:15px}
-.plans{display:grid;gap:14px;grid-template-columns:1fr}
-.pl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;display:flex;flex-direction:column}
-.pl.feat{border-color:var(--a1)}
-.pl h3{font:400 1.5rem var(--d);letter-spacing:.04em}
-.pr{margin:8px 0 10px;color:var(--dim)}.pr b{font:400 2.2rem var(--d);color:var(--t)}
-.pd{color:var(--dim);font-size:15px;margin-bottom:14px}
-.pl ul{list-style:none;margin:0 0 22px;flex:1}
-.pl li{padding:8px 0 8px 22px;position:relative;font-size:15px;border-top:1px solid var(--line)}
-.pl li::before{content:"";position:absolute;left:2px;top:17px;width:8px;height:8px;background:var(--a1);transform:rotate(45deg)}
-.pl .pill{justify-content:center;text-align:center;padding:14px 20px;font-size:12px}
-.rec{display:none;position:absolute;top:-12px;left:22px;background:var(--a1);color:#fff;font:500 10px var(--d);letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
-.pl.me{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1)}.pl.me .rec{display:block}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:30px;border-radius:18px;background:var(--card)}
-table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px}
-th,td{padding:14px 12px;text-align:center;border-top:1px solid var(--line)}
-th{font:400 12px var(--d);border:0;letter-spacing:.06em}td:first-child{text-align:left;color:var(--dim);position:sticky;left:0;background:var(--card)}
-td.y{color:var(--a1);font-weight:600}td.n{color:var(--dim);opacity:.5}
-.cert{display:grid;gap:14px}
-.cc{background:linear-gradient(160deg,#17171a,#101012);border:1px solid var(--line);border-radius:24px;padding:30px 24px;text-align:center}
-.cc .seal{margin-bottom:14px}.cc h3{font:400 1.2rem var(--d);margin-bottom:8px}.cc p{color:var(--dim);font-size:14px}.cc code{display:inline-block;margin-top:12px;font:500 13px monospace;color:var(--a1);letter-spacing:.1em}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:400 1rem var(--d);list-style:none;display:flex;justify-content:space-between;gap:14px}
-summary::after{content:"+";color:var(--a1);font-size:1.3rem;line-height:1}details[open] summary::after{content:"–"}
-details p{color:var(--dim);margin-top:12px;max-width:62ch}
-.final{margin:70px 0 0;text-align:center;background:var(--card);border-radius:28px;padding:44px 22px}
-.final h2{font:400 clamp(1.5rem,7vw,2.5rem)/1.12 var(--d);margin-bottom:12px}.final p{color:var(--dim);max-width:44ch;margin:0 auto 24px}
-@media(min-width:760px){.g3{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(3,1fr)}.cert{grid-template-columns:1fr 1fr}.pl.feat{grid-column:span 1}}
-</style></head>
-<body>
+.W{max-width:680px;margin:0 auto;padding:0 var(--g)}
+.k{display:flex;align-items:center;gap:14px;font:500 11px var(--d);letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}.k::before{content:"";width:34px;height:1px;background:var(--a1)}
+h1.big,h2.big{font:600 clamp(1.7rem,8.6vw,3rem)/1.04 var(--d);text-transform:uppercase;letter-spacing:-.01em}h1.big b,h2.big b{color:var(--a1);font-weight:600;display:block}
+.hero{padding:22px 0 34px}.hero p.l{color:var(--dim);margin:20px 0 26px;max-width:44ch}
+.btns{display:grid;gap:12px}.btns .pill{justify-content:center;text-align:center}
+.pill.o{background:none;border:1px solid var(--line)}.pill.o:hover{background:var(--t)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.stats{text-align:center}.stats>div{display:flex;flex-direction:column;align-items:center;justify-content:center}.stats b{display:block;font:600 clamp(1.4rem,7vw,2.1rem) var(--d)}.stats span{font-size:12px;color:var(--dim)}
+section.s{padding:70px 0 0}
+.lnk{display:grid;gap:14px;margin-top:6px}.lc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:block}
+.lc small{font:500 11px var(--d);letter-spacing:.14em;color:var(--a1);text-transform:uppercase}.lc h3{font:600 1.15rem var(--d);text-transform:uppercase;margin:8px 0}.lc p{color:var(--dim);font-size:15px;margin-bottom:12px}.lc span{font-weight:500}
+.lead{color:var(--dim);max-width:52ch;margin:16px 0 26px}
+.st{display:grid;gap:0}.st .i{border:1px solid rgba(214,58,38,.45);border-radius:22px;padding:22px;background:var(--card);position:relative}.st .i+.i{margin-top:30px}.st .i+.i::before{content:"";position:absolute;left:50%;top:-30px;height:30px;width:1px;background:rgba(214,58,38,.6)}
+.st .i i{font:600 14px var(--d);color:var(--a1);font-style:normal}.st .i h3{font:600 1.05rem var(--d);text-transform:uppercase;margin:8px 0 6px}.st .i p{color:var(--dim);font-size:15px}
+.phone{margin:6px auto 0;max-width:300px;border-radius:34px;border:1px solid rgba(214,58,38,.5);background:#0c0c0d;padding:16px 14px 12px;box-shadow:0 0 60px rgba(214,58,38,.16)}
+.phone .tp{display:flex;justify-content:space-between;align-items:center;font:600 11px var(--d);padding:2px 4px 12px}.phone .tp span{color:var(--a1)}
+.phone .hr{background:linear-gradient(160deg,#2a1210,var(--card));border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}.phone .hr .sl{width:40px;height:40px;background:var(--a2);display:grid;place-items:center;font:400 22px serif;border-radius:4px;transform:rotate(-4deg)}
+.phone .hr div b{font:500 12px var(--d);display:block}.phone .hr div span{font-size:11px;color:var(--dim)}
+.phone .bar{height:6px;border-radius:3px;background:rgba(233,229,220,.1);margin:12px 4px}.phone .bar i{display:block;width:42%;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--a2),var(--a1))}
+.phone .ls div{display:flex;gap:10px;align-items:center;padding:11px 4px;border-top:1px solid var(--line);font-size:12px}.phone .ls em{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-style:normal;flex:none}.phone .ls .d em{background:var(--a1);border-color:var(--a1);color:#fff}
+.phone .tb{display:flex;justify-content:space-around;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:9px;color:var(--dim)}.phone .tb b{font-weight:500;color:var(--a1)}
+.why .r{padding:22px 0;border-top:1px solid var(--line)}.why .r i{font:600 13px var(--d);color:var(--a1);font-style:normal}.why .r h3{font:500 1.05rem var(--d);margin:8px 0}.why .r p{color:var(--dim);font-size:15px}
+.tr{display:grid;gap:16px}.t{position:relative;border:1px solid var(--line);border-radius:26px;padding:26px;background:var(--card)}
+.t.hit{border-color:var(--a1);background:linear-gradient(170deg,#2a1210,var(--card) 60%);box-shadow:0 0 50px rgba(214,58,38,.14)}
+.t.vip{border-color:#ff6a50;background:linear-gradient(170deg,#3a1511,var(--card) 62%);box-shadow:0 0 50px rgba(255,90,60,.12)}
+.bd{display:inline-flex;gap:6px;background:var(--a1);color:#fff;font:600 10px var(--d);letter-spacing:.14em;padding:7px 14px;border-radius:99px;margin-bottom:14px}.vip .bd{background:linear-gradient(90deg,#ff8a6a,#d63a26);color:#fff}
+.t h3{font:600 1.5rem var(--d);text-transform:uppercase}.t .pr{font:600 clamp(2.4rem,12vw,3.6rem)/1 var(--d);margin:16px 0 4px}.t .pr small{font-size:.38em;vertical-align:top;color:var(--dim)}
+.t .ac{color:var(--dim);font-size:13px;margin-bottom:14px}.t .d{color:var(--dim);font-size:15px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.t ul{list-style:none;margin-bottom:18px}.t li{padding:7px 0 7px 22px;position:relative;font-size:15px}.t li::before{content:"–";position:absolute;left:2px;color:var(--a1)}.t li.no{color:var(--dim);text-decoration:line-through;opacity:.55}.t li.no::before{color:var(--dim)}
+.t details{border:0;padding:0;margin-bottom:18px}.t summary{color:var(--a1);font:500 13px var(--d);cursor:pointer;list-style:none}.t summary::before{content:"▸ "}.t details[open] summary::before{content:"▾ "}.t details ul{margin:10px 0 0}
+.t .pill{width:100%;justify-content:center;text-align:center}.vip .pill{background:linear-gradient(90deg,#ff7a5c,#d63a26);color:#fff}
+.hint{margin-top:18px;border:1px dashed var(--line);border-radius:20px;padding:22px;text-align:center;color:var(--dim)}.hint .pill{margin-top:14px}
+.mods{margin-top:12px}.mods details{border-top:1px solid var(--line);padding:16px 0}.mods summary{cursor:pointer;font:500 .95rem var(--d);list-style:none;display:flex;gap:12px}.mods summary i{color:var(--a1);font-style:normal;flex:none}.mods details p{color:var(--dim);font-size:14px;margin:10px 0 0 34px}.mods .tg{font-size:11px;color:var(--a1);margin-left:34px}
+.me{display:grid;gap:16px;align-items:start}.me img{width:100%;border-radius:22px;aspect-ratio:4/5;object-fit:cover;background:var(--card)}.me h2{margin:0 0 16px}.me p{color:var(--dim);margin-bottom:12px}.me p b{color:var(--t);font-weight:500}
+.cb{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}.cb .h{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.cb .h .sl{width:38px;height:38px;border-radius:50%;background:var(--a2);display:grid;place-items:center;font:400 18px serif}.cb .h b{font:500 14px var(--d)}.cb .h small{display:block;color:var(--dim);font-size:12px}
+.cb .m{padding:18px 18px 8px;min-height:150px}.cb .b{max-width:88%;padding:12px 16px;border-radius:16px;margin-bottom:10px;font-size:15px;animation:up .4s var(--ease)}.cb .b.a{background:#232326;border-bottom-left-radius:4px}.cb .b.u{background:var(--a1);margin-left:auto;border-bottom-right-radius:4px}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.cb .q{padding:14px 18px 18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}.cb .q button{background:none;border:1px solid var(--a1);color:var(--t);border-radius:99px;padding:10px 16px;font:400 14px var(--b);cursor:pointer}.cb .q button:hover{background:rgba(214,58,38,.2)}
+details.f{border-top:1px solid var(--line);padding:18px 0}details.f:last-of-type{border-bottom:1px solid var(--line)}details.f summary{cursor:pointer;font:400 1rem var(--d);list-style:none;display:flex;justify-content:space-between;gap:14px}details.f summary::after{content:"+";color:var(--a1);font-size:1.4rem;line-height:1}details.f[open] summary::after{content:"–"}details.f p{color:var(--dim);margin-top:12px}
+.dp{display:grid;place-items:center;margin:22px 0}.dp .pp{width:min(78%,300px);aspect-ratio:.72;background:#0b0b0c;border:1px solid rgba(214,58,38,.6);border-radius:10px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 0 60px rgba(214,58,38,.22);position:relative;transform:rotate(-2deg)}
+.dp .pp::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,58,38,.35);border-radius:6px}.dp .pp .sl{width:62px;height:62px;margin:6px auto;background:var(--a2);display:grid;place-items:center;font:400 36px/1 serif;transform:rotate(-4deg);border-radius:4px}
+.dp small{font:500 9px var(--d);letter-spacing:.24em;color:var(--a1)}.dp b{font:600 15px var(--d);display:block}.dp span{font-size:10px;color:var(--dim)}
+.stp li{list-style:none;padding:22px 0;border-top:1px solid var(--line)}.stp i{font:600 13px var(--d);color:var(--a1);font-style:normal;display:block;margin-bottom:8px}
+.fin{margin-top:80px;padding:44px 0 6px}.fin p{color:var(--dim);margin:16px 0 26px}
+.ft{margin-top:70px;border-top:1px solid var(--line);padding:34px 0 50px}.ft h4{font:600 11px var(--d);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px}.ft a{display:block;padding:6px 0;color:var(--dim)}.ft small{display:block;margin-top:26px;color:var(--dim);opacity:.7}
+@media(min-width:900px){.W{max-width:960px}.btns{grid-template-columns:auto auto;justify-content:start}.lnk{grid-template-columns:1fr 1fr}.tr{grid-template-columns:repeat(3,1fr)}.me{grid-template-columns:1fr 1.2fr}.car a,.car div.ph{flex-basis:30%}.rev{flex-basis:44%}}
+.t.me2{outline:2px solid var(--a1)}
+
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:300;pointer-events:none;background:rgba(233,229,220,.05)}
+#sp i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--a2),var(--a1) 70%,#ff7a5c);box-shadow:0 0 14px rgba(214,58,38,.75);border-radius:0 3px 3px 0;will-change:transform}
+.who{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border:1px solid var(--line);border-radius:99px;background:rgba(21,21,23,.72);margin-bottom:22px}
+.who img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--a1);box-shadow:0 0 0 4px rgba(214,58,38,.18)}
+.who b{display:block;font:500 13px var(--d)}.who span{font-size:12px;color:var(--dim)}.who.np{padding-left:18px}.who.np img{display:none}
+.me{gap:26px}.pf{position:relative}.pf::before{content:"";position:absolute;inset:14px -6px -10px 14px;border:1px solid var(--a1);border-radius:24px;z-index:0}
+.pf img{position:relative;z-index:1}.pf .sl{position:absolute;right:16px;bottom:16px;z-index:2;width:48px;height:48px;background:var(--a2);display:grid;place-items:center;font:400 26px/1 'Hiragino Mincho ProN','Yu Mincho',serif;color:#f6e9e5;border-radius:4px;transform:rotate(6deg);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.rj section.s:not(.in),.rj section.fin:not(.in){opacity:0;transform:translateY(26px)}
+.rj section.s,.rj section.fin{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.rj section.s:not(.in),.rj section.fin:not(.in){opacity:1;transform:none}}
+
+.hero{padding:22px 0 34px!important}
+.hm{position:relative;margin-top:70px;height:clamp(400px,64svh,580px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hbg{position:absolute;inset:-4%;z-index:-3;background:radial-gradient(circle at 70% 30%,#5a1a14,#0d0b0b 70%) center/cover;background-color:#0d0b0b;filter:grayscale(1) brightness(.88) contrast(1.1);animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.1) translate(-1.5%,1%)}}
+.hvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1.4s;filter:saturate(.85)}.hvv.on{opacity:1}
+.hsh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,9,10,.7) 0,rgba(214,58,38,.2) 26%,rgba(9,9,10,.45) 58%,#09090a 100%)}
+.hmt{padding-bottom:6px;width:100%}.hmt .k{margin-bottom:12px}.hmt h1{margin:0}
+@media(prefers-reduced-motion:reduce){.hbg{animation:none}}
+.fx{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:45;display:flex;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.fx.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.fx .pill{white-space:nowrap;box-shadow:0 0 0 1px rgba(233,229,220,.25),0 14px 40px rgba(214,58,38,.4)}
+.tgb{width:54px;height:54px;border-radius:50%;background:var(--a1);display:grid;place-items:center;flex:none;box-shadow:0 10px 30px rgba(214,58,38,.5);transition:transform .3s}.tgb:active{transform:scale(.93)}.tgb svg{width:26px;height:26px;fill:#fff}
+.ft{padding-bottom:110px!important}
+.fan{position:relative;height:clamp(430px,122vw,580px);margin:26px calc(var(--g)*-1) 0;overflow:hidden;background:radial-gradient(ellipse 70% 52% at 50% 46%,rgba(214,58,38,.32),transparent 70%)}
+.fan .pp{position:absolute;left:50%;top:50%;width:min(60vw,300px);aspect-ratio:.72;background:linear-gradient(170deg,#161113,#0a0a0b 60%);border:1px solid rgba(214,58,38,.65);border-radius:10px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;transform:translate(calc(-50% + var(--x,0%)),calc(-50% + var(--y,0px))) rotate(var(--r,0deg));box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 70px rgba(214,58,38,.22);z-index:var(--z,3)}
+.fan .pp.l{--x:-64%;--y:20px;--r:-12deg;--z:1;filter:brightness(.55)}.fan .pp.r{--x:64%;--y:20px;--r:12deg;--z:1;filter:brightness(.55)}
+.fan .pp::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,58,38,.3);border-radius:6px;pointer-events:none}
+.fan .sl{width:34%;aspect-ratio:1;background:var(--a2);display:grid;place-items:center;font:400 clamp(30px,10vw,52px)/1 'Hiragino Mincho ProN','Yu Mincho',serif;color:#f6e9e5;border-radius:4px;transform:rotate(-4deg);box-shadow:0 0 34px rgba(214,58,38,.55)}
+.fan small{font:500 8.5px var(--d);letter-spacing:.24em;color:var(--a1)}.fan b{display:block;font:600 14px var(--d);margin:6px 0}.fan span{font-size:10px;color:var(--dim)}
+.fan-c{text-align:center;font-size:13px;color:var(--dim);margin-top:14px}
+.pbg{position:relative;isolation:isolate;margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);padding-left:var(--g);padding-right:var(--g);overflow:hidden}
+.pbg::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg) center/cover;filter:grayscale(1) contrast(1.05) brightness(.6);opacity:0;transition:opacity 1.2s}
+.pbg::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.2s;background:linear-gradient(180deg,#09090a 0,rgba(168,42,26,.34) 36%,rgba(9,9,10,.74) 72%,#09090a 100%)}
+.pbg.ok::before,.pbg.ok::after{opacity:1}
+section.s.why.pbg{margin-top:70px;padding-top:64px;padding-bottom:50px}
+.fin.pbg{padding-top:96px;padding-bottom:90px}
+
+html{--m1:#ff4a4a;--m2:#8c0f1e;--lf:rgba(70,0,18,.62);--bl:rgba(255,50,70,.32)}
+html[data-tone=a]{--m1:#ff7a45;--m2:#c9281a;--lf:rgba(120,14,6,.55);--bl:rgba(255,96,52,.38)}
+html[data-tone=c]{--m1:#fff0ea;--m2:#ffffff;--lf:rgba(0,0,0,0);--bl:rgba(214,58,38,.5)}
+.hbg{filter:grayscale(1) contrast(1.28) brightness(1.08)!important}
+.hdu{position:absolute;inset:0;z-index:-3;background:linear-gradient(150deg,var(--m1),var(--m2));mix-blend-mode:multiply}
+.hdv{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse 80% 60% at 72% 28%,var(--bl),transparent 70%),linear-gradient(var(--lf),var(--lf));mix-blend-mode:screen}
+.pbg::before{filter:grayscale(1) contrast(1.25) brightness(.8)!important}
+.pbg.ok::after{background:linear-gradient(180deg,#09090a 0,rgba(214,58,38,.5) 34%,rgba(150,26,14,.55) 62%,#09090a 100%)!important;mix-blend-mode:normal}
+
+.cw{position:relative;margin:22px calc(var(--g)*-1) 0}
+.car{display:flex;overflow-x:auto;padding:4px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}.car::-webkit-scrollbar{display:none}
+.car .g{display:flex;gap:10px;padding-right:10px;flex:none}
+.car a.w{flex:none;width:clamp(112px,34vw,150px);aspect-ratio:4/5;border-radius:14px;background:var(--card) center/cover;border:1px solid rgba(233,229,220,.1);-webkit-user-drag:none}
+.car .rc{flex:none;width:clamp(170px,50vw,215px);background:linear-gradient(170deg,#1b1514,var(--card));border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.car .rc p{font-size:12.5px;line-height:1.5;color:var(--t)}.car .rc b{font:500 11px var(--d);color:var(--dim)}.car .rc i{display:block;font:700 34px/.6 Georgia,serif;color:var(--a1);font-style:normal;height:16px;margin-bottom:4px}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(14,12,12,.82);border:1px solid rgba(233,229,220,.28);display:grid;place-items:center;z-index:2;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .25s,background .25s}
+.ar:active{transform:translateY(-50%) scale(.92);background:var(--a1)}.ar.l{left:8px}.ar.r{right:8px}.ar svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.more{margin-top:20px;color:var(--dim);font-size:15px}.more a{color:var(--t);border-bottom:1px solid var(--a1)}
+.vd{position:relative;margin-top:22px;border-radius:24px;overflow:hidden;border:1px solid rgba(214,58,38,.4);background:#000;aspect-ratio:16/10;display:none}
+.vd video{width:100%;height:100%;object-fit:cover;display:block}
+.vd .lb{position:absolute;left:14px;top:14px;padding:12px 18px;border-radius:99px;background:rgba(10,8,8,.85);border:1px solid rgba(214,58,38,.5);font:600 11px var(--d);letter-spacing:.06em;text-transform:uppercase;z-index:2}
+.vd .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--a1);display:grid;place-items:center;border:0;cursor:pointer;z-index:2;box-shadow:0 10px 40px rgba(214,58,38,.55)}.vd .pl svg{width:28px;height:28px;fill:#fff;margin-left:4px}
+/* --- чистіший, контрастніший вигляд --- */
+html{--a1:#e4241b;--a2:#a30f0b;--dim:rgba(238,233,224,.8)!important;--m1:#ff3b30;--m2:#8a0a0a;--lf:rgba(60,0,0,.6);--bl:rgba(255,40,30,.34)}
+html[data-ac=a]{--a1:#c9261b;--a2:#8f130c}
+html[data-ac=c]{--a1:#ff3a2d;--a2:#c4150c}
+html[data-bg=glow]{background:#050505!important}
+html[data-bg=glow]::before{display:block!important;content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;height:auto!important;background:radial-gradient(60% 38% at 100% 14%,rgba(228,36,27,.36),transparent 70%),radial-gradient(55% 34% at 0% 82%,rgba(228,36,27,.24),transparent 70%),linear-gradient(118deg,transparent 58%,rgba(228,36,27,.2) 58.4%,transparent 61%),linear-gradient(118deg,transparent 66%,rgba(228,36,27,.1) 66.3%,transparent 69%)}
+html[data-bg=glow] body::before,html[data-bg=glow] body::after{display:none!important}
+.pill.r{background:linear-gradient(180deg,#f03a2e,#c2160e)!important;box-shadow:0 10px 30px rgba(228,36,27,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.pill.o{border-color:rgba(228,36,27,.5)!important}
+.hmt .k::before,.k::before{background:var(--a1)!important}
+.phone{border-color:rgba(228,36,27,.6)!important;box-shadow:0 0 50px rgba(228,36,27,.2)}
+.vd{border:2px solid rgba(228,36,27,.75);box-shadow:0 0 40px rgba(228,36,27,.25)}
+section.s.pbg,section.fin.pbg{padding-left:var(--g);padding-right:var(--g)}
+.pbg::before{filter:grayscale(1) contrast(1.15) brightness(.6)!important}
+.pbg.ok::after{background:radial-gradient(70% 50% at 100% 0,rgba(228,36,27,.42),transparent 70%),radial-gradient(60% 45% at 0 100%,rgba(228,36,27,.3),transparent 70%),linear-gradient(180deg,#050505 0,rgba(5,5,5,.5) 24%,rgba(5,5,5,.66) 74%,#050505 100%)!important}
+.why .r{border-top:1px solid rgba(238,233,224,.14)}
+.why .r i{display:flex!important;align-items:center;gap:14px;font:700 22px var(--d)!important;color:var(--a1)!important}
+.why .r i::after{content:"";height:2px;width:92px;background:linear-gradient(90deg,var(--a1),transparent)}
+.why .r h3{font:600 1.15rem/1.25 var(--d)!important;color:#fff}
+.fin.pbg h2.big b{color:var(--a1)}
+.fin.pbg .btns{margin-top:6px}
+.hdu,.hdv{opacity:1}
+body{font-weight:400!important;background:transparent}
+.lead,.lnk p,.why .r p,.hero p.l,.me p,.faq p{font-weight:400}
+.k{color:rgba(238,233,224,.78)!important}
+section.s{border-top:0}
+.t{background:#0f0e0f}
+
+/* v7 */
+.fan{height:clamp(300px,86vw,420px)}
+.fan .pp{width:min(76vw,360px);aspect-ratio:1.414;padding:0;background:transparent!important;border:1.5px solid rgba(228,36,27,.75);border-radius:6px;display:block;overflow:visible;box-shadow:0 0 34px rgba(228,36,27,.22),inset 0 0 40px rgba(228,36,27,.06)}
+.fan .pp::before{display:none}
+.fan .pp i{position:absolute;width:14px;height:14px;border:0 solid var(--a1)}.fan .pp .c1{left:-1px;top:-1px;border-width:3px 0 0 3px}.fan .pp .c2{right:-1px;top:-1px;border-width:3px 3px 0 0}.fan .pp .c3{left:-1px;bottom:-1px;border-width:0 0 3px 3px}.fan .pp .c4{right:-1px;bottom:-1px;border-width:0 3px 3px 0}
+.fan .pp img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:5px}
+.fan .pp.has{border-color:transparent;box-shadow:0 14px 44px rgba(0,0,0,.6)}.fan .pp.has i{display:none}.fan .pp.has img{display:block}
+.vd{aspect-ratio:16/9;background:#050505 center/cover no-repeat}.vd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.45))}.vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.vd .pl{transition:transform .25s}.vd .pl:active{transform:translate(-50%,-50%) scale(.92)}
+.car .trk{display:flex;width:max-content;will-change:transform}
+.why{position:relative;margin-top:56px}
+.why::before{content:"";position:absolute;left:-30%;right:-30%;top:-40px;height:420px;z-index:-1;background:radial-gradient(50% 50% at 50% 50%,rgba(228,36,27,.22),transparent 70%);pointer-events:none}
+.why .r{position:relative;margin-top:14px;padding:22px 20px 22px 20px;border:1px solid rgba(238,233,224,.12)!important;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.why .r::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--a1),transparent)}
+.why .r i{display:inline-flex!important;width:auto;padding:5px 12px;border-radius:99px;background:rgba(228,36,27,.16);border:1px solid rgba(228,36,27,.4);font:700 12px var(--d)!important;letter-spacing:.1em}.why .r i::after{display:none!important}
+.why .r h3{margin-top:12px!important}
+
+.vd{display:block!important}.vd .soon{position:absolute;left:0;right:0;bottom:16px;text-align:center;z-index:3;font:500 13px var(--d);color:var(--dim)}.vd.has .soon{display:none}.vd:not(.has) .pl{opacity:.45;pointer-events:none}
+.pf{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#2a1311,var(--card))}.pf img{position:absolute!important;inset:0;height:100%!important}
+
+.vd .vt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:46px 18px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.82));pointer-events:none}.vd .vt b{display:block;font:600 1.05rem/1.25 var(--d)}.vd .vt span{display:block;margin-top:4px;font-size:12.5px;color:rgba(238,233,224,.78)}.vd .vt em{display:block;margin-top:8px;font:600 10.5px var(--d);letter-spacing:.1em;text-transform:uppercase;color:var(--a1);font-style:normal}.vd .soon{position:static!important;text-align:left!important;color:var(--a1)!important;font:600 10.5px var(--d)!important}.vd.has .vt em{display:none}
+.vd .pl{top:38%!important;width:64px!important;height:64px!important}.vd .vt span{display:none}
+
+.pf .vt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:70px 18px 18px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));border-radius:0 0 22px 22px;pointer-events:none}.pf .vt b{display:block;font:600 1.15rem/1.2 var(--d)}.pf .vt span{display:block;margin-top:5px;font:600 10.5px var(--d);letter-spacing:.1em;text-transform:uppercase;color:var(--a1)}
+.pf .sl{top:16px!important;bottom:auto!important}
+.lc{text-align:center}.lc .pill,.lc span{margin-left:auto;margin-right:auto}
+.cph{position:relative;margin:22px calc(-1*var(--g)) 0;aspect-ratio:16/10;border-top:1px solid rgba(228,36,27,.55);border-bottom:1px solid rgba(228,36,27,.55);background:linear-gradient(180deg,rgba(228,36,27,.06),transparent 60%,rgba(228,36,27,.06))}.cph img{display:none;width:100%;height:100%;object-fit:cover}.cph.has{aspect-ratio:auto;border:0;background:none}.cph.has img{display:block;height:auto}
+
+.pf::before{display:none!important}.pf .sl{display:none!important}
+.pf{overflow:hidden}.pf .vt{padding:120px 20px 22px!important;border-radius:0!important}
+.pf .vt .k{margin:0 0 8px}.pf .vt h2{margin:0!important;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1}
+
+/* luxury tiers */
+.t[data-plan]{position:relative;border:0!important;overflow:hidden;background:linear-gradient(165deg,var(--tt),#0c0b0c 58%)!important;box-shadow:0 24px 60px -24px var(--tg),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.t[data-plan]::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,var(--c1),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,var(--c2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.t[data-plan]::after{content:"";position:absolute;left:-30%;right:-30%;top:-60px;height:140px;background:radial-gradient(50% 50% at 50% 50%,var(--tg),transparent 70%);opacity:.7;pointer-events:none}
+.t[data-plan] h3,.t[data-plan] .pr{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.t[data-plan] .pr small{-webkit-text-fill-color:var(--c2);color:var(--c2)}
+.t[data-plan] li::before{color:var(--c1)}
+.t[data-plan] .ac{color:var(--c2)}
+.t[data-plan] .bd{display:inline-block;margin-bottom:10px;padding:5px 12px;border-radius:99px;font:700 10.5px var(--d);letter-spacing:.12em;text-transform:uppercase;color:#17120a;background:linear-gradient(120deg,var(--c1),var(--c2))}
+.t[data-plan] summary{color:var(--c1)}
+.t[data-plan] .pill{border:0!important;background:linear-gradient(120deg,var(--c1),var(--c2))!important;color:#15110a!important;font-weight:700;box-shadow:0 10px 28px -10px var(--tg)}
+.t[data-plan=start]{--c1:#eef1f5;--c2:#8e99a8;--tt:rgba(190,200,215,.12);--tg:rgba(190,205,225,.28)}
+.t[data-plan=pro]{--c1:#f7dd93;--c2:#b8862b;--tt:rgba(214,168,64,.16);--tg:rgba(224,176,70,.38)}
+.t[data-plan=mentor]{--c1:#f9cdbd;--c2:#b5656f;--tt:rgba(150,36,58,.30);--tg:rgba(220,120,130,.34)}
+
+.pf .vt{text-align:center}.pf .vt .k{justify-content:center}.pf .vt .k::before{display:none}.pf .vt h2{white-space:nowrap}.pf .vt h2 b{display:block!important;font-size:inherit!important;line-height:1.02}
+.me .pill{display:flex;width:max-content;margin:20px auto 0}
+</style></head><body><div id="sp"><i></i></div>
+<header class="hm"><div class="hbg" id="hbg"></div><video class="hvv" id="hvv" autoplay muted loop playsinline preload="auto"><source src="hero.mp4" type="video/mp4"></video><div class="hdu"></div><div class="hdv"></div><div class="hsh"></div>
+<div class="W hmt"><div class="k" data-en="YYOKAI ACADEMY · tattoo training">YYOKAI ACADEMY · навчання татуюванню</div>
+<h1 class="big" data-en-html='From zero to tattoo artist<b>Learn a new profession</b>'>З нуля до тату-майстра<b>Освой нову професію</b></h1></div></header>
 <main class="W">
 <section class="hero">
- <span class="eyebrow" data-en="YYOKAI School · Tattoo artist program">YYOKAI School · Програма тату-майстра</span>
- <h1 data-en="From first line to your first client">Від першої лінії до першого клієнта</h1>
- <p class="l" data-en="A structured program by a practicing artist with 6 years of experience: Japanese graphic, fine-line and your own style. Homework, feedback, certificate.">Структурована програма від практикуючого майстра з 6-річним досвідом: японська графіка, fine-line і власний стиль. Домашні завдання, зворотний звʼязок, сертифікат.</p>
- <div class="cta"><a class="pill r" href="level-test.html" data-en="Take the level test">Пройти тест рівня</a><a class="pill" href="#plans" data-en="See plans">Дивитись тарифи</a></div>
- <div class="stats"><div><b>6</b><span data-en="years in tattooing">років у тату</span></div><div><b>9</b><span data-en="modules">модулів</span></div><div><b>5</b><span data-en="plans">тарифів</span></div></div>
+<p class="l" data-en="A practical path from your first line to confident work with clients, at your own pace and with feedback.">Практичний шлях від першої лінії до впевненої роботи з клієнтами: у твоєму темпі й зі зворотним зв’язком.</p>
+<div class="btns"><a class="pill r" href="#plans" data-en="Choose a plan">Обрати тариф</a><a class="pill o" href="level-test.html" data-en="Play the level test">Пройти гра-тест</a><a class="pill o" href="https://t.me/yyokaitattoo" target="_blank" rel="noopener" data-en="Message me">Написати мені</a></div>
+<div class="stats"><div><b>6+</b><span data-en="years in tattooing">років у тату</span></div><div><b>15</b><span data-en="course modules">модулів курсу</span></div><div><b>3</b><span data-en="plans">тарифи</span></div></div></section>
+
+<section class="s"><div class="lnk">
+<a class="lc" href="https://instagram.com/yyokai.tattoo" target="_blank" rel="noopener"><small>Instagram</small><h3 data-en="Free lessons and my works">Безкоштовні уроки й мої роботи</h3><p data-en="Get to know my style and the way I teach before you buy.">Познайомся з моєю подачею та стилем до покупки.</p><span data-en="Open Instagram →">Відкрити Instagram →</span></a>
+<a class="lc" href="https://t.me/yyokaitattoo" target="_blank" rel="noopener"><small>Telegram</small><h3 data-en="Questions and results">Питання та результати</h3><p data-en="Ask anything about the course or choose a plan together with me.">Став питання про курс або обери тариф разом зі мною.</p><span data-en="Open Telegram →">Відкрити Telegram →</span></a></div></section>
+
+<section class="s"><div class="k" data-en="Your path">Твій шлях</div><h2 class="big" data-en-html='How the training works<b>step by step</b>'>Як проходить<b>навчання</b></h2>
+<p class="lead" data-en="This is a system, not a random set of videos: a consistent path from a complete beginner to professional skills.">Це система, а не хаотичний набір відео: послідовний шлях від новачка до професійних навичок.</p><div class="st"><div class="i"><i>01</i><h3 data-en="Theory">Теорія</h3><p data-en="Open your cabinet and go through video lessons in order.">Відкриваєш кабінет і проходиш відеоуроки по порядку.</p></div><div class="i"><i>02</i><h3 data-en="Practice">Практика</h3><p data-en="Homework on practice skin and sketches: equipment, line, shading.">Домашні завдання на штучній шкірі та в ескізах: обладнання, контури, тінь.</p></div><div class="i"><i>03</i><h3 data-en="Knowledge check">Перевірка знань</h3><p data-en="After every module you take a test and lock in the material.">Після кожного модуля проходиш тест і закріплюєш матеріал.</p></div><div class="i"><i>04</i><h3 data-en="Feedback">Зворотний зв’язок</h3><p data-en="I review your homework and explain how to fix mistakes.">Я розбираю домашні та пояснюю, як виправити помилки.</p></div><div class="i"><i>05</i><h3 data-en="Advanced techniques">Просунуті техніки</h3><p data-en="You gradually move on to advanced techniques, fine-line and your own style.">Поступово переходиш до складніших технік, fine-line та власного стилю.</p></div><div class="i"><i>06</i><h3 data-en="Growing in the profession">Розвиток у професії</h3><p data-en="Clients, pricing, portfolio, social media and a 90-day plan.">Клієнти, ціни, портфоліо, соцмережі та план на 90 днів.</p></div></div></section>
+
+<section class="s"><div class="k" data-en="Look before you start">Подивись до старту</div><h2 class="big" data-en-html='This is what your training will look like<b>no surprises</b>'>Ось як виглядатиме<b>твоє навчання</b></h2>
+<p class="lead" data-en="You see the cabinet and the lesson format in advance. Watch at your own pace and continue where you stopped.">Ти бачиш кабінет і формат уроків заздалегідь. Дивись у своєму темпі й продовжуй з того місця, де зупинився.</p>
+<div class="vd" id="vd"><div class="vt"><b data-en="Platform tour">Огляд навчальної платформи</b><span data-en="The cabinet, lessons, tests and homework: everything you will work with.">Кабінет, уроки, тести й домашні: усе, з чим ти працюватимеш.</span><em class="soon" data-en="Video coming soon">Відео зʼявиться незабаром</em></div><button class="pl" id="dvb" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button></div>
 </section>
 
-<section class="s"><span class="eyebrow" data-en="For whom">Для кого</span>
- <h2 class="t" data-en="Who this program is for">Кому підійде програма</h2>
- <div class="g3">
-  <div class="card"><h3 data-en="Complete beginners">Повні новачки</h3><p data-en="You draw or want to start, but have never held a machine. We begin with safety and basics.">Ви малюєте або хочете почати, але не тримали машинку. Починаємо з безпеки й основ.</p></div>
-  <div class="card"><h3 data-en="Artists and illustrators">Художники та ілюстратори</h3><p data-en="You draw well and want to move your style onto skin with proper technique.">Ви добре малюєте й хочете перенести стиль на шкіру з правильною технікою.</p></div>
-  <div class="card"><h3 data-en="Working beginners">Майстри-початківці</h3><p data-en="You already tattoo and want structure, feedback and a stronger portfolio.">Ви вже б’єте й хочете системи, зворотного звʼязку та сильнішого портфоліо.</p></div>
- </div>
-</section>
+<section class="s why"><div class="k" data-en="Why this works">Чому це працює</div>
+<div class="r"><i>01</i><h3 data-en="Full lessons, not cuts">Повні уроки, а не нарізка</h3><p data-en="Every topic is covered fully: from preparation and technique to practice and the finished result.">Кожна тема розібрана повністю: від підготовки й техніки до практики та готового результату.</p></div>
+<div class="r"><i>02</i><h3 data-en="Everything in one cabinet">Усе зібрано в одному кабінеті</h3><p data-en="Video, materials, progress, tests and homework sit side by side.">Відео, матеріали, прогрес, тести та домашні завдання поруч.</p></div>
+<div class="r"><i>03</i><h3 data-en="You are not alone">Ти не залишаєшся сам</h3><p data-en="Homework is reviewed and with the MENTOR plan you get personal support.">Домашні перевіряються, а в тарифі MENTOR є особиста підтримка.</p></div></section>
 
-<section class="s"><span class="eyebrow" data-en="How it works">Як це працює</span>
- <h2 class="t" data-en="Four steps to start">Чотири кроки до старту</h2>
- <ol class="steps">
-  <li><b data-en="Level test">Тест рівня</b><p data-en="Seven short questions. You get a level and a recommended plan.">Сім коротких питань. Отримуєш рівень і рекомендований тариф.</p></li>
-  <li><b data-en="Create a profile">Створення профілю</b><p data-en="Register in your cabinet. Your level is saved automatically.">Реєстрація в кабінеті. Рівень зберігається автоматично.</p></li>
-  <li><b data-en="Choose a plan and pay">Тариф і оплата</b><p data-en="Pay by card transfer, press “I paid”, and the master opens access.">Оплата переказом на картку, натискаєш «Я оплатив», і майстер відкриває доступ.</p></li>
-  <li><b data-en="Learn and get certified">Навчання та сертифікат</b><p data-en="Modules, homework, feedback. At the end you get an online and (on higher plans) a physical certificate.">Модулі, домашні, відгуки. Наприкінці онлайн-сертифікат і (на старших тарифах) фізичний.</p></li>
- </ol>
-</section>
+<section class="s" id="sworks" style="display:none"><div class="k" data-en="Results">Результати</div><h2 class="big" data-en-html='Student<b>works</b>'>Роботи <b>учнів</b></h2><p class="lead" data-en="Works of online-course students on practice skin. See how technique grows with consistent practice and feedback.">Роботи учнів онлайн-навчання на штучній шкірі. Подивись, як росте техніка завдяки послідовній практиці та зворотному зв’язку.</p><div class="cw"><div class="car" id="sw"></div><button class="ar l" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar r" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
+<section class="s" id="works" style="display:none"><div class="k" data-en="Portfolio">Портфоліо</div><h2 class="big" data-en="My works">Мої <b>роботи</b></h2><p class="lead" data-en="Tattoos I made myself: this is what my style is built on.">Татуювання, які я зробив сам. На цьому будується моя стилізація.</p><div class="cw"><div class="car" id="wk"></div><button class="ar l" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar r" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
+<section class="s" id="revs" style="display:none"><div class="k" data-en="Reviews">Відгуки</div><h2 class="big" data-en="What students say">Що кажуть <b>учні</b></h2><div class="cw"><div class="car" id="rv"></div><button class="ar l" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar r" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="more"><span data-en="More reviews and results in Telegram.">Більше відгуків і результатів у Telegram.</span> <a href="https://t.me/yyokaitattoo" target="_blank" rel="noopener" data-en="Open Telegram">Відкрити Telegram</a></p></section>
+<section class="s" id="plans"><div class="k" data-en="Plans">Тарифи навчання</div><h2 class="big" data-en-html='Choose your<b>level</b>'>Обери свій<b>рівень</b></h2>
+<p class="lead" data-en="From the first sketch to professional tattooing: pick the program that fits you.">Від першого ескіза до професійної татуювання: обери програму, що підходить саме тобі.</p>
+<div class="trk"><article class="t" id="pl-start" data-plan="start"><h3>START</h3><div class="pr"><small>$</small>99</div>
+<div class="ac" data-en="8 modules · access for 3 months">8 модулів · доступ 3 міс.</div><p class="d" data-en="Your first step into the profession: from safety and choosing equipment to practice and preparing for your first client.">Твій перший крок у професію: від безпеки та вибору обладнання до практики й підготовки до першого клієнта.</p>
+<ul><li class="" data-en="Modules 1–8: from entering the profession to your first client">Модулі 1–8: від входу в професію до першого клієнта</li><li class="" data-en="Guide to rotary machines, cartridges and batteries">Гід по роторних машинках, картриджах і акумуляторах</li><li class="" data-en="Line, shading and packing on practice skin">Контур, тінь, заливка на штучній шкірі</li><li class="" data-en="A test after every module">Тест після кожного модуля</li><li class="" data-en="Homework reviewed by the master">Перевірка домашніх майстром</li><li class="" data-en="START completion diploma">Диплом START про проходження</li><li class="no" data-en="Composition, style, fine-line, clients and portfolio">Композиція, стиль, fine-line, клієнти й портфоліо</li><li class="no" data-en="Personal support for 12 months">Особиста підтримка 12 місяців</li></ul><a class="pill " href="academy.html#pay-start" onclick="pick('start')" data-en="Choose START">Обрати START</a></article><article class="t hit" id="pl-pro" data-plan="pro"><span class="bd" data-en="★ BEST">★ ХІТ</span><br><h3>PRO</h3><div class="pr"><small>$</small>199</div>
+<div class="ac" data-en="15 modules · access for 6 months">15 модулів · доступ 6 міс.</div><p class="d" data-en="The full program: everything in START plus composition, characters, fine-line, backgrounds, clients, pricing, portfolio and your own style.">Повна програма: усе зі START плюс композиція, персонажі, fine-line, фони, клієнти, ціни, портфоліо і власний стиль.</p>
+<ul><li class="" data-en="Everything in START">Усе зі START</li><li class="" data-en="All 15 modules: style, composition, characters, fine-line">Усі 15 модулів: стиль, композиція, персонажі, fine-line</li><li class="" data-en="Clients, pricing, deposits, booking">Клієнти, ціни, передоплата, запис</li><li class="" data-en="Portfolio and social media: a profile that sells">Портфоліо та соцмережі: профіль, що продає</li><li class="" data-en="Your own style and a 90-day growth plan">Власний стиль і план розвитку на 90 днів</li><li class="" data-en="PRO completion diploma">Диплом PRO про проходження</li><li class="no" data-en="Personal support for 12 months">Особиста підтримка 12 місяців</li></ul><a class="pill r" href="academy.html#pay-pro" onclick="pick('pro')" data-en="Choose PRO">Обрати PRO</a></article><article class="t vip" id="pl-mentor" data-plan="mentor"><span class="bd" data-en="◆ VIP">◆ VIP</span><br><h3>MENTOR</h3><div class="pr"><small>$</small>449</div>
+<div class="ac" data-en="15 modules · access for 12 months">15 модулів · доступ 12 міс.</div><p class="d" data-en="Everything in PRO plus personal support for 12 months: work reviews, calls, answers to your questions.">Усе з PRO та особиста підтримка протягом 12 місяців: розбори робіт, дзвінки, відповіді на питання.</p>
+<ul><li class="" data-en="Everything in PRO (15 modules)">Усе з PRO (15 модулів)</li><li class="" data-en="Personal support for 12 months in Telegram">Особиста підтримка 12 місяців у Telegram</li><li class="" data-en="Calls with me by arrangement">Дзвінки зі мною за домовленістю</li><li class="" data-en="Review of your works, portfolio and mistakes">Розбір твоїх робіт, портфоліо й помилок</li><li class="" data-en="Closed bonus module">Закритий бонусний модуль</li><li class="" data-en="Priority answers to your questions">Пріоритетні відповіді на питання</li><li class="" data-en="MENTOR completion diploma">Диплом MENTOR про проходження</li></ul><a class="pill " href="academy.html#pay-mentor" onclick="pick('mentor')" data-en="Choose MENTOR">Обрати MENTOR</a></article></div>
+<div class="hint"><span data-en="Not sure? I will help you choose.">Не впевнений у виборі? Допоможу підібрати тариф.</span><br><a class="pill o" href="level-test.html" data-en="Play the level test">Пройти гра-тест</a> <a class="pill o" href="https://t.me/yyokaitattoo" target="_blank" rel="noopener" data-en="Ask in Telegram">Запитати в Telegram</a></div></section>
 
-<section class="s"><span class="eyebrow" data-en="Program">Програма</span>
- <h2 class="t" data-en="Nine modules">Дев’ять модулів</h2>
- <p class="lead" data-en="The depth of homework review and practice depends on your plan.">Глибина перевірки домашніх і практики залежить від тарифу.</p>
- <ul class="mods"><li><i>01</i><div><b data-en="Safety and hygiene">Безпека та гігієна</b><p data-en="Workstation, sterility, single-use supplies, disposal, client handling.">Робоче місце, стерильність, одноразові матеріали, утилізація, поведінка з клієнтом.</p></div></li><li><i>02</i><div><b data-en="Equipment">Обладнання</b><p data-en="Machines, needles, power, setup, typical beginner mistakes.">Машинки, голки, живлення, налаштування, типові помилки новачка.</p></div></li><li><i>03</i><div><b data-en="Drawing and composition">Малюнок і композиція</b><p data-en="Line, scale, rhythm, skin legibility, working with references.">Лінія, масштаб, ритм, читабельність на шкірі, робота з референсами.</p></div></li><li><i>04</i><div><b data-en="Linework and fine-line">Лінія та fine-line</b><p data-en="Clean line, tremor, depth, speed, practice-skin drills.">Чиста лінія, тремор, глибина, швидкість, практика на штучній шкірі.</p></div></li><li><i>05</i><div><b data-en="Japanese graphic">Японська графіка</b><p data-en="Oni, kitsune, yurei: narrative, symbolism, building a composition around a character.">Оні, кіцуне, юрей: сюжет, символіка, побудова композиції навколо персонажа.</p></div></li><li><i>06</i><div><b data-en="Skin and healing">Шкіра та загоєння</b><p data-en="Skin types, reactions, aftercare, touch-ups, when to say no.">Типи шкіри, реакції, догляд, коригування, коли відмовляти.</p></div></li><li><i>07</i><div><b data-en="Client and consultation">Клієнт і консультація</b><p data-en="Briefing, sketch, deposit, session, difficult conversations.">Брифінг, ескіз, передоплата, сеанс, складні розмови.</p></div></li><li><i>08</i><div><b data-en="Portfolio and brand">Портфоліо та бренд</b><p data-en="First pieces, photography, social media, your own visual identity.">Перші роботи, фото, соцмережі, власний візуальний стиль.</p></div></li><li><i>09</i><div><b data-en="Pricing and business">Ціни та бізнес</b><p data-en="Pricing, booking, studio rent, taxes, growth.">Ціноутворення, запис, оренда місця, податки, зростання.</p></div></li></ul>
-</section>
+<section class="s"><div class="k" data-en="Program">Програма</div><h2 class="big" data-en-html='What is inside<b>15 modules</b>'>Що всередині<b>15 модулів</b></h2><p class="lead" data-en="START includes modules 1–8, PRO all 15, MENTOR adds a closed bonus module.">START включає модулі 1–8, PRO усі 15, MENTOR додає закритий бонусний модуль.</p><div class="mods"><details><summary><i>01</i><span data-en="Profession: reality and start">Професія: реальність і старт</span></summary><p data-en="What the tattoo-artist path really means: money, timelines and a first-year plan.">Що насправді означає шлях тату-майстра, гроші, терміни та план першого року.</p></details><details><summary><i>02</i><span data-en="Safety and hygiene">Безпека та гігієна</span></summary><p data-en="Sterility, single-use supplies and workstation setup.">Стерильність, одноразові матеріали, організація робочого місця.</p></details><details><summary><i>03</i><span data-en="Equipment: machines, needles, power">Обладнання: машинки, картриджі, акумулятори</span></summary><p data-en="How to choose your first machine, needles and power supply and build a shopping list.">Як вибрати першу машинку, голки, блок живлення та скласти список покупок.</p></details><details><summary><i>04</i><span data-en="Skin and practice skin">Шкіра та штучна шкіра</span></summary><p data-en="Skin structure and first drills on practice skin.">Будова шкіри та перші вправи на штучній шкірі.</p></details><details><summary><i>05</i><span data-en="Machine and needle setup">Налаштування машинки та голок</span></summary><p data-en="Needle protrusion, depth, voltage and speed: how to set up and test.">Вильот голки, глибина, напруга та швидкість: як налаштувати та перевірити.</p></details><details><summary><i>06</i><span data-en="Line: posture, speed, tremor">Лінія: постава, швидкість, тремор</span></summary><p data-en="Clean line: hand support, constant speed and drills.">Чиста лінія: опора руки, постійна швидкість і вправи.</p></details><details><summary><i>07</i><span data-en="Shading and packing">Тінь і заливка</span></summary><p data-en="Shading techniques, gradients and even packing.">Техніки тіні, переходи та рівномірна заливка.</p></details><details><summary><i>08</i><span data-en="First client: preparation and aftercare">Перший клієнт: підготовка та догляд</span></summary><p data-en="Consultation, stencil, session and aftercare.">Консультація, стенсіл, сеанс і догляд після нього.</p></details><details><summary><i>09</i><span data-en="Composition and style">Композиція та стиль</span></summary><p data-en="Building a composition for a body part and the basics of your own style.">Побудова композиції під частину тіла та основи власного стилю.</p></details><details><summary><i>10</i><span data-en="Characters and narrative">Персонажі та сюжет</span></summary><p data-en="Characters, symbolism and building a story around one hero.">Образи, символіка та побудова сюжету навколо одного героя.</p></details><details><summary><i>11</i><span data-en="Fine-line: thin line">Fine-line: тонка лінія</span></summary><p data-en="Needles, setup and specifics of the thin line.">Голки, налаштування та особливості тонкої лінії.</p></details><details><summary><i>12</i><span data-en="Backgrounds and density balance">Фони та баланс щільності</span></summary><p data-en="Background elements, rhythm and balance of dark and empty space.">Фонові елементи, ритм і баланс чорного та порожнього.</p></details><details><summary><i>13</i><span data-en="Clients, consultation, pricing">Клієнти, консультація, ціни</span></summary><p data-en="Brief, revisions, pricing and deposits.">Бриф, правки, ціноутворення та передоплата.</p></details><details><summary><i>14</i><span data-en="Portfolio and social media">Портфоліо та соцмережі</span></summary><p data-en="Work photos, a profile that sells and a content plan.">Фото робіт, профіль, що продає, контент-план.</p></details><details><summary><i>15</i><span data-en="Your own style and growth plan">Власний стиль і план розвитку</span></summary><p data-en="How to find your hand and build a 90-day plan.">Як знайти почерк і скласти план на 90 днів.</p></details><details><summary><i>★</i><span data-en="Closed club: personal support">Закритий клуб: особиста підтримка</span></summary><p data-en="Work reviews and calls with me.">Розбори робіт і дзвінки зі мною.</p><p class="tg" data-en="MENTOR only">Тільки MENTOR</p></details></div></section>
 
-<section class="s" id="plans"><span class="eyebrow" data-en="Plans">Тарифи</span>
- <h2 class="t" data-en="Choose your format">Обери свій формат</h2>
- <p class="lead" data-en="Not sure? Take the level test and we will highlight the best fit.">Не впевнений? Пройди тест рівня, і ми підсвітимо найкращий варіант.</p>
- <div class="plans"><article class="pl" id="pl-start" data-plan="start">
-<div class="rec" data-en="Recommended for you">Рекомендовано вам</div>
-<h3>START</h3><p class="pr"><b>$10</b> <span data-en="/ mo">/ міс</span></p>
-<p class="pd" data-en="Quick guides for a self-driven start.">Швидкі посібники для самостійного старту.</p><ul><li data-en="Library of guides and checklists">Бібліотека посібників і чек-листів</li><li data-en="Hygiene, equipment, drawing basics">Гігієна, обладнання, основи малюнка</li><li data-en="Monthly updates">Оновлення щомісяця</li><li data-en="No homework review, no certificate">Без перевірки домашніх, без сертифіката</li></ul>
-<a class="pill " href="academy.html#register" onclick="pick('start')" data-en="Choose START">Обрати START</a></article><article class="pl" id="pl-pro" data-plan="pro">
-<div class="rec" data-en="Recommended for you">Рекомендовано вам</div>
-<h3>PRO</h3><p class="pr"><b>$30</b> <span data-en="/ mo">/ міс</span></p>
-<p class="pd" data-en="Everything in START + homework reviewed online by the speaker.">Усе зі START + домашні завдання та перевірка спікером онлайн.</p><ul><li data-en="Everything in START">Усе зі START</li><li data-en="Homework after every module">Домашні завдання після кожного модуля</li><li data-en="Written and video feedback from the speaker">Письмовий і відео-розбір від спікера</li><li data-en="Private student community">Закрита спільнота учнів</li><li data-en="Online certificate after the final assignment">Онлайн-сертифікат після фінального завдання</li></ul>
-<a class="pill " href="academy.html#register" onclick="pick('pro')" data-en="Choose PRO">Обрати PRO</a></article><article class="pl" id="pl-group" data-plan="group">
-<div class="rec" data-en="Recommended for you">Рекомендовано вам</div>
-<h3>GROUP</h3><p class="pr"><b>$350</b> <span data-en="8 weeks">8 тижнів</span></p>
-<p class="pd" data-en="A shared online course in a cohort of 10–15 artists.">Спільний онлайн-курс у групі 10–15 майстрів.</p><ul><li data-en="Cohort of 10–15, starts on schedule">Потік 10–15 учнів, старт за розкладом</li><li data-en="Weekly live sessions + recordings">Живі ефіри щотижня + записи</li><li data-en="Homework and practice-skin review">Перевірка домашніх і практики на штучній шкірі</li><li data-en="Group critique sessions">Командні розбори робіт</li><li data-en="Online + physical certificate">Онлайн + фізичний сертифікат</li></ul>
-<a class="pill " href="academy.html#register" onclick="pick('group')" data-en="Choose GROUP">Обрати GROUP</a></article><article class="pl" id="pl-lab" data-plan="lab">
-<div class="rec" data-en="Recommended for you">Рекомендовано вам</div>
-<h3>LAB</h3><p class="pr"><b>$500</b> <span data-en="2 months">2 місяці</span></p>
-<p class="pd" data-en="Intensive with a personal curator. No live models.">Інтенсив з особистим куратором. Без живих моделей.</p><ul><li data-en="Personal curator for 2 months">Особистий куратор на 2 місяці</li><li data-en="Weekly 1:1 calls">Щотижневі індивідуальні дзвінки 1:1</li><li data-en="Video review of practice-skin work">Відео-розбір практики на штучній шкірі</li><li data-en="Modules: portfolio, pricing, client work">Модулі: портфоліо, ціни, робота з клієнтом</li><li data-en="Style review and a personal plan">Розбір вашого стилю й персональний план</li><li data-en="Online + physical certificate">Онлайн + фізичний сертифікат</li></ul>
-<a class="pill " href="academy.html#register" onclick="pick('lab')" data-en="Choose LAB">Обрати LAB</a></article><article class="pl feat" id="pl-mentor" data-plan="mentor">
-<div class="rec" data-en="Recommended for you">Рекомендовано вам</div>
-<h3>MENTOR</h3><p class="pr"><b>$800</b> <span data-en="3 months">3 місяці</span></p>
-<p class="pd" data-en="Full tattoo-artist course with personal mentorship.">Повний курс тату-майстра з особистим наставництвом.</p><ul><li data-en="Everything in LAB, 3 months of mentorship">Усе з LAB, 3 місяці наставництва</li><li data-en="Live practice on 1–2 models with the speaker in the studio">Практика наживо на 1–2 моделях зі спікером у студії</li><li data-en="Personal stencil, machine and technique for your style">Особистий стенсіл, машинка, техніка під ваш стиль</li><li data-en="Preparation for your first client piece">Підготовка до першої клієнтської роботи</li><li data-en="Priority access to your mentor">Пріоритетний зв’язок із наставником</li><li data-en="Online + physical certificate">Онлайн + фізичний сертифікат</li></ul>
-<a class="pill r" href="academy.html#register" onclick="pick('mentor')" data-en="Choose MENTOR">Обрати MENTOR</a></article></div>
- <div class="tw"><table><thead><tr><th></th><th>START</th><th>PRO</th><th>GROUP</th><th>LAB</th><th>MENTOR</th></tr></thead><tbody><tr><td data-en="Format">Формат</td><td data-en="Self-paced">Самостійно</td><td data-en="Self-paced">Самостійно</td><td data-en="Group, online">Група онлайн</td><td data-en="Curator 1:1">Куратор 1:1</td><td data-en="Mentor 1:1">Наставник 1:1</td></tr><tr><td data-en="Homework">Домашні завдання</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td data-en="Live sessions">Живі розбори</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td data-en="Personal curator">Особистий куратор</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td data-en="Practice-skin feedback">Практика на штучній шкірі з відгуком</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td data-en="Live-model practice">Практика на живих моделях</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr><tr><td data-en="Online certificate">Онлайн-сертифікат</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><td data-en="Physical certificate">Фізичний сертифікат</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></tbody></table></div>
- <p class="lead" style="margin-top:16px;font-size:13px" data-en="START and PRO are monthly. GROUP, LAB and MENTOR are one-time payments for the whole program.">START і PRO щомісячні. GROUP, LAB і MENTOR оплачуються один раз за всю програму.</p>
-</section>
+<section class="s"><div class="me"><div class="pf"><img id="pt" src="portrait.jpg" alt="" onerror="this.style.display='none'"><div class="vt"><div class="k" data-en="Valerii · author of the school">Валерій · автор школи</div><h2 class="big" data-en-html='Why you<b>can trust me</b>'>Чому мені<b>можна довіряти</b></h2></div></div><div>
+<p data-en-html='<b>Hi! I am Valerii.</b> I am a tattoo artist from Lviv and the author of YYOKAI School. I have been in the profession for 6+ years and teach everyone the fundamentals, so each student can grow into their own style.'>Привіт! Мене звати <b>Валерій</b>. Я тату-майстер зі Львова й автор YYOKAI School. Працюю в професії понад 6 років, навчаю основам, з яких кожен сам розвиває свій стиль.</p>
+<p data-en="I know how hard it is to start alone. That is why I share what I tested myself: a clear, consistent course with a focus on real practice.">Я знаю, як складно починати самому. Тому ділюся тим, що перевірив сам: зрозуміло, послідовно й з упором на реальну практику.</p>
+<p data-en-html='<b>My goal is not just to teach you to tattoo, but to help you become a confident artist who understands what they do and why.</b>'><b>Моя мета не просто навчити робити тату, а допомогти стати впевненим майстром, який розуміє, що робить і чому.</b></p>
+<a class="pill o" href="https://instagram.com/yyokai.tattoo" target="_blank" rel="noopener">Instagram →</a></div></div></section>
 
-<section class="s"><span class="eyebrow" data-en="Certificate">Сертифікат</span>
- <h2 class="t" data-en="A certificate you can verify">Сертифікат, який можна перевірити</h2>
- <p class="lead" data-en="Every certificate has a unique code. Anyone can check it on the home page.">Кожен сертифікат має унікальний код. Будь-хто може перевірити його на головній сторінці.</p>
- <div class="cert">
-  <div class="cc"><span class="seal">証</span><h3 data-en="Online certificate">Онлайн-сертифікат</h3><p data-en="PRO, GROUP, LAB, MENTOR. A page with your name and code that you can print or save as PDF.">PRO, GROUP, LAB, MENTOR. Сторінка з вашим імʼям і кодом, яку можна роздрукувати або зберегти в PDF.</p><code>YY-2026-XXXXXX</code></div>
-  <div class="cc"><span class="seal">印</span><h3 data-en="Physical certificate">Фізичний сертифікат</h3><p data-en="GROUP, LAB, MENTOR. A printed certificate with the same code, sent to you by post.">GROUP, LAB, MENTOR. Друкований сертифікат із тим самим кодом, надсилається поштою.</p><a class="pill" style="margin-top:14px;padding:12px 20px;font-size:11px" href="./#verify" data-en="Verify a certificate">Перевірити сертифікат</a></div>
- </div>
-</section>
+<section class="s"><div class="k" data-en="Honest talk">Чесна розмова</div><h2 class="big" data-en-html='Ask me about<b>the main things</b>'>Спитай мене<b>про головне</b></h2>
+<div class="cb" style="margin-top:20px"><div class="h"><div class="sl">匠</div><div><b data-en="Valerii">Валерій</b><small>YYOKAI School</small></div></div><div class="m" id="cm"><div class="b a" data-en="Doubting? Pick a question.">Сумніваєшся? Обери питання.</div></div><div class="q" id="cq"></div></div></section>
 
-<section class="s"><span class="eyebrow">FAQ</span><h2 class="t" data-en="Questions and answers">Питання та відповіді</h2><details><summary data-en="I am a complete beginner. Where do I start?">Я зовсім новачок. З чого почати?</summary><p data-en="Take the 2-minute level test. It suggests your level and plan. You can start with START.">Пройди тест рівня на 2 хвилини. Він підкаже рівень і тариф. Починати можна зі START.</p></details><details><summary data-en="Can I upgrade later?">Чи можна перейти на вищий тариф?</summary><p data-en="Yes. What you already paid for START/PRO months can be taken into account. We agree the details in Telegram.">Так. Те, що вже сплачено за місяці START/PRO, можна врахувати при переході. Умови узгоджуємо в Telegram.</p></details><details><summary data-en="How does payment work?">Як відбувається оплата?</summary><p data-en="Choose a plan, transfer to the card shown in your cabinet and press “I paid”. The master confirms the payment and opens access.">Обираєш тариф, переказуєш на картку за реквізитами в кабінеті та натискаєш «Я оплатив». Майстер підтверджує оплату й відкриває доступ.</p></details><details><summary data-en="What about practice on people?">Що з практикою на людях?</summary><p data-en="Only on MENTOR, in the studio, on 1–2 models under the speaker’s supervision. Other plans use practice skin.">Тільки на MENTOR, у студії, на 1–2 моделях під контролем спікера. На інших тарифах практика на штучній шкірі.</p></details><details><summary data-en="Does the course guarantee a job?">Чи гарантує курс роботу?</summary><p data-en="No. We give you skill, feedback and a portfolio. Results depend on practice and effort.">Ні. Ми даємо навичку, зворотний звʼязок і портфоліо. Результат залежить від практики та старанності.</p></details><details><summary data-en="How can a certificate be verified?">Як перевірити сертифікат?</summary><p data-en="The home page has a verification field. Enter a code like YY-2026-XXXXXX.">На головній сторінці є поле перевірки. Введи код виду YY-2026-XXXXXX.</p></details></section>
+<section class="s"><div class="k">FAQ</div><h2 class="big" data-en-html='Frequently asked<b>questions</b>'>Часті<b>питання</b></h2><div style="margin-top:20px"><details class="f"><summary data-en="How long does it take?">Скільки триває навчання?</summary><p data-en="You go at your own pace. Access: START 3 months, PRO 6 months, MENTOR 12 months. One module usually takes a few days.">Ти проходиш у власному темпі. Доступ: START 3 місяці, PRO 6 місяців, MENTOR 12 місяців. Один модуль зазвичай займає кілька днів.</p></details><details class="f"><summary data-en="Do I need my own equipment?">Чи потрібне власне обладнання?</summary><p data-en="For practice you need practice skin and a basic kit. Module 3 has a guide to choosing a machine, needles and a power supply with a shopping list.">Для практики потрібні штучна шкіра та базовий набір. У модулі 3 є гід по вибору машинки, голок і блока живлення зі списком покупок.</p></details><details class="f"><summary data-en="Can the cost of the course pay off?">Чи можна окупити вартість навчання?</summary><p data-en="It depends on your practice and clients. PRO has modules on pricing, clients and portfolio, but I do not guarantee income.">Це залежить від твоєї практики й клієнтів. PRO містить модулі про ціни, клієнтів і портфоліо, але я не гарантую дохід.</p></details><details class="f"><summary data-en="Online or offline?">Онлайн чи офлайн?</summary><p data-en="Training is online: lessons and homework in your cabinet. Studio practice on models is discussed separately.">Навчання онлайн: уроки й домашні в кабінеті. Практика у студії на моделях обговорюється окремо.</p></details><details class="f"><summary data-en="Is a diploma issued?">Чи видається диплом?</summary><p data-en="Yes. A completion diploma is issued once all lessons of your plan are done and all homework is approved. It is not a state qualification.">Так. Диплом про проходження видається після того, як пройдено всі уроки тарифу та схвалено всі домашні. Це не державна кваліфікація.</p></details><details class="f"><summary data-en="How do I pay?">Як платити?</summary><p data-en="Choose a plan, enter a promo code (if any), accept the terms and transfer to the card. After “I paid” I confirm the payment and open access.">Обираєш тариф, вводиш промокод (якщо є), підтверджуєш умови й переказуєш на картку. Після «Я оплатив» я підтверджую платіж і відкриваю доступ.</p></details></div></section>
 
-<section class="final"><h2 data-en="Start with a 2-minute test">Почни з тесту на 2 хвилини</h2><p data-en="Find your level and the plan that fits your goal and budget.">Дізнайся свій рівень і тариф, що підходить під мету та бюджет.</p><a class="pill r" href="level-test.html" data-en="Take the level test">Пройти тест рівня</a></section>
-</main>
+<section class="s"><div class="k" data-en="Result">Результат навчання</div><h2 class="big" data-en-html='Your personal<b>diploma</b>'>Твій іменний<b>диплом</b></h2>
+<p class="lead" data-en="After you finish the program and your homework is reviewed, you get a YYOKAI School completion diploma with a unique code.">Після проходження програми та перевірки домашніх ти отримуєш диплом YYOKAI School про проходження з унікальним кодом.</p>
+<div class="cph" id="cph"><img alt="" draggable="false"></div><p class="fan-c" data-en="Name, plan and date are filled in individually.">Імʼя, тариф і дата вказуються індивідуально.</p>
+<ol class="stp"><li><i>01</i><span data-en="Complete all lessons of your plan and pass the tests.">Пройди всі уроки свого тарифу й тести.</span></li><li><i>02</i><span data-en="Submit homework. When I approve all of it, I issue the diploma.">Здай домашні. Коли я схвалю їх усі, видам диплом.</span></li></ol>
+<p class="lead" style="font-size:13px" data-en="The diploma confirms completion of the program. It is not a state qualification.">Диплом підтверджує проходження програми. Це не державна кваліфікація.</p></section>
+
+<section class="fin pbg"><div class="k" data-en="Next step">Наступний крок</div><h2 class="big" data-en-html='Ready to start<b>your path?</b>'>Готовий почати<b>свій шлях?</b></h2><p data-en="I gathered all my experience into a clear system that helps you reach results faster and with fewer mistakes.">Весь свій досвід я зібрав у зрозумілу систему навчання, яка допоможе швидше прийти до результату без зайвих помилок.</p><div class="btns"><a class="pill r" href="#plans" data-en="Choose a plan">Обрати тариф</a><a class="pill o" href="https://t.me/yyokaitattoo" target="_blank" rel="noopener" data-en="Message me">Написати мені</a></div></section>
+
+<footer class="ft"><b style="font:600 1rem var(--d)">YYOKAI <span style="color:var(--a1)">SCHOOL</span></b><p style="color:var(--dim);margin-top:8px" data-en="Tattoo training from zero. From your first sketch to the profession.">Навчання татуюванню з нуля. Від першого ескіза до професії.</p>
+<h4 data-en="Navigation">Навігація</h4><a href="#plans" data-en="Plans">Тарифи</a><a href="level-test.html" data-en="Level test">Гра-тест</a><a href="diploma.html" data-en="Verify a diploma">Перевірити диплом</a><h4 data-en="Account">Акаунт</h4><a href="academy.html#login" data-en="Sign in">Вхід</a><a href="academy.html#register" data-en="Register">Реєстрація</a><h4 data-en="Info">Інфо</h4><a href="legal.html#offer" data-en="Public offer">Публічна оферта</a><a href="legal.html#privacy" data-en="Privacy policy">Політика конфіденційності</a><a href="legal.html#refund" data-en="Refund policy">Правила повернення</a>
+<small>© 2026 YYOKAI Tattoo School</small></footer></main>
+<div class="fx" id="fx"><a class="pill w" href="academy.html#register" data-en="Choose a plan">Обрати тариф</a><a class="tgb" href="https://t.me/yyokaitattoo" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a></div>
 <script>
 function pick(p){try{localStorage.setItem('yy_pick',p)}catch(e){}}
-(function(){var p=null;try{p=localStorage.getItem('yy_plan')}catch(e){}var e=p&&document.getElementById('pl-'+p);if(e)e.classList.add('me')})();
+(function(){var p=null;try{p=localStorage.getItem('yy_plan')}catch(e){}var e=p&&document.getElementById('pl-'+p);if(e)e.classList.add('me2')})();
+var QA=[{"q": "А якщо нічого не вийде?", "qe": "What if it does not work out?", "a": "Тоді ти побачиш це на штучній шкірі, а не на клієнті. Є домашні, тести й мій відгук. Я не обіцяю гарантованого результату: він залежить від практики. Але в тебе буде чітка система, що робити далі.", "ae": "Then you will see it on practice skin, not on a client. There is homework, tests and my feedback. I do not promise a guaranteed result: it depends on practice. But you will have a clear system for what to do next."}, {"q": "Скільки часу треба на день?", "qe": "How much time per day?", "a": "Достатньо 30–60 хвилин: урок, практика, домашка. Доступ відкритий 3, 6 або 12 місяців залежно від тарифу, тож темп твій.", "ae": "30–60 minutes is enough: a lesson, practice, homework. Access lasts 3, 6 or 12 months depending on the plan, so the pace is yours."}, {"q": "Чи потрібен досвід у малюванні?", "qe": "Do I need drawing experience?", "a": "Ні. Але щоб мати красиві тату, малюнок треба розвивати. У програмі є модулі про композицію й стиль.", "ae": "No. But to make great tattoos your drawing has to grow. The program has modules on composition and style."}, {"q": "Що з практикою на людях?", "qe": "What about practising on people?", "a": "Навчання проходить на штучній шкірі. На людей переходь тільки після безпеки, практики та моєї перевірки. Практика у студії обговорюється окремо в Telegram.", "ae": "Training is done on practice skin. Move to people only after safety, practice and my review. Studio practice is discussed separately in Telegram."}],L=function(u,e){return(window.YY&&YY.lang&&YY.lang()==='en')?e:u};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+var cm=document.getElementById('cm'),cq=document.getElementById('cq');
+function qbtns(){cq.innerHTML=QA.map(function(x,i){return '<button onclick="ask('+i+')">'+esc(L(x.q,x.qe))+'</button>'}).join('')}
+function ask(i){var x=QA[i];cm.insertAdjacentHTML('beforeend','<div class="b u">'+esc(L(x.q,x.qe))+'</div>');setTimeout(function(){cm.insertAdjacentHTML('beforeend','<div class="b a">'+esc(L(x.a,x.ae))+'</div>')},350)}
+qbtns();window.addEventListener('yylang',qbtns);
+var SB="https://jtilygljejobpljcfqrd.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aWx5Z2xqZWpvYnBsamNmcXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MjAwNTEsImV4cCI6MjExMTE5NjA1MX0.crPkRj0M5DV8kFbCU6i07P5uK71Oe54IuXfbI57bHeQ",H={apikey:K,Authorization:'Bearer '+K};
+function fitH(){var h=document.querySelector('.pf .vt h2');if(!h)return;var fs=Math.min(44,innerWidth*.09);h.style.fontSize=fs+'px';var n=0;while(h.scrollWidth>h.clientWidth+1&&fs>14&&n++<60){fs-=1;h.style.fontSize=fs+'px'}}
+fitH();addEventListener('resize',fitH);addEventListener('yylang',function(){setTimeout(fitH,50)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitH);setTimeout(fitH,600);
+function car(id,items,dir){var el=document.getElementById(id),w=el.parentNode,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+while(items.length<8)items=items.concat(items);var g=items.join(''),h='';for(var i=0;i<5;i++)h+='<div class="g">'+g+'</div>';el.innerHTML='<div class="trk">'+h+'</div>';var tr=el.firstChild;
+var gw=1,pos=0,busy=0,tid=0,on=0,last=0,SP=26,k=0;
+function G(){gw=tr.children[0].offsetWidth||1;return gw}
+function norm(){G();if(pos>3*gw)pos-=gw;else if(pos<gw)pos+=gw}
+function draw(){var b=Math.floor(pos);el.scrollLeft=b;tr.style.transform='translate3d('+(-(pos-b)).toFixed(3)+'px,0,0)'}
+function put(){pos=2*G();draw()}
+function stepW(){var a=tr.children[0].children;return a.length>1?a[1].offsetLeft-a[0].offsetLeft:150}
+function release(){busy=0;pos=el.scrollLeft;norm();draw();last=0;k=0}
+function hold(ms){busy=1;clearTimeout(tid);tid=setTimeout(release,ms)}
+put();setTimeout(put,300);addEventListener('resize',put);
+function tick(t){var dt=Math.min(40,t-(last||t));last=t;
+ if(!busy&&on&&!rm){k=Math.min(1,k+dt/900);var e=k*k*(3-2*k);pos+=(dir<0?1:-1)*SP*e*dt/1000;norm();draw()}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+function grab(){busy=1;clearTimeout(tid);tr.style.transform='translate3d(0,0,0)'}
+['touchstart','pointerdown'].forEach(function(e){el.addEventListener(e,grab,{passive:true})});
+['touchend','touchcancel','pointerup','pointercancel'].forEach(function(e){el.addEventListener(e,function(){clearTimeout(tid);tid=setTimeout(release,900)},{passive:true})});
+el.addEventListener('wheel',function(){grab();hold(900)},{passive:true});
+el.addEventListener('scroll',function(){if(busy){clearTimeout(tid);tid=setTimeout(release,900)}},{passive:true});
+function page(d){var sw=stepW(),n=Math.max(1,Math.floor(el.clientWidth/sw));grab();hold(1600);el.scrollBy({left:d*n*sw,behavior:'smooth'})}
+w.querySelector('.ar.l').onclick=function(){page(-1)};w.querySelector('.ar.r').onclick=function(){page(1)};
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){var n=e[0].isIntersecting;if(n&&!on){k=0;last=0}on=n},{rootMargin:'400px 0px 400px 0px'}).observe(el);else on=1}
+var hv=document.getElementById('hvv');if(hv){hv.addEventListener('playing',function(){hv.classList.add('on')});try{var pp=hv.play();if(pp&&pp.catch)pp.catch(function(){})}catch(_){}}
+var PF0=["рука1.jpg","рука2.jpg","рука3.png","нога1.jpg","нога3.png","нога2.jpg"];
+function eu(u){return u.indexOf('%')<0?encodeURI(u):u}
+function bgs(l){var h=document.getElementById('hbg');if(h&&l[0])h.style.backgroundImage='url("'+eu(String(l[0])).replace(/"/g,'%22')+'")';document.querySelectorAll('.pbg').forEach(function(e,i){var u=l[(i+1)%l.length];e.style.setProperty('--bg','url("'+eu(String(u)).replace(/"/g,'%22')+'")');e.classList.add('ok')})}
+function showWorks(l){bgs(l);document.getElementById('works').style.display='block';car('wk',[].concat(l).map(function(u){return '<a class="w" href="portfolio.html" draggable="false" aria-label="portfolio" style="background-image:url(\''+eu(String(u)).replace(/'/g,'%27')+'\')"></a>'}),1)}
+fetch(SB+'/rest/v1/portfolio_items?select=url&order=position.asc&limit=16',{headers:H}).then(function(r){return r.json()}).then(function(a){showWorks(a&&a.map&&a.length?a.map(function(x){return x.url}):PF0)}).catch(function(){showWorks(PF0)});
+fetch(SB+'/rest/v1/student_works?select=url&order=position.asc&limit=24',{headers:H}).then(function(r){return r.json()}).then(function(a){if(!a||!a.map||!a.length)return;document.getElementById('sworks').style.display='block';car('sw',a.map(function(x){return '<a class="w" href="#plans" draggable="false" aria-label="student work" style="background-image:url(\''+eu(String(x.url)).replace(/'/g,'%27')+'\')"></a>'}),-1)}).catch(function(){});
+fetch(SB+'/rest/v1/reviews?select=author,body&published=eq.true&order=position.asc&limit=20',{headers:H}).then(function(r){return r.json()}).then(function(a){if(!a||!a.map||!a.length)return;document.getElementById('revs').style.display='block';car('rv',a.map(function(x){return '<div class="rc"><div><i>“</i><p>'+esc(x.body)+'</p></div><b>'+esc(x.author||'')+'</b></div>'}),-1)}).catch(function(){});
+fetch(SB+'/rest/v1/settings?select=key,value&key=in.(school_video,school_diplomas,school_portrait)',{headers:H}).then(function(r){return r.json()}).then(function(a){if(!a||!a.map)return;var o={};a.forEach(function(x){o[x.key]=x.value});
+ var v=o.school_video,id='';if(v){v=(typeof v==='string'?v:(v.url||''));var m=String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);if(m)id=m[1]}
+ if(id){var vd=document.getElementById('vd'),b=document.getElementById('dvb');vd.classList.add('has');vd.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/hqdefault.jpg)';b.onclick=function(){b.style.display='none';vd.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')}}
+ if(o.school_portrait&&typeof o.school_portrait==='string'){var pt=document.getElementById('pt');pt.style.display='';pt.src=o.school_portrait}
+ var d=o.school_diplomas,u=d&&d[0];if(u){var ci=document.querySelector('#cph img');ci.onload=function(){document.getElementById('cph').classList.add('has')};ci.src=u}
+ }).catch(function(){});
+(function(){var fx=document.getElementById('fx');var sp=document.querySelector('#sp i');function up(){var h=document.documentElement.scrollHeight-innerHeight;fx.classList.toggle('show',scrollY>innerHeight*.6);sp.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'}addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+var S=document.querySelectorAll('section.s,section.fin');if(!('IntersectionObserver' in window)){return}document.documentElement.classList.add('rj');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});S.forEach(function(x){io.observe(x)})})();
 </script>
-
-<script>/*i18n-inline*/
-/* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
+<script>/*i18n-inline*//* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
    Українська = оригінал у HTML. Англійська = словник нижче + атрибути data-en / data-en-ph / data-en-html. */
 (function(){
 var D={
@@ -269,7 +439,7 @@ var D={
 "Введи код із сертифіката YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School certificate to confirm it is genuine.",
 "Пройти тест рівня":"Take the level test","Дивитись тарифи":"See plans",
 /* спільне для сторінок школи/кабінету */
-"Тест рівня":"Level test","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
+"Тест рівня":"Level test","Гра-тест рівня":"Level test (game)","Перевірка диплома":"Diploma check","диплом":"diploma","Диплом":"Diploma","Перевірити диплом":"Verify diploma","Школа та шляхи":"School and tracks","Введи код із диплома YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School diploma to make sure it is genuine.","Шляхи":"Tracks","Пройти гра-тест":"Play the level test","Дивитись шляхи":"See tracks","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
 "Пароль":"Password","Імʼя":"Name","Телефон":"Phone","Надіслати":"Send","Скасувати":"Cancel","Закрити":"Close","Зберегти":"Save","Завантаження…":"Loading…","Помилка":"Error"
 };
 var L='uk';try{L=localStorage.getItem('yy_lang')||'uk'}catch(e){}
@@ -329,6 +499,4 @@ function init(){inject();apply();
    .observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-
-</script>
-</body></html>
+</script></body></html>
