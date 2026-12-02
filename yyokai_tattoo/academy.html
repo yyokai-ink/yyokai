@@ -307,6 +307,18 @@ async function boot(){
   render();
 }
 
+/* авто-перехід після підтвердження оплати */
+var chkBusy=false;
+async function chkAccess(){
+  if(chkBusy||!user||!enr.some(function(e){return e.status==="pending"}))return;chkBusy=true;
+  try{const r=await sb.from("enrollments").select("id,status").eq("user_id",user.id);const now=(r.data||[]);
+    const ok=enr.filter(function(e){return e.status==="pending"}).some(function(e){const n=now.find(function(x){return x.id===e.id});return n&&n.status==="active"});
+    if(ok){await boot();try{history.replaceState(null,"",location.pathname)}catch(_){}view="home";sel=null;render();confetti(90);window.scrollTo(0,0)}}catch(_){}
+  chkBusy=false}
+setInterval(chkAccess,6000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)chkAccess()});
+window.addEventListener("focus",chkAccess);
+
 /* ---------- каркас та навігація ---------- */
 let view="home",openM={},promo={code:"",pct:0},curL=null;
 const TABS=[["home","⌂",["Головна","Home"]],["course","▤",["Курс","Course"]],["hw","✎",["ДЗ","HW"]],["chat","✉",["Зв’язок","Chat"]],["profile","☺",["Профіль","Profile"]]];
@@ -446,6 +458,7 @@ function payV(){
   const pend=enr.filter(e=>e.status==="pending");
   let h='<button class="back" onclick="go(\'home\')">← '+L("Назад","Back")+'</button><h2 class="hh" style="margin:6px 0 10px">'+L("Оплата","Payment")+' <b>'+L("навчання","of training")+'</b></h2><p class="sub" style="margin-bottom:6px">'+L("Обери тариф, підтвердь умови й переказуй на картку. Доступ відкриється після підтвердження платежу.","Choose a plan, accept the terms and transfer to the card. Access opens once the payment is confirmed.")+'</p>';
   if(pend.length)h+=pendCard();
+  const act=actEnr();if(act.length&&!pend.length){const t=topPlan(),pp=planOf(t),u=act.filter(e=>e.plan===t)[0];h+='<div class="card" style="text-align:center"><h3 class="h3">✅ '+L("Доступ відкрито","Access is open")+'</h3><p class="sub">'+(pp?pp.name:t)+(u&&u.access_until?' · '+L("до ","until ")+u.access_until:'')+'</p><div class="row" style="justify-content:center"><button class="btn s" onclick="go(\'course\')">'+L("Перейти до навчання","Go to the course")+'</button></div></div>'}
   h+='<div class="k" style="margin-top:22px">1. '+L("ТАРИФ","PLAN")+'</div>'+PLANS.map(p=>{const own=has(p.id)&&!isAdm,on=sel===p.id;return '<button class="pp '+(on?"on":"")+(own?" own":"")+'" '+(own?'disabled':'onclick="sel=\''+p.id+'\';render()"')+'><div class="pn"><b>'+p.name+'</b>'+(p.badge?'<u>'+L(p.badge[0],p.badge[1])+'</u>':'')+'</div><div class="pm">'+L(p.title[0],p.title[1])+' · '+p.mods+' '+L("модулів","modules")+' · '+Math.round(p.days/30)+' '+L("міс.","mo")+'</div><div class="pc">'+(own?L("вже є","owned"):'$'+p.usd)+'</div></button>'}).join("");
   h+='<div class="k" style="margin-top:22px">2. '+L("ПРОМОКОД","PROMO CODE")+'</div><div class="row"><input id="pcode" placeholder="'+L("Промокод","Promo code")+'" value="'+esc(promo.code)+'" style="flex:1;text-transform:uppercase"><button class="btn" onclick="applyPromo()">'+L("Застосувати","Apply")+'</button></div><p class="msg'+(promo.pct?" ok":"")+'" id="pcm">'+(promo.pct?L("Знижка ","Discount ")+promo.pct+'%':'')+'</p>';
   h+='<div class="k" style="margin-top:22px">3. '+L("ПІДСУМОК","SUMMARY")+'</div>';
