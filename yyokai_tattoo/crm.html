@@ -160,8 +160,55 @@ textarea{min-height:64px}
     <div class="head"><h2 style="margin:0">🎓 Курси та уроки</h2><div class="row" style="margin:0"><button class="ghost" onclick="newCourse()">+ Курс</button><button class="btn" onclick="openL()">+ Урок</button></div></div>
     <div class="chips" id="lchips"></div>
     <div class="list" id="llist"></div>
-    <div class="fh">Тариф уроку: хто його бачить. START бачать усі, PRO бачать PRO і вище, і так далі. Домашка здається лише з PRO.</div>
-  </section></div>
+    <div class="fh">Тариф уроку: урок бачить той, у кого тариф не нижчий (START < PRO < MENTOR). Курс = модуль програми: 8 модулів START, ще 7 у PRO. Тест після уроку: рядки «Питання | вірна | хибна | хибна», прохід від 70%. Домашка є лише там, де заповнене поле «Домашнє завдання»; диплом видається після схвалення всіх домашніх.</div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">🎓 Роботи учнів</h2><span style="color:#aaa;font-size:12px" id="swc"></span></div>
+    <label class="up">＋ Додати фото робіт учнів<input id="swup" type="file" accept="image/*" multiple style="display:none" onchange="upSw(this)"></label>
+    <div class="pgrid" id="swgrid" style="margin-top:10px"></div>
+    <div class="fh">Показуються на сторінці школи в блоці «Роботи учнів». Поки фото немає, блок прихований. Потрібен school6.sql.</div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">💳 Оплата карткою (еквайринг)</h2></div>
+    <label>Спосіб оплати в кабінеті учня</label>
+    <select id="pmode" style="width:100%"><option value="manual">Ручний переказ (зараз)</option><option value="mono">Plata by Mono</option><option value="liqpay">LiqPay</option><option value="wayforpay">WayForPay</option></select>
+    <label style="margin-top:12px">Курс USD → UAH (для рахунку в гривні)</label>
+    <div class="row"><input id="pfx" type="number" step="0.01" min="1" placeholder="41.50" style="flex:1"><button class="btn" onclick="savePay()">Зберегти</button></div>
+    <div class="fh">Ключі провайдера додаються в Supabase → Edge Functions → Secrets (див. pay-setup.md). Тут лише перемикач. Потрібен school9.sql.</div>
+    <h3 style="margin:16px 0 6px">Останні платежі</h3><div id="paylist" class="fh">—</div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">▶ Відео та дипломи школи</h2></div>
+    <label>Посилання на YouTube (вступне відео на сторінці школи)</label>
+    <div class="row"><input id="svurl" placeholder="https://youtu.be/…" style="flex:1"><button class="btn" onclick="saveSv()">Зберегти</button></div>
+    <label style="margin-top:14px">Моє фото (блок «Чому мені можна довіряти»)</label>
+    <div class="row" style="align-items:center"><img id="prv" style="width:64px;height:80px;object-fit:cover;border-radius:10px;display:none"><label class="up" style="margin:0">＋ Завантажити фото<input type="file" accept="image/*" style="display:none" onchange="upPr(this)"></label></div>
+    <label style="margin-top:14px">Фото блоку «Диплом» (на всю ширину)</label>
+    <div class="pgrid" id="dpgrid"></div>
+    <div class="fh">Фото показується на всю ширину під заголовком «Твій іменний диплом». Поки його немає, на сайті порожня рамка. Потрібен school7.sql.</div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">🎁 Партнери та знижки</h2><span style="color:#aaa;font-size:12px" id="ptc"></span></div>
+    <div class="list" id="ptlist"></div>
+    <div id="ptf" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <label>Назва партнера / товару</label><input id="pt1" placeholder="Напр. Магазин машинок X">
+      <label>Знижка (текстом)</label><input id="pt2" placeholder="-15% на все">
+      <label>Опис</label><textarea id="pt3" rows="2" placeholder="Коротко, що отримує учень"></textarea>
+      <label>Вартість в XP (0 = без обміну, лише показ)</label><input id="pt4" type="number" min="0" value="500">
+      <label>Промокод (видається учню після обміну)</label><input id="pt5" placeholder="YYOKAI15">
+      <label>Посилання</label><input id="pt6" placeholder="https://…">
+      <label>Де показувати</label><select id="pt7"><option value="both">Кабінет + сайт (шоп)</option><option value="xp">Лише кабінет (обмін XP)</option><option value="shop">Лише сайт (шоп)</option></select>
+      <label class="up" style="margin-top:8px">＋ Фото / логотип<input id="pt8" type="file" accept="image/*" style="display:none" onchange="$('pt8n').textContent=this.files[0]?this.files[0].name:''"></label><small id="pt8n" style="color:#aaa"></small>
+      <div class="row" style="margin-top:10px"><button class="btn" onclick="savePt()" id="ptsave">Додати</button><button class="ghost" onclick="clearPt()">Очистити</button></div>
+    </div>
+    <div class="fh">XP учня обмінюється на знижку в кабінеті (вкладка «Бонуси»). Партнери з «шоп» показуються на головній сайту. Потрібен school7.sql.</div>
+  </section>
+  <section class="card" style="margin-top:14px">
+    <div class="head"><h2 style="margin:0">⭐ Відгуки учнів</h2><button class="btn" onclick="openR()">+ Відгук</button></div>
+    <div class="list" id="rlist"></div>
+    <div class="fh">Відгуки йдуть плавною стрічкою на сторінці школи (school.html). Додавай лише справжні. Порядок: менше число = раніше. Приховані не показуються.</div>
+  </section>
+</div>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -173,6 +220,14 @@ textarea{min-height:64px}
   <button id="tb5" onclick="tab(5)"><span>✏️</span>Ескізи</button>
   <button id="tb6" onclick="tab(6)"><span>🎓</span>Курси</button>
 </nav>
+
+<section class="wrap" id="rmodal"><div class="modal">
+  <div class="head"><h2 id="rt" style="margin:0">Відгук</h2><button class="nav" onclick="$('rmodal').classList.remove('open')">×</button></div>
+  <label>Імʼя автора</label><input id="r_author" placeholder="Анна, Київ">
+  <label>Текст відгуку</label><textarea id="r_body" style="min-height:120px"></textarea>
+  <div class="row"><div><label>Порядок</label><input id="r_position" type="number"></div><div><label>Показувати</label><select id="r_published"><option value="true">Так</option><option value="false">Ні</option></select></div></div>
+  <div class="row"><button class="btn" onclick="saveR()">Зберегти</button><button class="ghost" id="rdel" onclick="delR()">Видалити</button></div>
+</div></section>
 
 <section class="wrap" id="modal"><div class="modal">
   <div class="head"><h2 id="mtitle" style="margin:0">Запис</h2><button class="nav" onclick="closeM()">×</button></div>
@@ -226,12 +281,13 @@ textarea{min-height:64px}
   <div class="fg">
     <div class="full"><label>Курс</label><select id="l_course_id"></select></div>
     <div class="full"><label>Назва</label><input id="l_title"></div>
-    <div><label>Тариф (від якого відкрито)</label><select id="l_min_plan"><option value="start">START</option><option value="pro">PRO</option><option value="group">GROUP</option><option value="lab">LAB</option><option value="mentor">MENTOR</option></select></div>
+    <div><label>Тариф (кому відкрито урок)</label><select id="l_min_plan"><option value="start">START · модулі 1–8</option><option value="pro">PRO · усі 15 модулів</option><option value="mentor">MENTOR · бонуси</option></select></div>
     <div><label>XP за урок</label><input id="l_xp" type="number" inputmode="numeric"></div>
     <div><label>Порядок (число)</label><input id="l_position" type="number" inputmode="numeric"></div>
     <div><label>Показувати учням</label><select id="l_published"><option value="true">Так</option><option value="false">Ні (чернетка)</option></select></div>
     <div class="full"><label>Відео: посилання YouTube або завантаж файл (до 50 МБ)</label><input id="l_video_url" placeholder="https://youtu.be/..."><label class="up" style="margin:6px 0 0;padding:10px">⬆ Завантажити відео<input type="file" accept="video/*" style="display:none" onchange="upL(this,'video')"></label></div>
     <div class="full"><label>Текст уроку</label><textarea id="l_body" style="min-height:160px"></textarea><label class="up" style="margin:6px 0 0;padding:10px">📎 Прикріпити файл (PDF, фото) у текст<input type="file" style="display:none" onchange="upL(this,'file')"></label></div>
+    <div class="full"><label>Тест після уроку (кожен рядок: Питання | вірна відповідь | хибна 1 | хибна 2). Порожньо: тесту не буде</label><textarea id="l_quiz" placeholder="Що таке асептика? | Робота без мікробів | Робота в рукавичках | Дезінфекція стола"></textarea></div>
     <div class="full"><label>Домашнє завдання (залиш порожнім, якщо без домашки)</label><textarea id="l_hw_prompt"></textarea></div>
   </div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn red" id="ldel" onclick="delL()">Видалити</button><button class="btn" style="padding:10px 28px" onclick="saveL()">Зберегти</button></div>
@@ -482,8 +538,8 @@ async function delC(){
 /* ================= контент сайту: портфоліо, ескізи, уроки ================= */
 const LEG_P=(function(){const P=["рука1.jpg","рука2.jpg","рука3.png","нога1.jpg","рука5.heic","нога3.png","нога2.jpg"];for(let n=19;n<=100;n++){P.push(n+(n==19||n==35?".jpg":".JPG"));if(n==83)P.push("101.JPG")}return P})();
 const LEG_F=[["yok148.png",0,"primerka.html"],["yok147.png",0,"primerka.html"],["yok146.png",0,"primerka.html"],["yok145.png",0,"primerka.html"],["yok167.png",0,"primerka.html"],["yok166.jpg",0,"primerka.html"],["Tortoise.png",1,"primerka.html"],["yok133.jpg",1,"primerka.html"],["yok144.jpg",1,"primerka.html"],["yok155.jpg",1,"primerka.html"],["yok122.jpg",1,"primerka.html"],["yok1.jpg",1,"primerka.html"],["yok222.jpg",0,"primerka3.html"],["yok3.jpg",0,"primerka4.html"],["yok4.jpg",0,""],["yok5.jpg",0,""],["yok5.1.jpg",1,""],["yok6.jpg",0,""],["yok7.jpg",0,""],["yok8.jpg",0,""],["yok9.jpg",0,""],["yok10.jpg",0,""]];
-let PF=[],FL=[],LS=[],CO=[],lplan="all",editL=null;
-const SITE="site",PLN=["start","pro","group","lab","mentor"];
+let PF=[],FL=[],LS=[],CO=[],RV=[],SW=[],editR=null,lplan="all",editL=null;
+const SITE="site",PLN=["start","pro","mentor"];
 function pubUrl(p){return sb.storage.from(SITE).getPublicUrl(p).data.publicUrl}
 function objPath(u){const i=u.indexOf("/object/public/"+SITE+"/");return i<0?null:decodeURIComponent(u.slice(i+("/object/public/"+SITE+"/").length))}
 async function shrink(f,max){
@@ -500,11 +556,11 @@ async function putFile(folder,f,ext){
   if(r.error)throw r.error;return pubUrl(p);
 }
 async function loadContent(){
-  const r=await Promise.all([sb.from("portfolio_items").select("*").order("position"),sb.from("flash_items").select("*").order("position"),sb.rpc("admin_lessons"),sb.from("courses").select("*").order("position")]);
+  const r=await Promise.all([sb.from("portfolio_items").select("*").order("position"),sb.from("flash_items").select("*").order("position"),sb.rpc("admin_lessons"),sb.from("courses").select("*").order("position"),sb.from("reviews").select("*").order("position"),sb.from("student_works").select("*").order("position")]);
   if(r[0].error||r[1].error)toast("Контент: виконай content.sql у Supabase ("+(r[0].error||r[1].error).message+")");
-  PF=r[0].data||[];FL=r[1].data||[];LS=r[2].data||[];CO=r[3].data||[];
+  PF=r[0].data||[];FL=r[1].data||[];LS=r[2].data||[];CO=r[3].data||[];RV=r[4].data||[];SW=r[5].data||[];
   if(r[2].error)toast("Уроки: виконай school3.sql і content.sql ("+r[2].error.message+")");
-  renderPf();renderFl();renderLs();
+  renderPf();renderFl();renderLs();renderRs();renderSw();loadExtra();
 }
 /* ---- портфоліо ---- */
 function renderPf(){
@@ -625,6 +681,76 @@ async function impFl(){
   const r=await sb.from("flash_items").insert(LEG_F.filter(x=>x[0]).map((x,i)=>({url:x[0],position:i,status:x[1]?"done":"free"})));
   toast(r.error?r.error.message:"Імпортовано ✓");loadContent();
 }
+/* ---- роботи учнів ---- */
+function renderSw(){
+  $("swc").textContent=SW.length+" фото";
+  $("swgrid").innerHTML=SW.length?SW.map(x=>`<div class="pi"><img src="${esc(x.url)}" loading="lazy" draggable="false"><div class="ct"><button onclick="delSw('${x.id}')">🗑</button></div></div>`).join(""):'<p style="color:#888;font-size:13px">Фото ще немає</p>';
+}
+async function upSw(inp){
+  const fs=[...inp.files];if(!fs.length)return;let n=0,pos=SW.length?Math.max(...SW.map(x=>x.position))+1:1;
+  try{for(const f of fs){toast("Завантажую "+(++n)+" з "+fs.length+"…");const url=await putFile("students",await shrink(f),"jpg");
+    const r=await sb.from("student_works").insert({url,position:pos++});if(r.error)throw r.error}toast("Додано ✓")}
+  catch(e){toast("Помилка: "+(e.message||e)+" (виконай school6.sql)")}
+  inp.value="";loadContent();
+}
+async function delSw(id){
+  if(!confirm("Видалити фото?"))return;const x=SW.find(q=>q.id===id),p=objPath(x.url);
+  const r=await sb.from("student_works").delete().eq("id",id);if(r.error)return toast(r.error.message);
+  if(p)sb.storage.from(SITE).remove([p]);toast("Видалено");loadContent();
+}
+
+/* ---- відео, дипломи, партнери ---- */
+let PT=[],editPt=null,SS={school_video:"",school_diplomas:[],school_portrait:""};
+async function loadExtra(){
+  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah"]);
+  (a.data||[]).forEach(x=>SS[x.key]=x.value);
+  $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
+  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();
+  const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
+}
+function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
+async function upPr(inp){const f=inp.files[0];if(!f)return;try{toast("Завантажую…");const url=await putFile("site",await shrink(f,1400),"jpg");const r=await sb.from("settings").upsert({key:"school_portrait",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_portrait=url;rPr();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e))}inp.value=""}
+async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
+  const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
+async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
+  const ps=r.data||[];el.innerHTML=ps.length?ps.map(p=>'<div style="padding:6px 0;border-top:1px solid var(--line)"><b>'+esc(p.plan.toUpperCase())+' · $'+p.amount_usd+(p.amount_uah?' (₴'+p.amount_uah+')':'')+'</b> · '+p.status+(p.provider?' · '+p.provider:'')+' · '+new Date(p.created_at).toLocaleString()+'</div>').join(""):"Поки немає платежів."}
+async function saveSv(){const v=$("svurl").value.trim();const r=await sb.from("settings").upsert({key:"school_video",value:v},{onConflict:"key"});toast(r.error?r.error.message:"Збережено ✓")}
+function renderDp(){const d=SS.school_diplomas||[];const nm=["Завантажити фото"],ix=[0];
+  $("dpgrid").innerHTML=ix.map(i=>`<div class="pi" style="aspect-ratio:1.2;display:grid;place-items:center">${d[i]?`<img src="${esc(d[i])}" style="object-fit:contain" draggable="false">`:''}<div class="ct" style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:4px"><label class="up" style="margin:0;padding:4px 8px;font-size:11px">${nm[i]}<input type="file" accept="image/png,image/*" style="display:none" onchange="upDp(${i},this)"></label>${d[i]?`<button onclick="delDp(${i})">🗑</button>`:''}</div></div>`).join("")}
+async function upDp(i,inp){const f=inp.files[0];if(!f)return;try{toast("Завантажую…");const ext=(f.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"");const url=await putFile("diplomas",f,ext);
+  const d=(SS.school_diplomas||[]).slice();while(d.length<3)d.push("");d[i]=url;const r=await sb.from("settings").upsert({key:"school_diplomas",value:d},{onConflict:"key"});if(r.error)throw r.error;SS.school_diplomas=d;renderDp();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e))}inp.value=""}
+async function delDp(i){const d=(SS.school_diplomas||[]).slice();d[i]="";const r=await sb.from("settings").upsert({key:"school_diplomas",value:d},{onConflict:"key"});if(r.error)return toast(r.error.message);SS.school_diplomas=d;renderDp()}
+function renderPt(){$("ptc").textContent=PT.length+" шт.";
+  $("ptlist").innerHTML=PT.length?PT.map(p=>`<div class="item" onclick="openPt('${p.id}')"><div class="m"><b>${esc(p.name)}${p.discount?" · "+esc(p.discount):""}</b><small>${p.active?"":"🙈 прихований · "}${p.cost_xp} XP · ${p.place==="both"?"кабінет+сайт":p.place==="xp"?"кабінет":"сайт"}${p.code?" · код "+esc(p.code):""}</small></div></div>`).join(""):'<p style="color:#888;font-size:13px">Партнерів ще немає</p>'}
+function openPt(id){const p=PT.find(x=>x.id===id);if(!p)return;editPt=p;$("pt1").value=p.name||"";$("pt2").value=p.discount||"";$("pt3").value=p.descr||"";$("pt4").value=p.cost_xp||0;$("pt5").value=p.code||"";$("pt6").value=p.url||"";$("pt7").value=p.place;$("pt8n").textContent=p.image_url?"є фото (нове замінить)":"";$("ptsave").textContent="Зберегти зміни";
+  if(!$("ptdel")){$("ptsave").parentNode.insertAdjacentHTML("beforeend",'<button class="ghost" id="ptdel" onclick="delPt()">🗑</button><button class="ghost" id="pthide" onclick="hidePt()"></button>')}$("pthide").textContent=p.active?"🙈 Сховати":"👁 Показати";$("ptf").scrollIntoView({behavior:"smooth",block:"center"})}
+function clearPt(){editPt=null;["pt1","pt2","pt3","pt5","pt6"].forEach(i=>$(i).value="");$("pt4").value=500;$("pt7").value="both";$("pt8").value="";$("pt8n").textContent="";$("ptsave").textContent="Додати";["ptdel","pthide"].forEach(i=>$(i)&&$(i).remove())}
+async function savePt(){const name=$("pt1").value.trim();if(!name)return toast("Вкажи назву");
+  try{let img=editPt?editPt.image_url:null;const f=$("pt8").files[0];if(f)img=await putFile("partners",await shrink(f,900),"jpg");
+    const row={name,discount:$("pt2").value.trim()||null,descr:$("pt3").value.trim()||null,cost_xp:parseInt($("pt4").value)||0,code:$("pt5").value.trim()||null,url:$("pt6").value.trim()||null,place:$("pt7").value,image_url:img};
+    const r=editPt?await sb.from("partners").update(row).eq("id",editPt.id):await sb.from("partners").insert({...row,position:PT.length?Math.max(...PT.map(x=>x.position))+1:1});
+    if(r.error)throw r.error;toast("Збережено ✓");clearPt();loadExtra()}catch(e){toast("Помилка: "+(e.message||e)+" (виконай school7.sql)")}}
+async function hidePt(){const r=await sb.from("partners").update({active:!editPt.active}).eq("id",editPt.id);if(r.error)return toast(r.error.message);clearPt();loadExtra()}
+async function delPt(){if(!confirm("Видалити партнера?"))return;const r=await sb.from("partners").delete().eq("id",editPt.id);if(r.error)return toast(r.error.message);clearPt();loadExtra()}
+/* ---- відгуки ---- */
+function renderRs(){
+  $("rlist").innerHTML=RV.length?RV.map(r=>`<div class="item" onclick="openR('${r.id}')"><div class="m"><b>${esc(r.author||"Без імені")}</b><small>${r.published?"":"🙈 прихований · "}${esc((r.body||"").slice(0,90))}</small></div></div>`).join(""):'<p style="color:#888;font-size:13px">Відгуків ще немає</p>';
+}
+function openR(id){
+  editR=id||null;const r=id?RV.find(x=>x.id===id):{author:"",body:"",position:RV.length+1,published:true};
+  ["author","body","position","published"].forEach(k=>{$("r_"+k).value=r[k]==null?"":String(r[k])});
+  $("rdel").style.display=id?"inline-block":"none";$("rt").textContent=id?"Редагувати відгук":"Новий відгук";$("rmodal").classList.add("open");
+}
+async function saveR(){
+  const d={author:$("r_author").value.trim(),body:$("r_body").value.trim(),position:Number($("r_position").value)||0,published:$("r_published").value==="true"};
+  if(!d.body)return toast("Додай текст відгуку");
+  const r=editR?await sb.from("reviews").update(d).eq("id",editR):await sb.from("reviews").insert(d);
+  if(r.error)return toast("Помилка: "+r.error.message+" (виконай school5.sql)");$("rmodal").classList.remove("open");toast("Збережено ✓");loadContent();
+}
+async function delR(){
+  if(!editR||!confirm("Видалити відгук?"))return;const r=await sb.from("reviews").delete().eq("id",editR);
+  if(r.error)return toast("Помилка: "+r.error.message);$("rmodal").classList.remove("open");toast("Видалено");loadContent();
+}
 /* ---- уроки ---- */
 function renderLs(){
   $("lchips").innerHTML=["all",...PLN].map(p=>`<button class="${lplan===p?"on":""}" onclick="lplan='${p}';renderLs()">${p==="all"?"Усі":p.toUpperCase()}</button>`).join("");
@@ -641,6 +767,7 @@ function openL(id){
   editL=id||null;const l=id?LS.find(x=>x.id===id):{course_id:CO[0].id,min_plan:lplan==="all"?"start":lplan,xp:50,position:LS.length+1,published:true};
   $("l_course_id").innerHTML=CO.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
   ["course_id","title","min_plan","xp","position","published","video_url","body","hw_prompt"].forEach(k=>{$("l_"+k).value=l[k]==null?"":String(l[k])});
+  $("l_quiz").value=Array.isArray(l.quiz)?l.quiz.map(q=>[q.q,q.o[q.c],...q.o.filter((_,i)=>i!==q.c)].join(" | ")).join("\n"):"";
   $("ldel").style.display=id?"inline-block":"none";$("lt").textContent=id?"Редагувати урок":"Новий урок";$("lmodal").classList.add("open");
 }
 async function upL(inp,kind){
@@ -650,8 +777,11 @@ async function upL(inp,kind){
     toast("Завантажено ✓ (не забудь зберегти урок)")}catch(e){toast("Помилка: "+(e.message||e))}
   inp.value="";
 }
+function parseQuiz(t){
+  const r=t.split("\n").map(x=>x.split("|").map(y=>y.trim()).filter(Boolean)).filter(a=>a.length>=3).map(a=>{const o=a.slice(1),c=0;const sh=o.map((v,i)=>({v,i,k:(i*7+a[0].length)%o.length}));sh.sort((x,y)=>x.k-y.k||x.i-y.i);return{q:a[0],o:sh.map(x=>x.v),c:sh.findIndex(x=>x.i===0)}});
+  return r.length?r:null}
 async function saveL(){
-  const d={course_id:$("l_course_id").value,title:$("l_title").value.trim(),min_plan:$("l_min_plan").value,xp:Number($("l_xp").value)||50,position:Number($("l_position").value)||0,published:$("l_published").value==="true",video_url:$("l_video_url").value.trim()||null,body:$("l_body").value,hw_prompt:$("l_hw_prompt").value.trim()||null};
+  const d={course_id:$("l_course_id").value,title:$("l_title").value.trim(),min_plan:$("l_min_plan").value,xp:Number($("l_xp").value)||50,position:Number($("l_position").value)||0,published:$("l_published").value==="true",video_url:$("l_video_url").value.trim()||null,body:$("l_body").value,hw_prompt:$("l_hw_prompt").value.trim()||null,quiz:parseQuiz($("l_quiz").value)};
   if(!d.title)return toast("Вкажи назву");
   const r=editL?await sb.from("lessons").update(d).eq("id",editL):await sb.from("lessons").insert(d);
   if(r.error)return toast("Помилка: "+r.error.message);$("lmodal").classList.remove("open");toast("Збережено ✓");loadContent();
