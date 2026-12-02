@@ -325,7 +325,7 @@ function render(){
 
 /* ---------- головна ---------- */
 function pendCard(){const pend=enr.filter(e=>e.status==="pending");if(!pend.length)return"";
-  return '<div class="card"><h3 class="h3">⏳ '+L("Оплату перевіряє майстер","Payment is being checked")+'</h3><p class="sub">'+pend.map(e=>planOf(e.plan)?planOf(e.plan).name:e.plan).join(", ")+'. '+L("Зазвичай підтверджуємо протягом доби. Доступ відкриється автоматично, просто онови сторінку.","We usually confirm within a day. Access opens automatically, just refresh this page.")+'</p><div class="row"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати майстру","Message the master")+'</a><button class="btn" onclick="boot()">'+L("Оновити","Refresh")+'</button></div></div>'}
+  return '<div class="card"><h3 class="h3">⏳ '+L("Оплату перевіряє майстер","Payment is being checked")+'</h3><p class="sub">'+pend.map(e=>planOf(e.plan)?planOf(e.plan).name:e.plan).join(", ")+'. '+L("Зазвичай підтверджуємо протягом доби. Доступ відкриється автоматично, просто онови сторінку.","We usually confirm within a day. Access opens automatically, just refresh this page.")+'</p><div class="row" style="flex-direction:column;align-items:stretch;gap:10px"><a class="btn" style="text-align:center;justify-content:center;margin:0" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати майстру","Message the master")+'</a><button class="btn" style="text-align:center;justify-content:center;margin:0" onclick="boot()">'+L("Оновити","Refresh")+'</button></div></div>'}
 function home(){
   const xp=xpTotal(),ri=rankOf(xp),R=RANKS[ri],N=RANKS[ri+1],pr=N?(xp-R.x)/(N.x-R.x):1,st=streak(),tp=topPlan();
   const mine=lessons.filter(l=>has(l.min_plan)),total=mine.length,nd=mine.filter(l=>done.has(l.id)).length;
