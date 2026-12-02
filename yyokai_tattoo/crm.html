@@ -191,6 +191,9 @@ textarea{min-height:64px}
   <div id="v9" style="display:none">
   <section class="card">
     <div class="head"><h2 style="margin:0">▶ Відео та дипломи школи</h2></div>
+    <label>Фонове відео шапки школи (mp4, до ~30 МБ, короткий цикл)</label>
+    <div class="row" style="align-items:center"><label class="up" style="margin:0">＋ Завантажити відео<input type="file" accept="video/mp4,video/*" style="display:none" onchange="upHero(this)"></label><button class="ghost" id="heroclr" style="display:none" onclick="clrHero()">Прибрати</button></div>
+    <div class="fh" id="heroinfo">Не задано, показується стандартне. Потрібен school11.sql.</div>
     <label>Посилання на YouTube (вступне відео на сторінці школи)</label>
     <div class="row"><input id="svurl" placeholder="https://youtu.be/…" style="flex:1"><button class="btn" onclick="saveSv()">Зберегти</button></div>
     <label style="margin-top:14px">Моє фото (блок «Чому мені можна довіряти»)</label>
@@ -225,6 +228,11 @@ textarea{min-height:64px}
     <div class="fh">Відгуки йдуть плавною стрічкою на сторінці школи (school.html). Додавай лише справжні. Порядок: менше число = раніше. Приховані не показуються.</div>
   </section>
 </div>
+<div id="v12" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">🔑 Доступ до школи</h2><button class="ghost" onclick="loadEnr()">Оновити</button></div>
+    <div class="list" id="enrlist"><div class="fh">Завантаження…</div></div>
+    <div class="fh">Учень натиснув «Я оплатив(ла)» → заявка тут. Перевір, чи прийшли гроші, і натисни «Підтвердити» (доступ відкриється одразу) або «Відхилити».</div>
+  </section></div>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -237,6 +245,7 @@ textarea{min-height:64px}
 <section class="wrap" id="menu" onclick="if(event.target===this)menu(0)"><div class="modal">
   <div class="head"><h2 style="margin:0">Меню</h2><button class="nav" onclick="menu(0)">×</button></div>
   <div class="mgrid">
+    <button onclick="tab(12)" style="grid-column:1/-1;border-color:rgba(229,9,47,.5)"><span>🔑</span>Доступ до школи <b id="enrb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
     <button onclick="tab(4)"><span>🖼</span>Портфоліо</button>
     <button onclick="tab(5)"><span>✏️</span>Ескізи</button>
     <button onclick="tab(6)"><span>🎓</span>Курси й уроки</button>
@@ -340,7 +349,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function norm(p){let s=String(p||"").replace(/[^\d+]/g,"");if(!s)return"";if(s[0]==="+")return s;if(s.startsWith("380"))return"+"+s;if(s[0]==="0"&&s.length===10)return"+38"+s;return s}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("open");setTimeout(()=>t.classList.remove("open"),3800)}
 function menu(o){$("menu").classList.toggle("open",!!o)}
-function tab(n){menu(0);for(let i=0;i<12;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+function tab(n){menu(0);if(n===12)loadEnr();for(let i=0;i<13;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
   for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
@@ -732,10 +741,10 @@ async function delSw(id){
 /* ---- відео, дипломи, партнери ---- */
 let PT=[],editPt=null,SS={school_video:"",school_diplomas:[],school_portrait:""};
 async function loadExtra(){
-  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah"]);
+  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
-  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();
+  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
 }
 function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
@@ -746,6 +755,20 @@ async function drawKeys(){const r=await sb.from("pay_secrets").select("key");PKS
   el.innerHTML=f?f.map(x=>'<label>'+x[1]+(PKS.has(x[0])?' <span style="color:#7dffb1">✓ збережено</span>':'')+'</label><input id="pk_'+x[0]+'" type="password" autocomplete="off" placeholder="'+(PKS.has(x[0])?'•••••• (залиш порожнім, щоб не міняти)':'встав значення')+'">').join(""):'<div class="fh">Для ручного переказу ключі не потрібні.</div>'}
 async function saveKeys(){const f=PKF[$("pmode").value];if(!f)return toast("Оберіть провайдера");const rows=[];f.forEach(x=>{const v=$("pk_"+x[0]).value.trim();if(v)rows.push({key:x[0],value:v})});
   if(!rows.length)return toast("Нічого не змінено");const r=await sb.from("pay_secrets").upsert(rows,{onConflict:"key"});toast(r.error?r.error.message+" (виконай school10.sql)":"Ключі збережено ✓");drawKeys()}
+let ENR=[];
+async function loadEnr(){const r=await sb.from("enrollments").select("*").order("created_at",{ascending:false}).limit(60);const el=$("enrlist");if(r.error){el.innerHTML='<div class="fh">'+esc(r.error.message)+'</div>';return}
+  ENR=r.data||[];const ids=[...new Set(ENR.map(x=>x.user_id))];const pr=ids.length?await sb.from("profiles").select("id,full_name,email,tg").in("id",ids):{data:[]};const PM2=new Map((pr.data||[]).map(p=>[p.id,p]));
+  const pend=ENR.filter(e=>e.status==="pending"),b=$("enrb");b.style.display=pend.length?"inline-block":"none";b.textContent=pend.length;
+  const nm=e=>{const p=PM2.get(e.user_id)||{};return '<b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b>'+(p.tg?' <span style="color:#ddd">· '+esc(p.tg)+'</span>':'')+(p.email?'<br><span style="color:#aaa;font-size:12px">'+esc(p.email)+'</span>':'')};
+  const row=e=>'<div class="item" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default"><div>'+nm(e)+'</div><div style="color:#ddd">'+esc(String(e.plan).toUpperCase())+' · $'+e.price_usd+(e.promo?' · промокод '+esc(e.promo):'')+' · '+new Date(e.created_at).toLocaleString()+'</div>'+
+    (e.status==="pending"?'<div class="row" style="margin:0"><button class="btn ok" style="flex:1" onclick="enrSet(\''+e.id+'\',\'active\')">✓ Підтвердити</button><button class="btn red" style="flex:1" onclick="enrSet(\''+e.id+'\',\'cancelled\')">✕ Відхилити</button></div>':
+    '<div style="color:'+(e.status==="active"?"#7dffb1":"#ff8a9a")+'">'+(e.status==="active"?"Доступ відкрито"+(e.access_until?" до "+e.access_until:""):"Відхилено / закрито")+(e.status==="active"?' <button class="ghost" style="margin-left:8px" onclick="enrSet(\''+e.id+'\',\'cancelled\')">Закрити доступ</button>':' <button class="ghost" style="margin-left:8px" onclick="enrSet(\''+e.id+'\',\'active\')">Відкрити</button>')+'</div>')+'</div>';
+  el.innerHTML=(pend.length?'<div class="fh" style="color:#ffb86b">Очікують ('+pend.length+')</div>'+pend.map(row).join(""):'<div class="fh">Нових заявок немає.</div>')+(ENR.length>pend.length?'<div class="fh" style="margin-top:12px">Історія</div>'+ENR.filter(e=>e.status!=="pending").map(row).join(""):"")}
+async function enrSet(id,st){if(st==="cancelled"&&!confirm("Відхилити / закрити доступ?"))return;const r=await sb.from("enrollments").update({status:st}).eq("id",id);if(r.error)return toast(r.error.message);toast(st==="active"?"Доступ відкрито ✓":"Відхилено");loadEnr()}
+async function upHero(inp){const f=inp.files[0];if(!f)return;if(f.size>45*1048576){toast("Файл завеликий (макс. ~45 МБ), стисни відео");inp.value="";return}
+  try{toast("Завантажую відео…");const url=await putFile("site",f,(f.name.split(".").pop()||"mp4").toLowerCase());const r=await sb.from("settings").upsert({key:"school_hero",value:url},{onConflict:"key"});if(r.error)throw r.error;SS.school_hero=url;rHero();toast("Готово ✓")}catch(e){toast("Помилка: "+(e.message||e)+" (виконай school11.sql)")}inp.value=""}
+async function clrHero(){const r=await sb.from("settings").upsert({key:"school_hero",value:""},{onConflict:"key"});if(r.error)return toast(r.error.message);SS.school_hero="";rHero();toast("Прибрано")}
+function rHero(){const on=typeof SS.school_hero==="string"&&SS.school_hero;$("heroinfo").textContent=on?"Відео задано ✓":"Не задано, показується стандартне. Потрібен school11.sql.";$("heroclr").style.display=on?"inline-block":"none"}
 async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
   const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
 async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
