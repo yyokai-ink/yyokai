@@ -56,7 +56,7 @@ textarea{min-height:64px}
 .toast.open{opacity:1}
 #login{position:fixed;inset:0;z-index:500;background:#000;display:grid;place-items:center;padding:20px}
 #login div{width:min(360px,100%);display:flex;flex-direction:column;gap:10px}
-.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:none;grid-template-columns:repeat(7,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);border-top:1px solid var(--line);backdrop-filter:blur(20px)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:60;display:none;grid-template-columns:repeat(5,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(0,0,0,.92);border-top:1px solid var(--line);backdrop-filter:blur(20px)}
 .tabbar button{background:none;border:0;color:#777;font-size:9.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px;position:relative}
 .tabbar button span{font-size:18px}.tabbar button.on{color:#fff}
 .tabbar b{position:absolute;top:-1px;right:24%;background:var(--accent);border-radius:99px;font-size:10px;padding:1px 6px;color:#fff}
@@ -88,6 +88,10 @@ textarea{min-height:64px}
 .drag{position:fixed!important;z-index:400;pointer-events:none;opacity:.92;transform:scale(1.06);box-shadow:0 14px 40px rgba(0,0,0,.7);margin:0!important}
 .ph{visibility:visible!important;opacity:.35;border:2px dashed var(--accent)!important;background:rgba(229,9,47,.12)!important}
 .ph *{visibility:hidden}
+.mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.mgrid button{display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:700;font-size:14px;text-align:left}
+.mgrid button span{font-size:20px}
+.tabbar button.on span{filter:drop-shadow(0 0 6px var(--accent))}
 </style>
 
 </head>
@@ -162,13 +166,17 @@ textarea{min-height:64px}
     <div class="list" id="llist"></div>
     <div class="fh">Тариф уроку: урок бачить той, у кого тариф не нижчий (START < PRO < MENTOR). Курс = модуль програми: 8 модулів START, ще 7 у PRO. Тест після уроку: рядки «Питання | вірна | хибна | хибна», прохід від 70%. Домашка є лише там, де заповнене поле «Домашнє завдання»; диплом видається після схвалення всіх домашніх.</div>
   </section>
-  <section class="card" style="margin-top:14px">
+  </div>
+  <div id="v7" style="display:none">
+  <section class="card">
     <div class="head"><h2 style="margin:0">🎓 Роботи учнів</h2><span style="color:#aaa;font-size:12px" id="swc"></span></div>
     <label class="up">＋ Додати фото робіт учнів<input id="swup" type="file" accept="image/*" multiple style="display:none" onchange="upSw(this)"></label>
     <div class="pgrid" id="swgrid" style="margin-top:10px"></div>
     <div class="fh">Показуються на сторінці школи в блоці «Роботи учнів». Поки фото немає, блок прихований. Потрібен school6.sql.</div>
   </section>
-  <section class="card" style="margin-top:14px">
+  </div>
+  <div id="v8" style="display:none">
+  <section class="card">
     <div class="head"><h2 style="margin:0">💳 Оплата карткою (еквайринг)</h2></div>
     <label>Спосіб оплати в кабінеті учня</label>
     <select id="pmode" style="width:100%"><option value="manual">Ручний переказ (зараз)</option><option value="mono">Plata by Mono</option><option value="liqpay">LiqPay</option><option value="wayforpay">WayForPay</option></select>
@@ -177,7 +185,9 @@ textarea{min-height:64px}
     <div class="fh">Ключі провайдера додаються в Supabase → Edge Functions → Secrets (див. pay-setup.md). Тут лише перемикач. Потрібен school9.sql.</div>
     <h3 style="margin:16px 0 6px">Останні платежі</h3><div id="paylist" class="fh">—</div>
   </section>
-  <section class="card" style="margin-top:14px">
+  </div>
+  <div id="v9" style="display:none">
+  <section class="card">
     <div class="head"><h2 style="margin:0">▶ Відео та дипломи школи</h2></div>
     <label>Посилання на YouTube (вступне відео на сторінці школи)</label>
     <div class="row"><input id="svurl" placeholder="https://youtu.be/…" style="flex:1"><button class="btn" onclick="saveSv()">Зберегти</button></div>
@@ -187,7 +197,9 @@ textarea{min-height:64px}
     <div class="pgrid" id="dpgrid"></div>
     <div class="fh">Фото показується на всю ширину під заголовком «Твій іменний диплом». Поки його немає, на сайті порожня рамка. Потрібен school7.sql.</div>
   </section>
-  <section class="card" style="margin-top:14px">
+  </div>
+  <div id="v10" style="display:none">
+  <section class="card">
     <div class="head"><h2 style="margin:0">🎁 Партнери та знижки</h2><span style="color:#aaa;font-size:12px" id="ptc"></span></div>
     <div class="list" id="ptlist"></div>
     <div id="ptf" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
@@ -203,7 +215,9 @@ textarea{min-height:64px}
     </div>
     <div class="fh">XP учня обмінюється на знижку в кабінеті (вкладка «Бонуси»). Партнери з «шоп» показуються на головній сайту. Потрібен school7.sql.</div>
   </section>
-  <section class="card" style="margin-top:14px">
+  </div>
+  <div id="v11" style="display:none">
+  <section class="card">
     <div class="head"><h2 style="margin:0">⭐ Відгуки учнів</h2><button class="btn" onclick="openR()">+ Відгук</button></div>
     <div class="list" id="rlist"></div>
     <div class="fh">Відгуки йдуть плавною стрічкою на сторінці школи (school.html). Додавай лише справжні. Порядок: менше число = раніше. Приховані не показуються.</div>
@@ -216,10 +230,22 @@ textarea{min-height:64px}
   <button id="tb1" class="on" onclick="tab(1)"><span>📅</span>Календар</button>
   <button id="tb2" onclick="tab(2)"><span>👤</span>Клієнти</button>
   <button id="tb3" onclick="tab(3)"><span>⚙️</span>Графік</button>
-  <button id="tb4" onclick="tab(4)"><span>🖼</span>Фото</button>
-  <button id="tb5" onclick="tab(5)"><span>✏️</span>Ескізи</button>
-  <button id="tb6" onclick="tab(6)"><span>🎓</span>Курси</button>
+  <button id="tbm" onclick="menu(1)"><span>☰</span>Меню</button>
 </nav>
+<section class="wrap" id="menu" onclick="if(event.target===this)menu(0)"><div class="modal">
+  <div class="head"><h2 style="margin:0">Меню</h2><button class="nav" onclick="menu(0)">×</button></div>
+  <div class="mgrid">
+    <button onclick="tab(4)"><span>🖼</span>Портфоліо</button>
+    <button onclick="tab(5)"><span>✏️</span>Ескізи</button>
+    <button onclick="tab(6)"><span>🎓</span>Курси й уроки</button>
+    <button onclick="tab(7)"><span>🧑‍🎓</span>Роботи учнів</button>
+    <button onclick="tab(11)"><span>⭐</span>Відгуки</button>
+    <button onclick="tab(9)"><span>▶️</span>Відео й дипломи</button>
+    <button onclick="tab(10)"><span>🎁</span>Партнери</button>
+    <button onclick="tab(8)"><span>💳</span>Оплата карткою</button>
+  </div>
+  <button class="ghost" style="width:100%;margin-top:14px" onclick="out()">Вийти</button>
+</div></section>
 
 <section class="wrap" id="rmodal"><div class="modal">
   <div class="head"><h2 id="rt" style="margin:0">Відгук</h2><button class="nav" onclick="$('rmodal').classList.remove('open')">×</button></div>
@@ -311,7 +337,9 @@ function dow(k){const d=new Date(k+"T00:00").getDay();return d===0?7:d}
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
 function norm(p){let s=String(p||"").replace(/[^\d+]/g,"");if(!s)return"";if(s[0]==="+")return s;if(s.startsWith("380"))return"+"+s;if(s[0]==="0"&&s.length===10)return"+38"+s;return s}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("open");setTimeout(()=>t.classList.remove("open"),3800)}
-function tab(n){for(let i=0;i<7;i++){$("v"+i).style.display=i===n?"block":"none";$("tb"+i).classList.toggle("on",i===n)}window.scrollTo(0,0)}
+function menu(o){$("menu").classList.toggle("open",!!o)}
+function tab(n){menu(0);for(let i=0;i<12;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+  for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
 function thumbs(b){const a=ph(b);return a.length?`<div class="th">${a.map(u=>`<img src="${esc(u)}" onclick="window.open('${esc(u)}')">`).join("")}</div>`:""}
