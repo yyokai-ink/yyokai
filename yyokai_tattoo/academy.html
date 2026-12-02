@@ -201,7 +201,7 @@ const CARD="4149609059817330",TG="https://t.me/yyokaitattoo";
 const PLANS=[{"id": "start", "name": "START", "title": ["Старт", "Start"], "usd": 99, "price": "$99", "days": 90, "months": 3, "mods": 8, "ua": "Твій перший крок у професію: від безпеки та вибору обладнання до практики й підготовки до першого клієнта.", "en": "Your first step into the profession: from safety and choosing equipment to practice and preparing for your first client.", "badge": null}, {"id": "pro", "name": "PRO", "title": ["Про", "Pro"], "usd": 199, "price": "$199", "days": 180, "months": 6, "mods": 15, "ua": "Повна програма: усе зі START плюс композиція, персонажі, fine-line, фони, клієнти, ціни, портфоліо і власний стиль.", "en": "The full program: everything in START plus composition, characters, fine-line, backgrounds, clients, pricing, portfolio and your own style.", "badge": ["ХІТ", "BEST"]}, {"id": "mentor", "name": "MENTOR", "title": ["Ментор", "Mentor"], "usd": 449, "price": "$449", "days": 365, "months": 12, "mods": 15, "ua": "Усе з PRO та особиста підтримка протягом 12 місяців: розбори робіт, дзвінки, відповіді на питання.", "en": "Everything in PRO plus personal support for 12 months: work reviews, calls, answers to your questions.", "badge": ["VIP", "VIP"]}];
 const RANKS=[{x:0,k:"見",u:"Учень",e:"Apprentice"},{x:150,k:"弟",u:"Послідовник",e:"Disciple"},{x:400,k:"職",u:"Майстер-початківець",e:"Junior artist"},{x:800,k:"匠",u:"Ремісник",e:"Craftsman"},{x:1500,k:"師",u:"Сенсей",e:"Sensei"}];
 const LC="id,course_id,title,position,min_plan,xp,hw_prompt";
-var ATT=[],MTI=new Map(),SEQ=false,MT=null;
+var ATT=[],MTI=new Map(),SEQ=false,MT=null,SHP=[];
 let M="login",user=null,prof=null,isAdm=false,enr=[],certs=[],courses=[],lessons=[],done=new Map(),hw=[],sel=null,cur=null,adminTab="pay",adm={},lastBadges=null;
 
 /* ---------- ефекти ---------- */
@@ -251,7 +251,8 @@ function topPlan(){const a=actEnr().sort((x,y)=>RK[y.plan]-RK[x.plan])[0];return
 function planOf(id){return PLANS.find(p=>p.id===id)}
 function fmtD(s){try{return new Date(s).toLocaleDateString(YY.lang()==="en"?"en-GB":"uk-UA")}catch(e){return s}}
 function ring(p){const R=26,C=2*Math.PI*R;return '<svg class="rg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--a1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" fill="#e9e5dc" font-family="Unbounded">'+Math.round(p*100)+'%</text></svg>'}
-function dipInfo(pl){const ls=lessons.filter(l=>RK[l.min_plan]<=RK[pl]),hl=ls.filter(l=>l.hw_prompt),ap=new Set(hw.filter(h=>h.status==="approved").map(h=>h.lesson_id));return{lt:ls.length,ld:ls.filter(l=>done.has(l.id)).length,ht:hl.length,ha:hl.filter(l=>ap.has(l.id)).length}}
+function dipInfo(pl){const ls=lessons.filter(l=>RK[l.min_plan]<=RK[pl]),hl=ls.filter(l=>l.hw_prompt),ap=new Set(hw.filter(h=>h.status==="approved").map(h=>h.lesson_id));
+  const tc=courses.filter(c=>ls.some(l=>l.course_id===c.id)&&hasTest(c.id));return{lt:ls.length,ld:ls.filter(l=>done.has(l.id)).length,ht:hl.length,ha:hl.filter(l=>ap.has(l.id)).length,tt:tc.length,ta:tc.filter(c=>ATT.some(a=>a.course_id===c.id&&a.passed&&a.score_pct>=80)).length}}
 
 /* ---------- крок-індикатор ---------- */
 function steps(active){
@@ -311,9 +312,9 @@ async function boot(){
   const r=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).maybeSingle(),sb.rpc("is_admin"),
     sb.from("enrollments").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("certificates").select("*").eq("user_id",user.id),
     sb.from("courses").select("*").order("position"),sb.from("lessons").select(LC).order("position"),sb.from("progress").select("lesson_id,done_at").eq("user_id",user.id),
-    sb.from("homework").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.rpc("my_attempts"),sb.rpc("module_tests_info")]);
+    sb.from("homework").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.rpc("my_attempts"),sb.rpc("module_tests_info"),sb.from("diploma_shipments").select("*")]);
   prof=r[0].data;isAdm=r[1].data===true;enr=r[2].data||[];certs=r[3].data||[];courses=r[4].data||[];lessons=r[5].data||[];
-  done=new Map((r[6].data||[]).map(x=>[x.lesson_id,x.done_at]));hw=r[7].data||[];SEQ=!r[8].error&&!r[9].error;ATT=r[8].data||[];MTI=new Map((r[9].data||[]).map(function(x){return [x.course_id,x]}));
+  done=new Map((r[6].data||[]).map(x=>[x.lesson_id,x.done_at]));hw=r[7].data||[];SEQ=!r[8].error&&!r[9].error;ATT=r[8].data||[];MTI=new Map((r[9].data||[]).map(function(x){return [x.course_id,x]}));SHP=r[10].data||[];
   lastBadges=earned();
   const h=location.hash;if(h.startsWith("#pay")){view="pay";const p=h.split("-")[1];if(planOf(p))sel=p}
   render();
@@ -362,6 +363,7 @@ function home(){
     const Q=[[true,L("Створити профіль","Create profile"),20],[testDone(),L("Пройти гра-тест","Play the level test"),20,"level-test.html"],[hasP(),L("Обрати тариф і оплатити","Choose a plan and pay"),30],[nd>0,L("Пройти перший урок","Finish the first lesson"),50],[hw.length>0,L("Здати першу домашку","Submit first homework"),30]];
     h+='<div class="card"><h3 class="h3">'+L("Твої перші кроки","Your first steps")+'</h3>'+Q.map(q=>'<div class="qs '+(q[0]?"d":"")+'"><i>'+(q[0]?"✓":"")+'</i>'+(q[3]&&!q[0]?'<a href="'+q[3]+'">'+q[1]+'</a>':'<span>'+q[1]+'</span>')+'<em>+'+q[2]+' XP</em></div>').join("")+'</div>'}
   const nxt=mine.find(l=>!done.has(l.id));
+  h+=gradBanner();
   if(SEQ){const ns=nextStep();if(ns)h+=stepBtn(ns)}else if(nxt)h+='<button class="cont" onclick="go(\'lesson\',\''+nxt.id+'\')"><small>'+L("Продовжити навчання","Continue learning")+'</small><b>'+esc(nxt.title)+'</b><em>+'+(nxt.xp||50)+' XP →</em></button>';
   else if(total&&nd===total)h+='<div class="card" style="text-align:center"><div style="font-size:42px">🏯</div><h3 class="h3">'+L("Усі уроки пройдено!","All lessons done!")+'</h3><p class="sub">'+L("Диплом видає майстер після перевірки домашніх. Він зʼявиться в профілі.","The master issues the diploma after reviewing your homework. It will appear in your profile.")+'</p></div>';
   const E=earned();
@@ -405,6 +407,28 @@ function courseV(){
   return h}
 
 function lockT(n){toast(n?L("Контрольна відкриється після всіх уроків модуля","The test opens after all lessons"):L("Спочатку заверши попередній урок","Finish the previous lesson first"))}
+
+/* ---------- диплом: доставка ---------- */
+const SHS={new:["Заявку отримано","Request received"],preparing:["Готуємо диплом","Preparing your diploma"],ready:["Готовий до відправки","Ready to ship"],shipped:["Відправлено","Shipped"],delivered:["Доставлено","Delivered"]};
+function gradOk(pl){const d=dipInfo(pl);return (d.lt>0&&d.ld>=d.lt&&d.ha>=d.ht&&d.ta>=d.tt)||certs.some(function(c){return c.plan===pl&&!c.revoked})}
+function gradBanner(){const pls=PLANS.filter(function(p){return has(p.id)&&!isAdm}).map(function(p){return p.id});for(let i=0;i<pls.length;i++){const pl=pls[i];if(gradOk(pl)&&!SHP.some(function(s){return s.plan===pl}))return '<button class="cont" onclick="go(\'profile\')"><small>🎓 '+L("Курс пройдено","Course completed")+'</small><b>'+L("Вкажи, куди відправити диплом","Tell us where to send your diploma")+'</b><em>→</em></button>'}return ""}
+function shipBlock(pl){const s=SHP.find(function(x){return x.plan===pl}),ro=s&&s.status!=="new",v=function(k,d){return esc((s&&s[k])||d||"")};
+  let h='<div class="mb" style="margin-top:12px"><b>📦 '+L("Отримання диплома поштою","Receive your diploma by mail")+'</b>';
+  if(s){h+='<p class="sub" style="margin:6px 0"><b>'+L(SHS[s.status][0],SHS[s.status][1])+'</b>'+(s.status==="shipped"&&s.tracking?' · '+L("ТТН: ","Tracking: ")+esc(s.tracking):'')+'</p>'}
+  else h+='<p class="sub" style="margin:6px 0">'+L("Заповни дані. Диплом відправимо Новою поштою або Укрпоштою.","Fill in the details. We will send the diploma by Nova Poshta or Ukrposhta.")+'</p>';
+  if(ro)return h+'<p class="sub" style="font-size:13px">'+(s.carrier==="nova"?"Нова пошта":"Укрпошта")+' · '+esc(s.city)+' · '+esc(s.branch)+'<br>'+esc(s.recipient)+' · '+esc(s.phone)+'</p></div>';
+  return h+'<label>'+L("Служба доставки","Carrier")+'</label><select id="shc"><option value="nova"'+(s&&s.carrier==="nova"?" selected":"")+'>Нова пошта</option><option value="ukr"'+(s&&s.carrier==="ukr"?" selected":"")+'>Укрпошта</option></select>'+
+   '<label>'+L("Місто","City")+'</label><input id="shcity" value="'+v("city")+'" placeholder="'+L("Львів","City")+'">'+
+   '<label>'+L("Відділення або адреса","Branch or address")+'</label><input id="shbr" value="'+v("branch")+'" placeholder="'+L("Відділення №12 або вулиця, будинок","Branch No. or street address")+'">'+
+   '<label>'+L("Імʼя та прізвище одержувача","Recipient full name")+'</label><input id="shname" value="'+(s?v("recipient"):esc((prof&&prof.full_name)||""))+'">'+
+   '<label>'+L("Телефон","Phone")+'</label><input id="shph" type="tel" value="'+v("phone")+'" placeholder="+380…">'+
+   '<label>'+L("Коментар (необовʼязково)","Comment (optional)")+'</label><textarea id="shcm" rows="2">'+v("comment")+'</textarea>'+
+   '<button class="btn s wide" id="shb" onclick="saveShip(\''+pl+'\')">'+(s?L("Зберегти зміни","Save changes"):L("Надіслати адресу","Send address"))+'</button><p class="msg" id="shm"></p></div>'}
+async function saveShip(pl){const m=$("shm"),b=$("shb");b.disabled=true;
+  const {error}=await sb.rpc("submit_diploma_address",{p_plan:pl,p_carrier:$("shc").value,p_city:$("shcity").value,p_branch:$("shbr").value,p_recipient:$("shname").value,p_phone:$("shph").value,p_comment:$("shcm").value});
+  b.disabled=false;if(error){m.className="msg";m.textContent=/fields/.test(error.message)?L("Заповни місто, відділення, імʼя й телефон.","Fill in city, branch, name and phone."):/locked/.test(error.message)?L("Диплом уже готується, зміни неможливі. Напиши майстру.","Already being prepared, changes are locked. Message the master."):error.message;return}
+  const r=await sb.from("diploma_shipments").select("*");SHP=r.data||SHP;render();confetti(40)}
+
 /* ---------- послідовний шлях: урок → самостійна → контрольна ---------- */
 function hasTest(cid){const i=MTI.get(cid);return !!(i&&i.has_test)}
 function cLessons(cid){return lessons.filter(function(l){return l.course_id===cid&&has(l.min_plan)}).sort(function(x,y){return (x.position||0)-(y.position||0)})}
@@ -533,7 +557,7 @@ function profileV(){
   let h='<h2 class="hh" style="margin:6px 0 14px">'+L("Профіль","Profile")+'</h2><div class="card"><h3 class="h3">'+esc((prof&&prof.full_name)||"")+'</h3><p class="sub">'+esc(user.email)+'</p><label for="ptg">Telegram</label><input id="ptg" placeholder="@username" value="'+esc((prof&&prof.tg)||"")+'"><button class="btn" onclick="saveTg()">'+L("Зберегти","Save")+'</button></div>';
   h+='<div class="card"><h3 class="h3">'+L("Мої тарифи","My plans")+'</h3>'+(enr.filter(e=>e.status!=="cancelled").length?enr.filter(e=>e.status!=="cancelled").map(e=>{const P=planOf(e.plan),exp=e.access_until&&e.access_until<today();return '<div class="ai"><b>'+(P?P.name+' · '+L(P.title[0],P.title[1]):e.plan)+'</b><span>'+(e.status==="pending"?L("очікує підтвердження","awaiting confirmation"):exp?L("доступ завершено ","access ended ")+fmtD(e.access_until):L("доступ до ","access until ")+fmtD(e.access_until))+'</span></div>'}).join(""):'<p class="sub">—</p>')+(isAdm?'':'<button class="btn s" style="margin-top:14px" onclick="go(\'pay\')">'+(hasP()?L("Підвищити / додати тариф","Upgrade / add a plan"):L("Обрати тариф","Choose a plan"))+'</button>')+'</div>';
   const dp=PLANS.filter(p=>has(p.id)&&!isAdm);
-  if(dp.length)h+='<div class="card"><h3 class="h3">🎓 '+L("Шлях до диплома","Path to your diploma")+'</h3>'+dp.map(p=>{const d=dipInfo(p.id),c=certs.find(x=>x.plan===p.id&&!x.revoked);return '<div class="ai"><b>'+p.name+'</b><span>'+L("Уроки","Lessons")+': '+d.ld+'/'+d.lt+' · '+L("домашні схвалено","homework approved")+': '+d.ha+'/'+d.ht+'</span>'+(c?'<p><a href="diploma.html?c='+encodeURIComponent(c.code)+'" style="color:var(--a1)">✓ '+L("Диплом видано","Diploma issued")+': '+esc(c.code)+'</a></p>':'<p>'+L("Диплом видає майстер, коли пройдено всі уроки й схвалено всі домашні.","The master issues the diploma once all lessons are done and all homework is approved.")+'</p>')+'</div>'}).join("")+'</div>';
+  if(dp.length)h+='<div class="card"><h3 class="h3">🎓 '+L("Шлях до диплома","Path to your diploma")+'</h3>'+dp.map(p=>{const d=dipInfo(p.id),c=certs.find(x=>x.plan===p.id&&!x.revoked);return '<div class="ai"><b>'+p.name+'</b><span>'+L("Уроки","Lessons")+': '+d.ld+'/'+d.lt+' · '+L("домашні схвалено","homework approved")+': '+d.ha+'/'+d.ht+(d.tt?' · '+L("контрольні ≥80%","final tests ≥80%")+': '+d.ta+'/'+d.tt:'')+'</span>'+(c?'<p><a href="diploma.html?c='+encodeURIComponent(c.code)+'" style="color:var(--a1)">✓ '+L("Диплом видано","Diploma issued")+': '+esc(c.code)+'</a></p>':'<p>'+L("Диплом не видається за оплату. Він видається, коли пройдено всі уроки, схвалено всі домашні й здано всі контрольні щонайменше на 80%.","The diploma is not given for payment. It is issued once all lessons are done, all homework is approved and every final test is passed with at least 80%.")+'</p>')+(gradOk(p.id)?shipBlock(p.id):'')+'</div>'}).join("")+'</div>';
   if(certs.length)h+='<div class="card"><h3 class="h3">'+L("Мої дипломи","My diplomas")+'</h3>'+certs.map(c=>'<a class="les" href="diploma.html?c='+encodeURIComponent(c.code)+'"><span>✓</span>'+esc(c.code)+(c.revoked?" ("+L("відкликано","revoked")+")":"")+'</a>').join("")+'</div>';
   h+='<div class="card" style="text-align:center"><button class="gh" onclick="out()">'+L("Вийти з акаунта","Sign out")+'</button></div>';
   return h}
