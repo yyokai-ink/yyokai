@@ -130,13 +130,53 @@ input:focus,textarea:focus{border-color:var(--a1)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .mb .big{width:96px;height:96px;margin:0 auto 14px;background:var(--a2);color:#f6e9e5;display:grid;place-items:center;font:400 56px/1 'Hiragino Mincho ProN','Yu Mincho',serif;border-radius:6px;transform:rotate(-4deg)}
 .mb h3{font:400 1.4rem var(--d);margin-bottom:6px}.mb p{color:var(--dim)}
+
+.w{padding-bottom:110px}
+.hh{font:400 clamp(1.5rem,7vw,2rem)/1.1 var(--d)}.hh b{font-weight:400;color:var(--a1)}
+.k{font:500 11px var(--d);letter-spacing:.16em;color:var(--a1);margin-bottom:8px}
+.wide{width:100%}
+.tb{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(14,14,16,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tb button{position:relative;flex:1;max-width:96px;background:none;border:0;color:var(--dim);font:500 10px var(--d);letter-spacing:.02em;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tb button i{font-style:normal;font-size:19px;line-height:1}.tb button.on{color:var(--a1)}
+.tb u{position:absolute;top:0;right:22%;background:var(--a1);color:#fff;border-radius:99px;font:600 9px var(--d);padding:2px 5px;text-decoration:none}
+.back{background:none;border:0;color:var(--dim);font:500 12px var(--d);cursor:pointer;margin:6px 0 4px;padding:6px 0}
+.auth h2{margin-top:6px}.auth .alt{display:flex;flex-direction:column;gap:12px;margin-top:20px;font-size:14px;color:var(--dim)}.auth .alt a{color:var(--a1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:none;border:1px solid var(--line);color:var(--t);border-radius:99px;padding:10px 16px;font:400 14px var(--b);cursor:pointer}
+.chip.on{background:var(--a1);border-color:var(--a1);color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;font-size:13px;color:var(--dim);cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--a1);padding:0}.chk a{color:var(--a1);text-decoration:underline}
+.card.lk{opacity:.7}.ch{width:100%;background:none;border:0;color:var(--t);cursor:pointer;margin-bottom:0}.arr{font:400 22px var(--d);color:var(--a1);flex:none}
+.course .les:first-of-type{margin-top:8px}
+.quiz{margin-top:14px}.qq{margin-bottom:18px}.qq p{margin-bottom:6px}
+.vid{margin:14px 0}.vid video{width:100%;border-radius:14px}
+details.f{border-top:1px solid var(--line);padding:12px 0}details.f summary{cursor:pointer;font:500 14px var(--b);list-style:none}details.f p{margin-top:8px}
+.pp{display:block;width:100%;text-align:left;margin-top:10px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--t);cursor:pointer;position:relative}
+.pp.on{border-color:var(--a1);background:#241210}.pp.own{opacity:.45;cursor:default}
+.pp .pn{display:flex;align-items:center;gap:10px}.pp .pn b{font:400 1.1rem var(--d)}.pp u{text-decoration:none;background:var(--a2);color:#fff;font:500 10px var(--d);padding:3px 8px;border-radius:6px;letter-spacing:.06em}
+.pp .pm{font-size:13px;color:var(--dim);margin-top:4px;padding-right:80px}.pp .pc{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:400 1.4rem var(--d)}
+.sum .sr{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.sum .sr b{font:400 1.15rem var(--d)}.sum .big{font:400 1.6rem var(--d);color:var(--a1)}.sum s{font-size:1rem;color:var(--dim)}
+
+/* juicy buttons */
+.btn{position:relative;overflow:hidden;padding:16px 26px;font:700 13px var(--d);letter-spacing:.12em;text-transform:uppercase;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);color:var(--t);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .15s,box-shadow .25s,filter .25s}
+.btn:hover{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:var(--t)}
+.btn.s{border:0;color:#fff;background:linear-gradient(180deg,#ff4a38 0%,#e4241b 48%,#a30f0b 100%);box-shadow:0 14px 34px -10px rgba(228,36,27,.75),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.18);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.s::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:btnsh 4.2s ease-in-out infinite}
+@keyframes btnsh{0%,55%{left:-60%}100%{left:130%}}
+.btn.s:hover{background:linear-gradient(180deg,#ff5a48,#ee2a20 48%,#b0120d);color:#fff;filter:saturate(1.1)}
+.btn.s:active{transform:scale(.97);box-shadow:0 6px 18px -8px rgba(228,36,27,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.wide{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;margin-top:22px}
+.btn.s.wide::after{content:"→";font-size:17px;transition:transform .25s}.btn.s.wide:hover::after{transform:translateX(4px)}
+.btn:disabled{filter:grayscale(.4);box-shadow:none}.btn:disabled::before{display:none}
+.auth .alt{align-items:center;text-align:center}.auth .alt a{display:inline-block;padding:11px 22px;border:1px solid rgba(228,36,27,.4);border-radius:99px;background:rgba(228,36,27,.08);font:600 12.5px var(--d);letter-spacing:.04em;color:var(--t);text-decoration:none;transition:background .25s,border-color .25s}.auth .alt a:active{background:rgba(228,36,27,.2)}
+.gh{padding:10px 18px;font:600 11.5px var(--d);letter-spacing:.06em;background:rgba(255,255,255,.04);transition:background .2s,border-color .2s}.gh:active{background:rgba(228,36,27,.18);border-color:var(--a1)}
+@media(prefers-reduced-motion:reduce){.btn.s::before{animation:none}}
 </style></head>
 <body>
 <div class="w">
-  <div class="hd"><h1 data-en="Cabinet">Кабінет</h1><p class="sub" data-en="Lessons, progress, homework and certificates in one place.">Уроки, прогрес, домашні та сертифікати в одному місці.</p></div>
-  <section id="auth"></section>
-  <section id="app" style="display:none"></section>
+  <section id="app"></section>
 </div>
+<nav id="tabs" class="tb" aria-label="Кабінет" data-en-al="Cabinet" style="display:none"></nav>
 <script>
 const SB_URL="https://jtilygljejobpljcfqrd.supabase.co";
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aWx5Z2xqZWpvYnBsamNmcXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MjAwNTEsImV4cCI6MjExMTE5NjA1MX0.crPkRj0M5DV8kFbCU6i07P5uK71Oe54IuXfbI57bHeQ";
@@ -147,8 +187,7 @@ const L=(u,e)=>YY.t(u,e);
 const lk=t=>t.replace(/(https?:\/\/[^\s<]+)/g,u=>{const m=u.replace(/&amp;/g,"&"),id=(typeof ytId==="function")&&ytId(m);return id?'</div>'+ytCard(id,m)+'<div class="txt">':'<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--a1);text-decoration:underline">'+u+'</a>'});
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
 const CARD="4149609059817330",TG="https://t.me/yyokaitattoo";
-const PLANS=[{"id": "start", "name": "START", "usd": 10, "price": "$10", "per": "/ міс", "per_en": "/ mo", "ua": "Швидкі посібники для самостійного старту.", "en": "Quick guides for a self-driven start."}, {"id": "pro", "name": "PRO", "usd": 30, "price": "$30", "per": "/ міс", "per_en": "/ mo", "ua": "Усе зі START + домашні завдання та перевірка спікером онлайн.", "en": "Everything in START + homework reviewed online by the speaker."}, {"id": "group", "name": "GROUP", "usd": 350, "price": "$350", "per": "8 тижнів", "per_en": "8 weeks", "ua": "Спільний онлайн-курс у групі 10–15 майстрів.", "en": "A shared online course in a cohort of 10–15 artists."}, {"id": "lab", "name": "LAB", "usd": 500, "price": "$500", "per": "2 місяці", "per_en": "2 months", "ua": "Інтенсив з особистим куратором. Без живих моделей.", "en": "Intensive with a personal curator. No live models."}, {"id": "mentor", "name": "MENTOR", "usd": 800, "price": "$800", "per": "3 місяці", "per_en": "3 months", "ua": "Повний курс тату-майстра з особистим наставництвом.", "en": "Full tattoo-artist course with personal mentorship."}];
-const RANKN={start:0,pro:1,group:2,lab:3,mentor:4};
+const PLANS=[{"id": "start", "name": "START", "title": ["Старт", "Start"], "usd": 99, "price": "$99", "days": 90, "months": 3, "mods": 8, "ua": "Твій перший крок у професію: від безпеки та вибору обладнання до практики й підготовки до першого клієнта.", "en": "Your first step into the profession: from safety and choosing equipment to practice and preparing for your first client.", "badge": null}, {"id": "pro", "name": "PRO", "title": ["Про", "Pro"], "usd": 199, "price": "$199", "days": 180, "months": 6, "mods": 15, "ua": "Повна програма: усе зі START плюс композиція, персонажі, fine-line, фони, клієнти, ціни, портфоліо і власний стиль.", "en": "The full program: everything in START plus composition, characters, fine-line, backgrounds, clients, pricing, portfolio and your own style.", "badge": ["ХІТ", "BEST"]}, {"id": "mentor", "name": "MENTOR", "title": ["Ментор", "Mentor"], "usd": 449, "price": "$449", "days": 365, "months": 12, "mods": 15, "ua": "Усе з PRO та особиста підтримка протягом 12 місяців: розбори робіт, дзвінки, відповіді на питання.", "en": "Everything in PRO plus personal support for 12 months: work reviews, calls, answers to your questions.", "badge": ["VIP", "VIP"]}];
 const RANKS=[{x:0,k:"見",u:"Учень",e:"Apprentice"},{x:150,k:"弟",u:"Послідовник",e:"Disciple"},{x:400,k:"職",u:"Майстер-початківець",e:"Junior artist"},{x:800,k:"匠",u:"Ремісник",e:"Craftsman"},{x:1500,k:"師",u:"Сенсей",e:"Sensei"}];
 const LC="id,course_id,title,position,min_plan,xp,hw_prompt";
 let M="login",user=null,prof=null,isAdm=false,enr=[],certs=[],courses=[],lessons=[],done=new Map(),hw=[],sel=null,cur=null,adminTab="pay",adm={},lastBadges=null;
@@ -172,11 +211,9 @@ function streak(){
   const s=new Set();done.forEach(v=>s.add(dayKey(v)));hw.forEach(h=>s.add(dayKey(h.created_at)));
   let d=new Date(),n=0;if(!s.has(dayKey(d)))d.setDate(d.getDate()-1);
   while(s.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
-function myPlan(){const a=enr.find(e=>e.status==="active");return a?a.plan:(isAdm?"mentor":(prof&&prof.approved?prof.plan:null))}
-function myRank(){if(isAdm)return 99;const p=myPlan();return p?RANKN[p]:-1}
 function testDone(){try{return !!localStorage.getItem("yy_level")}catch(e){return false}}
 function xpTotal(){
-  let x=20+(testDone()?20:0)+(enr.some(e=>e.status==="active")?30:0);
+  let x=20+(testDone()?20:0)+(hasP()?30:0);
   lessons.forEach(l=>{if(done.has(l.id))x+=l.xp||50});
   hw.forEach(h=>{x+=30;if(h.status==="approved")x+=70});return x}
 const BADGES=[
@@ -188,9 +225,21 @@ const BADGES=[
  {id:"hw",i:"✍️",u:"Перша домашка",e:"First homework",du:"Здай домашнє завдання",de:"Submit homework",f:c=>c.h>=1},
  {id:"ok",i:"🎯",u:"Схвалено майстром",e:"Approved by the master",du:"Отримай схвалення домашки",de:"Get homework approved",f:c=>c.a>=1},
  {id:"rank",i:"🥋",u:"Новий ступінь",e:"New rank",du:"Досягни ступеня «Послідовник»",de:"Reach rank “Disciple”",f:c=>c.r>=1},
- {id:"cert",i:"🎓",u:"Сертифікат",e:"Certified",du:"Отримай сертифікат",de:"Earn a certificate",f:c=>c.c>=1}];
-function ctx(){return{n:lessons.filter(l=>done.has(l.id)).length,t:lessons.length,s:streak(),h:hw.length,a:hw.filter(h=>h.status==="approved").length,r:rankOf(xpTotal()),c:certs.length}}
+ {id:"cert",i:"🎓",u:"Диплом",e:"Graduate",du:"Отримай диплом про проходження",de:"Earn a completion diploma",f:c=>c.c>=1}];
+function ctx(){return{n:lessons.filter(l=>done.has(l.id)&&has(l.min_plan)).length,t:lessons.filter(l=>has(l.min_plan)).length,s:streak(),h:hw.length,a:hw.filter(h=>h.status==="approved").length,r:rankOf(xpTotal()),c:certs.length}}
 function earned(){const c=ctx();return BADGES.filter(b=>b.f(c)).map(b=>b.id)}
+/* ---------- доступ ---------- */
+const RK={start:0,pro:1,mentor:2};
+const today=()=>new Date().toISOString().slice(0,10);
+function actEnr(){return enr.filter(e=>e.status==="active"&&(!e.access_until||e.access_until>=today()))}
+function myRank(){if(isAdm)return 99;return Math.max(-1,...actEnr().map(e=>RK[e.plan]))}
+function has(p){return myRank()>=RK[p]}
+function hasP(){return isAdm||actEnr().length>0}
+function topPlan(){const a=actEnr().sort((x,y)=>RK[y.plan]-RK[x.plan])[0];return a?a.plan:null}
+function planOf(id){return PLANS.find(p=>p.id===id)}
+function fmtD(s){try{return new Date(s).toLocaleDateString(YY.lang()==="en"?"en-GB":"uk-UA")}catch(e){return s}}
+function ring(p){const R=26,C=2*Math.PI*R;return '<svg class="rg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--a1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" fill="#e9e5dc" font-family="Unbounded">'+Math.round(p*100)+'%</text></svg>'}
+function dipInfo(pl){const ls=lessons.filter(l=>RK[l.min_plan]<=RK[pl]),hl=ls.filter(l=>l.hw_prompt),ap=new Set(hw.filter(h=>h.status==="approved").map(h=>h.lesson_id));return{lt:ls.length,ld:ls.filter(l=>done.has(l.id)).length,ht:hl.length,ha:hl.filter(l=>ap.has(l.id)).length}}
 
 /* ---------- крок-індикатор ---------- */
 function steps(active){
@@ -198,27 +247,37 @@ function steps(active){
   return '<div class="stp">'+S.map((s,i)=>'<div class="'+(i<active?"dn":i===active?"on":"")+'"><i>'+(i<active?"✓":s[0])+'</i><span>'+s[1]+'</span></div>').join("<b></b>")+'</div>'}
 
 /* ---------- вхід / реєстрація ---------- */
+let SRC="",F={};
+const SRCS=[["instagram","Instagram"],["tiktok","TikTok"],["youtube","YouTube"],["telegram","Telegram"],["friends",["Від друзів","Friends"]],["other",["Інше","Other"]]];
 function authUI(){
   let lv=null,pl=null;try{lv=localStorage.getItem("yy_level");pl=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
-  const P=PLANS.find(p=>p.id===pl);
-  $("auth").innerHTML=steps(testDone()?1:0)+
-  '<div class="card">'+
-  (P?'<p class="rc">'+L("Твій вибір","Your choice")+': <b>'+P.name+' · '+P.price+'</b>'+(lv?' · '+L("рівень","level")+' '+lv:'')+'</p>':'<p class="rc"><a href="level-test.html">'+L("Пройди тест рівня за 2 хвилини","Take the 2-minute level test")+' →</a></p>')+
-  '<div class="tabs"><button id="tl" class="'+(M==="login"?"on":"")+'" onclick="mode(\'login\')">'+L("Вхід","Sign in")+'</button><button id="tr" class="'+(M==="register"?"on":"")+'" onclick="mode(\'register\')">'+L("Реєстрація","Register")+'</button></div>'+
-  (M==="register"?'<label for="name">'+L("Імʼя та прізвище","Full name")+'</label><input id="name" autocomplete="name">':'')+
-  '<label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">'+L("Пароль","Password")+'</label><input id="pw" type="password" autocomplete="'+(M==="register"?"new-password":"current-password")+'" placeholder="'+L("Мінімум 6 символів","At least 6 characters")+'">'+
-  '<button class="btn s" id="go" onclick="submit()">'+(M==="register"?L("Створити профіль","Create profile"):L("Увійти","Sign in"))+'</button><p class="msg" id="msg"></p>'+
-  (M==="register"?'<p class="sub" style="font-size:13px;margin-top:14px">'+L("Після реєстрації прийде лист: підтверди email і поверніся сюди, щоб увійти.","After registering you will get an email: confirm it and come back here to sign in.")+'</p>':'')+'</div>'}
-function mode(m){M=m;authUI();if(typeof say==="function")say("")}
+  const P=planOf(pl),reg=M==="register";
+  $("tabs").style.display="none";
+  $("app").innerHTML='<div class="card auth"><div class="k">YYOKAI SCHOOL</div><h2 class="hh">'+(reg?L("Створити","Create")+' <b>'+L("акаунт","account")+'</b>':L("Вхід в","Sign in to")+' <b>'+L("акаунт","your account")+'</b>')+'</h2>'+
+  '<p class="sub" style="margin:10px 0 18px">'+(reg?L("Це займе хвилину. Імʼя буде на дипломі, перевір його.","It takes a minute. Your name goes on the diploma, check it."):L("Радий бачити знову. Продовжимо з того місця, де зупинилися.","Good to see you again. Let’s continue where we stopped."))+'</p>'+
+  (P&&reg?'<p class="rc">'+L("Твій тариф","Your plan")+': <b>'+P.name+' · '+P.price+'</b></p>':'')+
+  (reg?'<label for="name">'+L("Імʼя та прізвище","Full name")+'</label><input id="name" autocomplete="name" value="'+esc(F.name||"")+'">':'')+
+  '<label for="em">Email</label><input id="em" type="email" autocomplete="email" value="'+esc(F.em||"")+'"><label for="pw">'+L("Пароль","Password")+'</label><input id="pw" type="password" autocomplete="'+(reg?"new-password":"current-password")+'" placeholder="'+L("Мінімум 6 символів","At least 6 characters")+'">'+
+  (reg?'<label for="tg">Telegram ('+L("необовʼязково","optional")+')</label><input id="tg" placeholder="@username" value="'+esc(F.tg||"")+'"><h4 class="h3" style="margin-top:22px">'+L("Звідки дізнався про мене?","How did you find me?")+'</h4><div class="chips">'+SRCS.map(s=>'<button type="button" class="chip '+(SRC===s[0]?"on":"")+'" onclick="SRC=\''+s[0]+'\';keep();authUI()">'+(Array.isArray(s[1])?L(s[1][0],s[1][1]):s[1])+'</button>').join("")+'</div>'+
+   '<label class="chk"><input type="checkbox" id="c1"><span>'+L('Я ознайомлений(а) з ','I have read the ')+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>'+L(' і погоджуюсь на обробку персональних даних.',' and agree to personal data processing.')+'</span></label>'+
+   '<label class="chk"><input type="checkbox" id="c2"><span>'+L("Необовʼязково: погоджуюсь отримувати новини та пропозиції.","Optional: I agree to receive news and offers.")+'</span></label>':'')+
+  '<button class="btn s wide" id="go" onclick="submit()">'+(reg?L("Зареєструватися","Register"):L("Увійти","Sign in"))+'</button><p class="msg" id="msg"></p>'+
+  '<div class="alt">'+(reg?'<a href="#login" onclick="mode(\'login\');return false">'+L("Вже є акаунт? Увійти","Already have an account? Sign in")+'</a>':'<a href="#" onclick="forgot();return false">'+L("Забули пароль?","Forgot password?")+'</a><a href="#register" onclick="mode(\'register\');return false">'+L("Ще немає акаунта? Зареєструватися","No account yet? Register")+'</a>')+'<a href="./">← '+L("Повернутись на головну","Back to home")+'</a></div></div>'}
+function keep(){["name","em","tg"].forEach(k=>{const e=$(k==="em"?"em":k);if(e)F[k]=e.value})}
+function mode(m){keep();M=m;history.replaceState(null,"","#"+m);authUI()}
 function say(t,ok){const m=$("msg");if(!m)return;m.textContent=t;m.className="msg"+(ok?" ok":"")}
+async function forgot(){const email=$("em").value.trim();if(!email)return say(L("Введи email, і ми надішлемо лист.","Enter your email and we will send a message."));
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});say(error?error.message:L("Перевір пошту: лист для відновлення надіслано.","Check your inbox: a reset email was sent."),!error)}
 async function submit(){
   const email=$("em").value.trim(),password=$("pw").value,name=$("name")?$("name").value.trim():"";
   if(!email||password.length<6)return say(L("Введи email і пароль (мінімум 6 символів).","Enter email and password (at least 6 characters)."));
   $("go").disabled=true;
   if(M==="register"){
     if(name.length<2){$("go").disabled=false;return say(L("Вкажи імʼя та прізвище.","Enter your full name."))}
+    if(!$("c1").checked){$("go").disabled=false;return say(L("Підтвердь згоду з політикою конфіденційності.","Please accept the privacy policy."))}
     let lv="";try{lv=localStorage.getItem("yy_level")||""}catch(e){}
-    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,level:lv},emailRedirectTo:location.origin+location.pathname}});
+    const tg=($("tg").value||"").trim();
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:name,level:lv,source:SRC,tg,mk:$("c2").checked},emailRedirectTo:location.origin+location.pathname}});
     $("go").disabled=false;
     if(error)return say(error.message.includes("registered")?L("Цей email уже зареєстровано. Увійди.","This email is already registered. Sign in."):L("Не вдалося створити профіль: ","Could not create profile: ")+error.message);
     if(!data.session)return say(L("Перевір пошту: ми надіслали лист для підтвердження email.","Check your inbox: we sent a confirmation email."),true);
@@ -234,8 +293,8 @@ async function out(){await sb.auth.signOut();location.reload()}
 /* ---------- завантаження ---------- */
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(!session){$("auth").style.display="block";$("app").style.display="none";authUI();return}
-  user=session.user;$("auth").style.display="none";$("app").style.display="block";
+  if(!session){user=null;authUI();return}
+  user=session.user;
   $("app").innerHTML='<div class="card"><p class="sub">'+L("Завантаження…","Loading…")+'</p></div>';
   const r=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).maybeSingle(),sb.rpc("is_admin"),
     sb.from("enrollments").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("certificates").select("*").eq("user_id",user.id),
@@ -243,88 +302,170 @@ async function boot(){
     sb.from("homework").select("*").eq("user_id",user.id).order("created_at",{ascending:false})]);
   prof=r[0].data;isAdm=r[1].data===true;enr=r[2].data||[];certs=r[3].data||[];courses=r[4].data||[];lessons=r[5].data||[];
   done=new Map((r[6].data||[]).map(x=>[x.lesson_id,x.done_at]));hw=r[7].data||[];
-  lastBadges=earned();render();
+  lastBadges=earned();
+  const h=location.hash;if(h.startsWith("#pay")){view="pay";const p=h.split("-")[1];if(planOf(p))sel=p}
+  render();
 }
 
-/* ---------- головний екран ---------- */
-function ring(p){const R=26,C=2*Math.PI*R;return '<svg class="rg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="32" cy="32" r="'+R+'" fill="none" stroke="var(--a1)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="14" fill="#e9e5dc" font-family="Unbounded">'+Math.round(p*100)+'%</text></svg>'}
+/* ---------- каркас та навігація ---------- */
+let view="home",openM={},promo={code:"",pct:0},curL=null;
+const TABS=[["home","⌂",["Головна","Home"]],["course","▤",["Курс","Course"]],["hw","✎",["ДЗ","HW"]],["chat","✉",["Зв’язок","Chat"]],["profile","☺",["Профіль","Profile"]]];
+function go(v,l){if(v==="bonus")BN=null;view=v;curL=l||null;render();window.scrollTo({top:0})}
+function tabbar(){const t=$("tabs");t.style.display="flex";
+  const T=TABS.slice();if(isAdm)T.push(["admin","⚙",["Адмін","Admin"]]);
+  const pend=adm.enr?adm.enr.filter(e=>e.status==="pending").length+(adm.hw||[]).filter(h=>h.status==="submitted").length:0;
+  t.innerHTML=T.map(x=>'<button class="'+((view===x[0]||(x[0]==="course"&&view==="lesson"))?"on":"")+'" onclick="go(\''+x[0]+'\')"><i>'+x[1]+'</i>'+L(x[2][0],x[2][1])+(x[0]==="admin"&&pend?'<u>'+pend+'</u>':'')+'</button>').join("")}
 function render(){
-  if(!user)return;
-  const xp=xpTotal(),ri=rankOf(xp),R=RANKS[ri],N=RANKS[ri+1],pr=N?(xp-R.x)/(N.x-R.x):1,st=streak(),plan=myPlan(),act=enr.find(e=>e.status==="active"),pend=enr.find(e=>e.status==="pending");
-  const total=lessons.length,nd=lessons.filter(l=>done.has(l.id)).length;
-  let h='';
-  // hero
-  h+='<div class="card hero2"><div class="top"><span class="seal">'+R.k+'</span><div class="who"><h2>'+esc((prof&&prof.full_name)||user.email)+'</h2><p>'+L(R.u,R.e)+(plan?' · <b class="pb">'+plan.toUpperCase()+'</b>':'')+'</p></div><button class="gh" onclick="out()">'+L("Вийти","Sign out")+'</button></div>'+
-   '<div class="xp"><div class="xpl"><span><b id="xpn">'+xp+'</b> XP</span><span>'+(N?L("до ступеня «","to rank “")+L(N.u,N.e)+"»: "+(N.x-xp):L("максимальний ступінь","max rank"))+'</span></div><div class="bar"><i style="width:'+Math.round(pr*100)+'%"></i></div></div>'+
-   '<div class="mini"><div><b>'+(st?"🔥 "+st:"—")+'</b><span>'+L("днів поспіль","day streak")+'</span></div><div><b>'+nd+'/'+total+'</b><span>'+L("уроків","lessons")+'</span></div><div><b>'+earned().length+'/'+BADGES.length+'</b><span>'+L("досягнень","badges")+'</span></div></div></div>';
-  // статус оплати / вибір тарифу
-  if(!act&&!isAdm){
-    if(pend){const p=PLANS.find(x=>x.id===pend.plan);
-      h+=steps(2)+'<div class="card"><h3 class="h3">⏳ '+L("Оплату перевіряє майстер","Payment is being checked")+'</h3><p class="sub">'+L("Тариф","Plan")+' <b>'+(p?p.name:"")+'</b>. '+L("Зазвичай підтверджуємо протягом доби. Ти отримаєш доступ автоматично, просто онови сторінку.","We usually confirm within a day. Access opens automatically, just refresh this page.")+'</p><div class="row"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати майстру","Message the master")+'</a><button class="btn" onclick="boot()">'+L("Оновити","Refresh")+'</button></div></div>'}
-    else h+=planPick()}
-  // квести
-  if(!(testDone()&&act&&nd>0&&(hw.length>0||myRank()<1))){
-    const Q=[[true,L("Створити профіль","Create profile"),20],[testDone(),L("Пройти тест рівня","Take the level test"),20,"level-test.html"],[!!act||isAdm,L("Обрати тариф і оплатити","Choose a plan and pay"),30],[nd>0,L("Пройти перший урок","Finish the first lesson"),50]];
-    if(myRank()>=1)Q.push([hw.length>0,L("Здати першу домашку","Submit first homework"),30]);
-    h+='<div class="card"><h3 class="h3">'+L("Твої перші кроки","Your first steps")+'</h3>'+Q.map(q=>'<div class="qs '+(q[0]?"d":"")+'"><i>'+(q[0]?"✓":"")+'</i>'+(q[3]&&!q[0]?'<a href="'+q[3]+'">'+q[1]+'</a>':'<span>'+q[1]+'</span>')+'<em>+'+q[2]+' XP</em></div>').join("")+'</div>'}
-  // продовжити
-  const nxt=lessons.find(l=>!done.has(l.id)&&myRank()>=RANKN[l.min_plan]);
-  if(nxt)h+='<button class="cont" onclick="openL(\''+nxt.id+'\')"><small>'+L("Продовжити навчання","Continue learning")+'</small><b>'+esc(nxt.title)+'</b><em>+'+(nxt.xp||50)+' XP →</em></button>';
-  else if(total&&nd===total)h+='<div class="card" style="text-align:center"><div style="font-size:42px">🏯</div><h3 class="h3">'+L("Усі уроки пройдено!","All lessons done!")+'</h3><p class="sub">'+L("Напиши майстру про сертифікат.","Message the master about your certificate.")+'</p></div>';
-  h+='<div id="view"></div>';
-  // курси
-  if(courses.length){
-    h+=courses.map(c=>{const ls=lessons.filter(l=>l.course_id===c.id),n=ls.filter(l=>done.has(l.id)).length;
-      return '<div class="card course"><div class="ch">'+ring(ls.length?n/ls.length:0)+'<div><h3 class="h3">'+esc(c.title)+'</h3><p class="sub" style="font-size:14px">'+esc(c.description||"")+'</p></div></div>'+
-       ls.map(l=>{const lock=myRank()<RANKN[l.min_plan],d=done.has(l.id);
-        return '<button class="les '+(d?"d":"")+(lock?" lk":"")+'" onclick="openL(\''+l.id+'\')"><span>'+(d?"✓":lock?"🔒":"")+'</span><div style="flex:1">'+esc(l.title)+(l.hw_prompt?' <small class="tag">✍ '+L("домашка","homework")+'</small>':"")+'</div><em>'+(lock?l.min_plan.toUpperCase():"+"+(l.xp||50))+'</em></button>'}).join("")+'</div>'}).join("")}
-  else if(act||isAdm)h+='<div class="card"><p class="sub">'+L("Уроки зʼявляться тут найближчим часом.","Lessons will appear here soon.")+'</p></div>';
-  // досягнення
-  const E=earned();
-  h+='<div class="card"><h3 class="h3">'+L("Досягнення","Achievements")+'</h3><div class="bg">'+BADGES.map(b=>'<div class="b '+(E.includes(b.id)?"on":"")+'" title="'+esc(L(b.du,b.de))+'"><i>'+b.i+'</i><b>'+L(b.u,b.e)+'</b><span>'+L(b.du,b.de)+'</span></div>').join("")+'</div></div>';
-  // сертифікати
-  if(certs.length)h+='<div class="card"><h3 class="h3">🎓 '+L("Мої сертифікати","My certificates")+'</h3>'+certs.map(c=>'<a class="les" href="certificate.html?c='+encodeURIComponent(c.code)+'"><span>✓</span>'+esc(c.code)+(c.revoked?" ("+L("відкликано","revoked")+")":"")+'</a>').join("")+'</div>';
-  // допомога
-  h+='<div class="card" style="text-align:center"><p class="sub">'+L("Є питання? Майстер на звʼязку.","Questions? The master is here.")+'</p><a class="btn" href="'+TG+'" target="_blank" rel="noopener">Telegram</a></div>';
-  if(isAdm)h+='<div id="adm"></div>';
-  $("app").innerHTML=h;
-  if(cur)openL(cur,true);
-  if(isAdm)renderAdmin();
-}
-function planPick(){
-  let rec=null;try{rec=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
-  if(!sel&&rec&&PLANS.find(p=>p.id===rec))sel=rec;
-  const P=PLANS.find(p=>p.id===sel);
-  return steps(2)+'<div class="card"><h3 class="h3">'+L("Обери тариф","Choose a plan")+'</h3><p class="sub" style="font-size:14px">'+L("Не впевнений? ","Not sure? ")+'<a href="level-test.html" style="color:var(--a1)">'+L("Пройди тест рівня","Take the level test")+'</a> · <a href="school.html#plans" style="color:var(--a1)">'+L("порівняти тарифи","compare plans")+'</a></p>'+
-   PLANS.map(p=>'<button class="les '+(sel===p.id?"d":"")+'" onclick="choose(\''+p.id+'\')" style="align-items:flex-start"><span>'+(sel===p.id?"✓":"")+'</span><div><b style="font:400 1rem var(--d)">'+p.name+' · '+p.price+' <small style="color:var(--dim)">'+L(p.per,p.per_en)+'</small></b><div class="sub" style="font-size:14px">'+L(p.ua,p.en)+'</div></div></button>').join("")+
-   (P?'<div class="payb"><p>'+L("До сплати","To pay")+': <b>'+P.price+'</b> <small>('+L("у гривні за курсом на день оплати, точну суму підтвердить майстер у Telegram","in UAH at the day’s rate, the master confirms the exact amount in Telegram")+')</small></p><p style="margin-top:10px">'+L("Картка для переказу","Card for transfer")+':</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+CARD+'\');this.textContent=\''+L("Скопійовано ✓","Copied ✓")+'\'">4149 6090 5981 7330 · '+L("копіювати","copy")+'</button><p class="sub" style="font-size:13px;margin-top:10px">'+L("У призначенні платежу вкажи імʼя та тариф ","Put your name and the plan in the payment note: ")+P.name+'.</p><button class="btn s" id="paid" onclick="paid()">'+L("Я оплатив","I paid")+'</button><p class="msg" id="pm"></p></div>':'<p class="sub" style="margin-top:14px">'+L("Обери тариф, і зʼявляться реквізити.","Pick a plan to see payment details.")+'</p>')+'</div>'}
-function choose(id){sel=id;try{localStorage.setItem("yy_pick",id)}catch(e){}render()}
-async function paid(){
-  const p=PLANS.find(x=>x.id===sel);if(!p)return;$("paid").disabled=true;
-  const {error}=await sb.from("enrollments").insert({user_id:user.id,plan:p.id,price_usd:p.usd});
-  if(error){$("paid").disabled=false;$("pm").textContent=L("Не вдалося надіслати: ","Could not send: ")+error.message;return}
-  confetti(60);boot();
+  if(!user)return authUI();
+  tabbar();
+  const f={home:home,course:courseV,lesson:lessonV,hw:hwV,chat:chatV,profile:profileV,pay:payV,admin:adminV,bonus:bonusV}[view]||home;
+  $("app").innerHTML=f();
+  if(view==="admin")loadAdminThen();
 }
 
-/* ---------- урок ---------- */
-async function openL(id,keep){
-  const l=lessons.find(x=>x.id===id);if(!l)return;cur=id;
-  const v=$("view");if(!v)return;
-  const lock=myRank()<RANKN[l.min_plan];
-  if(lock){v.innerHTML='<div class="card"><h3 class="h3">🔒 '+esc(l.title)+'</h3><p class="sub">'+L("Цей урок відкривається з тарифом ","This lesson unlocks with the plan ")+'<b>'+l.min_plan.toUpperCase()+'</b>.</p><div class="row"><a class="btn s" href="school.html#plans">'+L("Дивитись тарифи","See plans")+'</a><button class="btn" onclick="cur=null;$(\'view\').innerHTML=\'\'">'+L("Закрити","Close")+'</button></div></div>';if(!keep)v.scrollIntoView({behavior:"smooth"});return}
-  const {data}=await sb.rpc("lesson_body",{p_id:id});const b=(data&&data[0])||{};
-  const d=done.has(id),mine=hw.filter(h=>h.lesson_id===id),canHw=l.hw_prompt&&myRank()>=1;
-  let h='<div class="card view"><h3 class="h3" style="font-size:1.4rem">'+esc(l.title)+'</h3>'+(b.video_url?'<div class="vid">'+emb(b.video_url)+'</div>':'')+'<div class="txt">'+lk(esc(b.body||""))+'</div>';
+/* ---------- головна ---------- */
+function pendCard(){const pend=enr.filter(e=>e.status==="pending");if(!pend.length)return"";
+  return '<div class="card"><h3 class="h3">⏳ '+L("Оплату перевіряє майстер","Payment is being checked")+'</h3><p class="sub">'+pend.map(e=>planOf(e.plan)?planOf(e.plan).name:e.plan).join(", ")+'. '+L("Зазвичай підтверджуємо протягом доби. Доступ відкриється автоматично, просто онови сторінку.","We usually confirm within a day. Access opens automatically, just refresh this page.")+'</p><div class="row"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати майстру","Message the master")+'</a><button class="btn" onclick="boot()">'+L("Оновити","Refresh")+'</button></div></div>'}
+function home(){
+  const xp=xpTotal(),ri=rankOf(xp),R=RANKS[ri],N=RANKS[ri+1],pr=N?(xp-R.x)/(N.x-R.x):1,st=streak(),tp=topPlan();
+  const mine=lessons.filter(l=>has(l.min_plan)),total=mine.length,nd=mine.filter(l=>done.has(l.id)).length;
+  let h='<div class="card hero2"><div class="top"><span class="seal">'+R.k+'</span><div class="who"><h2>'+esc((prof&&prof.full_name)||user.email)+'</h2><p>'+L(R.u,R.e)+(isAdm?' · <b class="pb">ADMIN</b>':tp?' · <b class="pb">'+tp.toUpperCase()+'</b>':'')+'</p></div></div>'+
+   '<div class="xp"><div class="xpl"><span><b>'+xp+'</b> XP</span><span>'+(N?L("до ступеня «","to rank “")+L(N.u,N.e)+"»: "+(N.x-xp):L("максимальний ступінь","max rank"))+'</span></div><div class="bar"><i style="width:'+Math.round(pr*100)+'%"></i></div></div>'+
+   '<div class="mini"><div><b>'+(st?"🔥 "+st:"—")+'</b><span>'+L("днів поспіль","day streak")+'</span></div><div><b>'+nd+'/'+total+'</b><span>'+L("уроків","lessons")+'</span></div><div><b>'+earned().length+'/'+BADGES.length+'</b><span>'+L("досягнень","badges")+'</span></div></div></div>';
+  if(!hasP()){h+=pendCard()||('<div class="card"><h3 class="h3">'+L("Обери тариф і почни навчання","Choose a plan and start learning")+'</h3><p class="sub" style="margin-bottom:14px">'+L("Доступ відкривається після підтвердження оплати.","Access opens after your payment is confirmed.")+'</p><div class="row"><button class="btn s" onclick="go(\'pay\')">'+L("Обрати тариф","Choose a plan")+'</button><a class="btn" href="level-test.html">'+L("Гра-тест","Level test")+'</a></div></div>')}
+  else h+=pendCard();
+  if(prof&&!prof.exp){h+='<div class="card"><h3 class="h3">'+L("Який у тебе зараз досвід у тату?","What is your tattoo experience now?")+'</h3><div class="row"><button class="btn" onclick="setExp(\'newbie\')">'+L("Я повний новачок","I am a complete beginner")+'</button><button class="btn" onclick="setExp(\'some\')">'+L("Вже є досвід","I have experience")+'</button></div></div>'}
+  if(!(testDone()&&hasP()&&nd>0&&hw.length>0)){
+    const Q=[[true,L("Створити профіль","Create profile"),20],[testDone(),L("Пройти гра-тест","Play the level test"),20,"level-test.html"],[hasP(),L("Обрати тариф і оплатити","Choose a plan and pay"),30],[nd>0,L("Пройти перший урок","Finish the first lesson"),50],[hw.length>0,L("Здати першу домашку","Submit first homework"),30]];
+    h+='<div class="card"><h3 class="h3">'+L("Твої перші кроки","Your first steps")+'</h3>'+Q.map(q=>'<div class="qs '+(q[0]?"d":"")+'"><i>'+(q[0]?"✓":"")+'</i>'+(q[3]&&!q[0]?'<a href="'+q[3]+'">'+q[1]+'</a>':'<span>'+q[1]+'</span>')+'<em>+'+q[2]+' XP</em></div>').join("")+'</div>'}
+  const nxt=mine.find(l=>!done.has(l.id));
+  if(nxt)h+='<button class="cont" onclick="go(\'lesson\',\''+nxt.id+'\')"><small>'+L("Продовжити навчання","Continue learning")+'</small><b>'+esc(nxt.title)+'</b><em>+'+(nxt.xp||50)+' XP →</em></button>';
+  else if(total&&nd===total)h+='<div class="card" style="text-align:center"><div style="font-size:42px">🏯</div><h3 class="h3">'+L("Усі уроки пройдено!","All lessons done!")+'</h3><p class="sub">'+L("Диплом видає майстер після перевірки домашніх. Він зʼявиться в профілі.","The master issues the diploma after reviewing your homework. It will appear in your profile.")+'</p></div>';
+  const E=earned();
+  h+='<button class="cont" onclick="go(\'bonus\')"><small>'+L("Обміняй XP на знижки партнерів","Exchange XP for partner discounts")+'</small><b>🎁 '+L("Бонуси","Rewards")+'</b><em>'+xp+' XP →</em></button>';
+  h+='<div class="card"><h3 class="h3">'+L("Досягнення","Achievements")+'</h3><div class="bg">'+BADGES.map(b=>'<div class="b '+(E.includes(b.id)?"on":"")+'"><i>'+b.i+'</i><b>'+L(b.u,b.e)+'</b><span>'+L(b.du,b.de)+'</span></div>').join("")+'</div></div>';
+  return h}
+async function setExp(v){await sb.rpc("set_profile_extra",{p_tg:"",p_exp:v,p_source:""});if(prof)prof.exp=v;toast("✓");render()}
+
+
+/* ---------- бонуси: XP -> знижки партнерів ---------- */
+var BN=null;
+async function loadBonus(){const r=await Promise.all([sb.rpc("xp_balance"),sb.from("partners_public").select("*").in("place",["xp","both"]).order("position"),sb.rpc("my_redemptions")]);
+  BN={b:(r[0].data&&r[0].data[0])||{earned:0,spent:0,avail:0},p:r[1].data||[],r:r[2].data||[]};if(view==="bonus")render()}
+function bonusV(){
+  if(!BN){loadBonus();return '<p class="sub" style="padding:30px 0;text-align:center">…</p>'}
+  const b=BN.b,got={};BN.r.forEach(x=>got[x.partner_id]=x);
+  let h='<button class="gh" onclick="go(\'home\')" style="margin:4px 0 12px">← '+L("Назад","Back")+'</button><h2 class="hh" style="margin:0 0 14px">🎁 '+L("Бонуси за XP","XP rewards")+'</h2>'+
+   '<div class="card" style="text-align:center"><div style="font:700 38px var(--d,inherit)">'+b.avail+' <small style="font-size:14px;opacity:.7">XP</small></div><p class="sub">'+L("доступно для обміну","available to spend")+' · '+L("зароблено ","earned ")+b.earned+(b.spent?' · '+L("витрачено ","spent ")+b.spent:'')+'</p></div>';
+  if(!BN.p.length)h+='<div class="card"><p class="sub">'+L("Партнери скоро зʼявляться.","Partners are coming soon.")+'</p></div>';
+  BN.p.forEach(p=>{const g=got[p.id],can=b.avail>=p.cost_xp;
+    h+='<div class="card">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:12px">':'')+
+     '<h3 class="h3">'+esc(p.name)+(p.discount?' · <b class="pb">'+esc(p.discount)+'</b>':'')+'</h3>'+(p.descr?'<p class="sub" style="margin:6px 0 12px">'+esc(p.descr)+'</p>':'')+
+     (g?'<div class="msg ok" style="display:block">'+L("Твій код: ","Your code: ")+'<b>'+esc(g.code||"—")+'</b></div>'+(p.url?'<a class="gh" style="display:block;margin-top:10px;text-align:center" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+L("Перейти до партнера","Open partner")+'</a>':'')
+       :'<button class="btn" '+(can?'':'disabled style="opacity:.45" ')+'onclick="redeem(\''+p.id+'\')">'+(p.cost_xp?L("Обміняти за ","Redeem for ")+p.cost_xp+' XP':L("Отримати","Get"))+'</button>')+'</div>'});
+  return h}
+async function redeem(id){const {error}=await sb.rpc("redeem_partner",{p_id:id});if(error)return toast(L("Не вдалося: ","Failed: ")+esc(error.message));toast("✓");BN=null;render()}
+
+/* ---------- курс ---------- */
+function courseV(){
+  const cp=c=>{const l=lessons.find(x=>x.course_id===c.id);return l?l.min_plan:"start"};
+  let h='<h2 class="hh" style="margin:6px 0 4px">'+L("Курс","Course")+'</h2><p class="sub" style="margin-bottom:6px">'+L("Модулі проходь по порядку: урок, тест, домашка.","Go through modules in order: lesson, test, homework.")+'</p>';
+  if(!courses.length)return h+'<div class="card"><p class="sub">'+L("Уроки зʼявляться тут найближчим часом.","Lessons will appear here soon.")+'</p></div>';
+  courses.forEach((c,i)=>{const ls=lessons.filter(l=>l.course_id===c.id),n=ls.filter(l=>done.has(l.id)).length,pl=cp(c),lock=!has(pl),op=openM[c.id]===undefined?(!lock&&n<ls.length&&!courses.slice(0,i).some(x=>{const l2=lessons.filter(l=>l.course_id===x.id);return !lock&&l2.some(l=>!done.has(l.id))})):openM[c.id];
+    h+='<div class="card course'+(lock?" lk":"")+'"><button class="ch" onclick="openM[\''+c.id+'\']='+(!op)+';render()">'+ring(ls.length?n/ls.length:0)+'<div style="flex:1;text-align:left"><h3 class="h3">'+esc(c.title)+'</h3><p class="sub" style="font-size:13px">'+(lock?'🔒 '+(planOf(pl)?planOf(pl).name:pl):n+'/'+ls.length+' '+L("уроків","lessons"))+'</p></div><span class="arr">'+(op?"–":"+")+'</span></button>'+
+     (op?'<p class="sub" style="font-size:14px;margin:6px 0 8px">'+esc(c.description||"")+'</p>'+ls.map(l=>{const d=done.has(l.id),lk=!has(l.min_plan);return '<button class="les '+(d?"d":"")+(lk?" lk":"")+'" onclick="go(\'lesson\',\''+l.id+'\')"><span>'+(d?"✓":lk?"🔒":"")+'</span><div style="flex:1">'+esc(l.title)+(l.hw_prompt?' <small class="tag">✍ '+L("домашка","homework")+'</small>':"")+'</div><em>+'+(l.xp||50)+'</em></button>'}).join(""):"")+'</div>'});
+  if(!isAdm&&myRank()<1)h+='<div class="card" style="text-align:center"><p class="sub" style="margin-bottom:12px">'+L("Усі 15 модулів відкриває тариф PRO.","The PRO plan unlocks all 15 modules.")+'</p><button class="btn s" onclick="go(\'pay\')">'+L("Обрати тариф","Choose a plan")+'</button></div>';
+  return h}
+
+/* ---------- урок і тест ---------- */
+let LB={};
+function lessonV(){
+  const l=lessons.find(x=>x.id===curL);if(!l)return courseV();
+  const back='<button class="back" onclick="go(\'course\')">← '+L("До курсу","Back to course")+'</button>';
+  if(!has(l.min_plan)){const P=planOf(l.min_plan);return back+'<div class="card"><h3 class="h3">🔒 '+esc(l.title)+'</h3><p class="sub">'+L("Цей урок входить у тариф ","This lesson belongs to the plan ")+'<b>'+(P?P.name:l.min_plan)+'</b>.</p><div class="row"><button class="btn s" onclick="go(\'pay\')">'+L("Обрати тариф","Choose a plan")+'</button></div></div>'}
+  const b=LB[l.id];
+  if(!b){fetchLesson(l.id);return back+'<div class="card"><p class="sub">'+L("Завантаження…","Loading…")+'</p></div>'}
+  const d=done.has(l.id),mine=hw.filter(h=>h.lesson_id===l.id),qz=Array.isArray(b.quiz)&&b.quiz.length?b.quiz:null;
+  let h=back+'<div class="card view"><h3 class="h3" style="font-size:1.35rem">'+esc(l.title)+'</h3>'+(b.video_url?'<div class="vid">'+emb(b.video_url)+'</div>':'')+'<div class="txt">'+lk(esc(b.body||""))+'</div></div>';
+  if(qz)h+='<div class="card quiz"><h4 class="h3">🧠 '+L("Тест модуля","Module test")+'</h4>'+(d?'<p class="sub">✓ '+L("Тест пройдено.","Test passed.")+'</p>':qz.map((q,i)=>'<div class="qq"><p><b>'+(i+1)+'. '+esc(q.q)+'</b></p>'+q.o.map((o,j)=>'<label class="chk"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+esc(o)+'</span></label>').join("")+'</div>').join("")+'<button class="btn s" onclick="checkQuiz(\''+l.id+'\')">'+L("Перевірити","Check")+'</button><p class="msg" id="qm"></p>')+'</div>';
   if(l.hw_prompt){
-    h+='<div class="hwb"><h4>✍ '+L("Домашнє завдання","Homework")+'</h4><p>'+esc(l.hw_prompt)+'</p>';
+    h+='<div class="card hwb"><h4 class="h3">✍ '+L("Домашнє завдання","Homework")+'</h4><p>'+esc(l.hw_prompt)+'</p>';
     if(mine.length)h+=mine.map(x=>'<div class="hwi '+x.status+'"><b>'+({submitted:L("На перевірці","In review"),approved:L("Схвалено ✓","Approved ✓"),revision:L("На доопрацювання","Needs revision")}[x.status])+'</b>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.feedback?'<p class="fb">💬 '+esc(x.feedback)+'</p>':'')+'</div>').join("");
-    if(canHw&&!(mine[0]&&mine[0].status==="approved")){
-      h+='<textarea id="hwt" rows="3" placeholder="'+L("Твоя відповідь або коментар","Your answer or comment")+'"></textarea><input id="hwf" type="file" accept="image/*,video/*" multiple><p class="sub" style="font-size:12px">'+L("До 3 файлів, фото або відео до 50 МБ","Up to 3 files, photos or videos up to 50 MB")+'</p><button class="btn s" id="hws" onclick="sendHw(\''+id+'\')">'+L("Здати домашку (+30 XP)","Submit homework (+30 XP)")+'</button><p class="msg" id="hwm"></p>'}
-    else if(!canHw)h+='<p class="sub">'+L("Перевірка домашніх відкривається з тарифом PRO і вище. ","Homework review unlocks with PRO and above. ")+'<a href="school.html#plans" style="color:var(--a1)">'+L("Тарифи","Plans")+'</a></p>';
+    if(!mine.some(x=>x.status==="approved"))h+='<textarea id="hwt" rows="3" placeholder="'+L("Твоя відповідь або коментар","Your answer or comment")+'"></textarea><input id="hwf" type="file" accept="image/*,video/*" multiple><p class="sub" style="font-size:12px">'+L("До 3 файлів, фото або відео до 50 МБ","Up to 3 files, photos or videos up to 50 MB")+'</p><button class="btn s" id="hws" onclick="sendHw(\''+l.id+'\')">'+L("Здати домашку (+30 XP)","Submit homework (+30 XP)")+'</button><p class="msg" id="hwm"></p>';
     h+='</div>'}
-  h+='<div class="row"><button class="btn '+(d?"":"s")+'" onclick="mark(\''+id+'\')">'+(d?L("Пройдено ✓ (зняти)","Done ✓ (undo)"):L("Завершити урок +","Complete lesson +")+(l.xp||50)+" XP")+'</button><button class="btn" onclick="cur=null;$(\'view\').innerHTML=\'\'">'+L("Закрити","Close")+'</button></div></div>';
-  v.innerHTML=h;if(!keep)v.scrollIntoView({behavior:"smooth"});
+  if(!qz)h+='<div class="row" style="margin-top:14px"><button class="btn '+(d?"":"s")+'" onclick="mark(\''+l.id+'\')">'+(d?L("Пройдено ✓ (зняти)","Done ✓ (undo)"):L("Завершити урок +","Complete lesson +")+(l.xp||50)+" XP")+'</button></div>';
+  return h}
+async function fetchLesson(id){const {data}=await sb.rpc("lesson_body",{p_id:id});LB[id]=(data&&data[0])||{body:"",video_url:null,quiz:null};if(view==="lesson"&&curL===id)render()}
+function checkQuiz(id){
+  const b=LB[id],q=b.quiz;let ok=0;
+  q.forEach((x,i)=>{const s=document.querySelector('input[name="q'+i+'"]:checked');if(s&&Number(s.value)===x.c)ok++});
+  const need=Math.ceil(q.length*.7),m=$("qm");
+  if(document.querySelectorAll(".quiz input:checked").length<q.length){m.className="msg";m.textContent=L("Відповідай на всі питання.","Answer all questions.");return}
+  if(ok>=need){m.className="msg ok";m.textContent=L("Вірно: ","Correct: ")+ok+"/"+q.length;const before=earned(),xp0=xpTotal();
+    if(!done.has(id))sb.from("progress").insert({user_id:user.id,lesson_id:id}).then(r=>{if(r.error)return alert(r.error.message);done.set(id,new Date().toISOString());render();celebrate(before,xp0)});
+  }else{m.className="msg";m.textContent=L("Вірно ","Correct ")+ok+"/"+q.length+L(". Перечитай урок і спробуй ще раз.",". Reread the lesson and try again.")}
 }
+
+/* ---------- домашні ---------- */
+function hwV(){
+  const ttl=id=>{const l=lessons.find(x=>x.id===id);return l?l.title:""};
+  const waiting=lessons.filter(l=>l.hw_prompt&&has(l.min_plan)&&!hw.some(h=>h.lesson_id===l.id&&h.status!=="revision"));
+  let h='<h2 class="hh" style="margin:6px 0 14px">'+L("Домашні","Homework")+'</h2>';
+  if(!hasP())return h+'<div class="card"><p class="sub">'+L("Домашні зʼявляться після відкриття доступу до курсу.","Homework appears once you have access to the course.")+'</p></div>';
+  h+='<div class="card"><h3 class="h3">'+L("Здані роботи","Submitted")+'</h3>'+(hw.length?hw.map(x=>'<button class="les" onclick="go(\'lesson\',\''+x.lesson_id+'\')"><span>'+({approved:"✓",submitted:"…",revision:"!"}[x.status])+'</span><div style="flex:1">'+esc(ttl(x.lesson_id))+(x.feedback?'<div class="sub" style="font-size:13px">💬 '+esc(x.feedback)+'</div>':"")+'</div><em>'+({submitted:L("на перевірці","in review"),approved:L("схвалено","approved"),revision:L("доопрацювати","revise")}[x.status])+'</em></button>').join(""):'<p class="sub">'+L("Ти ще не здавав(ла) домашні.","You have not submitted homework yet.")+'</p>')+'</div>';
+  if(waiting.length)h+='<div class="card"><h3 class="h3">'+L("Чекають на тебе","Waiting for you")+'</h3>'+waiting.slice(0,8).map(l=>'<button class="les" onclick="go(\'lesson\',\''+l.id+'\')"><span></span><div style="flex:1">'+esc(l.title)+'</div><em>→</em></button>').join("")+'</div>';
+  return h}
+
+/* ---------- зв'язок ---------- */
+function chatV(){
+  const mentor=has("mentor");
+  const QA=[[L("Як перевіряються домашні?","How is homework reviewed?"),L("Я переглядаю роботу та пишу відгук. Статус бачиш у розділі «ДЗ».","I review your work and write feedback. You see the status in the “HW” tab.")],[L("Коли видається диплом?","When is the diploma issued?"),L("Коли пройдено всі уроки тарифу й схвалено всі домашні. Диплом зʼявиться в профілі.","Once all lessons of your plan are done and all homework is approved. The diploma appears in your profile.")],[L("Скільки діє доступ?","How long does access last?"),L("START 3 місяці, PRO 6 місяців, MENTOR 12 місяців від підтвердження оплати.","START 3 months, PRO 6 months, MENTOR 12 months from payment confirmation.")]];
+  return '<h2 class="hh" style="margin:6px 0 14px">'+L("Зв’язок","Contact")+'</h2><div class="card"><h3 class="h3">Telegram</h3><p class="sub" style="margin-bottom:14px">'+(mentor?L("У тебе тариф MENTOR: пиши мені, надсилай роботи й питання, домовляймось про дзвінки.","You have MENTOR: message me, send works and questions, and we will arrange calls."):L("Питання по курсу, оплаті чи доступу? Пиши мені.","Questions about the course, payment or access? Message me."))+'</p><a class="btn s" href="'+TG+'" target="_blank" rel="noopener">'+L("Написати в Telegram","Message on Telegram")+'</a></div>'+
+   '<div class="card"><h3 class="h3">'+L("Часті питання","FAQ")+'</h3>'+QA.map(x=>'<details class="f"><summary>'+x[0]+'</summary><p class="sub">'+x[1]+'</p></details>').join("")+'</div>'+
+   '<div class="card"><h3 class="h3">Instagram</h3><a class="btn" href="https://instagram.com/yyokai.tattoo" target="_blank" rel="noopener">@yyokai.tattoo</a></div>'}
+
+/* ---------- профіль ---------- */
+function profileV(){
+  const E=earned();
+  let h='<h2 class="hh" style="margin:6px 0 14px">'+L("Профіль","Profile")+'</h2><div class="card"><h3 class="h3">'+esc((prof&&prof.full_name)||"")+'</h3><p class="sub">'+esc(user.email)+'</p><label for="ptg">Telegram</label><input id="ptg" placeholder="@username" value="'+esc((prof&&prof.tg)||"")+'"><button class="btn" onclick="saveTg()">'+L("Зберегти","Save")+'</button></div>';
+  h+='<div class="card"><h3 class="h3">'+L("Мої тарифи","My plans")+'</h3>'+(enr.filter(e=>e.status!=="cancelled").length?enr.filter(e=>e.status!=="cancelled").map(e=>{const P=planOf(e.plan),exp=e.access_until&&e.access_until<today();return '<div class="ai"><b>'+(P?P.name+' · '+L(P.title[0],P.title[1]):e.plan)+'</b><span>'+(e.status==="pending"?L("очікує підтвердження","awaiting confirmation"):exp?L("доступ завершено ","access ended ")+fmtD(e.access_until):L("доступ до ","access until ")+fmtD(e.access_until))+'</span></div>'}).join(""):'<p class="sub">—</p>')+(isAdm?'':'<button class="btn s" style="margin-top:14px" onclick="go(\'pay\')">'+(hasP()?L("Підвищити / додати тариф","Upgrade / add a plan"):L("Обрати тариф","Choose a plan"))+'</button>')+'</div>';
+  const dp=PLANS.filter(p=>has(p.id)&&!isAdm);
+  if(dp.length)h+='<div class="card"><h3 class="h3">🎓 '+L("Шлях до диплома","Path to your diploma")+'</h3>'+dp.map(p=>{const d=dipInfo(p.id),c=certs.find(x=>x.plan===p.id&&!x.revoked);return '<div class="ai"><b>'+p.name+'</b><span>'+L("Уроки","Lessons")+': '+d.ld+'/'+d.lt+' · '+L("домашні схвалено","homework approved")+': '+d.ha+'/'+d.ht+'</span>'+(c?'<p><a href="diploma.html?c='+encodeURIComponent(c.code)+'" style="color:var(--a1)">✓ '+L("Диплом видано","Diploma issued")+': '+esc(c.code)+'</a></p>':'<p>'+L("Диплом видає майстер, коли пройдено всі уроки й схвалено всі домашні.","The master issues the diploma once all lessons are done and all homework is approved.")+'</p>')+'</div>'}).join("")+'</div>';
+  if(certs.length)h+='<div class="card"><h3 class="h3">'+L("Мої дипломи","My diplomas")+'</h3>'+certs.map(c=>'<a class="les" href="diploma.html?c='+encodeURIComponent(c.code)+'"><span>✓</span>'+esc(c.code)+(c.revoked?" ("+L("відкликано","revoked")+")":"")+'</a>').join("")+'</div>';
+  h+='<div class="card" style="text-align:center"><button class="gh" onclick="out()">'+L("Вийти з акаунта","Sign out")+'</button></div>';
+  return h}
+async function saveTg(){await sb.rpc("set_profile_extra",{p_tg:$("ptg").value.trim(),p_exp:"",p_source:""});if(prof)prof.tg=$("ptg").value.trim();toast("✓ "+L("Збережено","Saved"))}
+
+/* ---------- оплата ---------- */
+const CARD_FMT="4149 6090 5981 7330";
+function price(p){return Math.max(1,Math.round(p.usd*(100-promo.pct)/100))}
+function payV(){
+  const P=planOf(sel);
+  const pend=enr.filter(e=>e.status==="pending");
+  let h='<button class="back" onclick="go(\'home\')">← '+L("Назад","Back")+'</button><h2 class="hh" style="margin:6px 0 10px">'+L("Оплата","Payment")+' <b>'+L("навчання","of training")+'</b></h2><p class="sub" style="margin-bottom:6px">'+L("Обери тариф, підтвердь умови й переказуй на картку. Доступ відкриється після підтвердження платежу.","Choose a plan, accept the terms and transfer to the card. Access opens once the payment is confirmed.")+'</p>';
+  if(pend.length)h+=pendCard();
+  h+='<div class="k" style="margin-top:22px">1. '+L("ТАРИФ","PLAN")+'</div>'+PLANS.map(p=>{const own=has(p.id)&&!isAdm,on=sel===p.id;return '<button class="pp '+(on?"on":"")+(own?" own":"")+'" '+(own?'disabled':'onclick="sel=\''+p.id+'\';render()"')+'><div class="pn"><b>'+p.name+'</b>'+(p.badge?'<u>'+L(p.badge[0],p.badge[1])+'</u>':'')+'</div><div class="pm">'+L(p.title[0],p.title[1])+' · '+p.mods+' '+L("модулів","modules")+' · '+Math.round(p.days/30)+' '+L("міс.","mo")+'</div><div class="pc">'+(own?L("вже є","owned"):'$'+p.usd)+'</div></button>'}).join("");
+  h+='<div class="k" style="margin-top:22px">2. '+L("ПРОМОКОД","PROMO CODE")+'</div><div class="row"><input id="pcode" placeholder="'+L("Промокод","Promo code")+'" value="'+esc(promo.code)+'" style="flex:1;text-transform:uppercase"><button class="btn" onclick="applyPromo()">'+L("Застосувати","Apply")+'</button></div><p class="msg'+(promo.pct?" ok":"")+'" id="pcm">'+(promo.pct?L("Знижка ","Discount ")+promo.pct+'%':'')+'</p>';
+  h+='<div class="k" style="margin-top:22px">3. '+L("ПІДСУМОК","SUMMARY")+'</div>';
+  if(!P)return h+'<div class="card"><p class="sub">'+L("Обери тариф, і зʼявляться реквізити.","Pick a plan to see payment details.")+'</p></div>';
+  h+='<div class="card sum"><div class="sr"><b>'+P.name+'</b><span class="big">'+(promo.pct?'<s>$'+P.usd+'</s> ':'')+'$'+price(P)+'</span></div><p class="sub">'+L("Доступ ","Access ")+Math.round(P.days/30)+' '+L("міс.","months")+' · '+P.mods+' '+L("модулів","modules")+'</p>'+
+   '<label class="chk"><input type="checkbox" id="o1" onchange="payBtn()"><span>'+L("Я приймаю ","I accept the ")+'<a href="legal.html#offer" target="_blank">'+L("Публічну оферту","Public offer")+'</a>'+L(" і "," and ")+'<a href="legal.html#refund" target="_blank">'+L("Правила повернення","Refund policy")+'</a>.</span></label>'+
+   '<label class="chk"><input type="checkbox" id="o2" onchange="payBtn()"><span>'+L("Я прошу відкрити доступ до цифрового курсу одразу після оплати й розумію, що після початку надання контенту право на повернення може бути обмежене.","I ask to open access to the digital course right after payment and understand that once content is provided the right to a refund may be limited.")+'</span></label>'+
+   '<p class="sub" style="font-size:12px;margin:6px 0 12px">'+L("Кнопка оплати стане активною після підтвердження обох пунктів.","The pay button becomes active once both items are confirmed.")+'</p>'+
+   '<p class="sub" style="margin-bottom:8px">'+L("Картка для переказу","Card for transfer")+':</p><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+CARD+'\');this.textContent=\''+L("Скопійовано ✓","Copied ✓")+'\'">'+CARD_FMT+' · '+L("копіювати","copy")+'</button>'+
+   '<p class="sub" style="font-size:13px;margin:10px 0">'+L("Сума в гривні за курсом на день оплати, точну суму підтвердить майстер у Telegram. У призначенні вкажи імʼя та тариф ","The amount is in UAH at the day’s rate; the master confirms the exact sum in Telegram. Put your name and the plan in the note: ")+P.name+'.</p>'+
+   '<button class="btn s wide" id="paid" disabled onclick="paid()">'+L("Я оплатив(ла) · $","I paid · $")+price(P)+'</button><p class="msg" id="pm"></p></div>'+
+   '<div class="row" style="justify-content:center;margin-top:10px"><a class="btn" href="'+TG+'" target="_blank" rel="noopener">'+L("Проблеми з оплатою?","Payment problems?")+'</a></div>';
+  return h}
+function payBtn(){const b=$("paid");if(b)b.disabled=!($("o1").checked&&$("o2").checked)}
+async function applyPromo(){const c=$("pcode").value.trim().toUpperCase();if(!c){promo={code:"",pct:0};return render()}
+  const {data}=await sb.rpc("check_promo",{p_code:c});promo={code:c,pct:Number(data)||0};render();if(!promo.pct){const m=$("pcm");if(m){m.className="msg";m.textContent=L("Промокод не знайдено.","Promo code not found.")}}}
+async function paid(){
+  const p=planOf(sel);if(!p)return;$("paid").disabled=true;
+  const {error}=await sb.from("enrollments").insert({user_id:user.id,plan:p.id,price_usd:price(p),promo:promo.pct?promo.code:null});
+  if(error){$("paid").disabled=false;$("pm").textContent=L("Не вдалося надіслати: ","Could not send: ")+error.message;return}
+  sel=null;confetti(60);await boot();go("home")}
+
 function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m?m[1]:null}
 function ytCard(id,url){return '<a class="yt" href="'+esc(url)+'" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><i></i><span>'+L("Дивитись на YouTube","Watch on YouTube")+'</span></a>'}
 function emb(u){const id=ytId(u);return id?ytCard(id,u):'<video src="'+esc(u)+'" controls playsinline></video>'}
@@ -358,44 +499,54 @@ async function sendHw(lid){
   hw.unshift(data);render();celebrate(before,xp0);
 }
 
+
 /* ---------- адмін ---------- */
+function adminV(){return '<div id="adm"></div>'}
+function loadAdminThen(){renderAdmin()}
 async function loadAdmin(){
-  const r=await Promise.all([sb.from("enrollments").select("*").order("created_at",{ascending:false}).limit(100),sb.from("homework").select("*").order("created_at",{ascending:false}).limit(100),sb.from("profiles").select("id,full_name,email,plan,level,approved,created_at").order("created_at",{ascending:false}).limit(200)]);
-  adm.enr=r[0].data||[];adm.hw=r[1].data||[];adm.pf=r[2].data||[];adm.pm=new Map(adm.pf.map(p=>[p.id,p]));
+  const r=await Promise.all([sb.from("enrollments").select("*").order("created_at",{ascending:false}).limit(100),sb.from("homework").select("*").order("created_at",{ascending:false}).limit(100),sb.from("profiles").select("id,full_name,email,plan,level,approved,created_at,source,tg,exp").order("created_at",{ascending:false}).limit(200),sb.rpc("admin_progress"),sb.from("promo_codes").select("*").order("code"),sb.from("reviews").select("*").order("position")]);
+  adm.enr=r[0].data||[];adm.hw=r[1].data||[];adm.pf=r[2].data||[];adm.prog=r[3].data||[];adm.promo=r[4].data||[];adm.rev=r[5].data||[];adm.pm=new Map(adm.pf.map(p=>[p.id,p]));
   for(const h of adm.hw){h.urls=[];for(const f of(h.files||[])){const s=await sb.storage.from("hw").createSignedUrl(f,3600);if(s.data)h.urls.push(s.data.signedUrl)}}
 }
 async function renderAdmin(){
   const el=$("adm");if(!el)return;
-  if(!adm.pf){el.innerHTML='<div class="card"><p class="sub">Admin…</p></div>';await loadAdmin()}
+  if(!adm.pf){el.innerHTML='<div class="card"><p class="sub">Admin…</p></div>';await loadAdmin();tabbar()}
   const nm=id=>{const p=adm.pm.get(id);return p?esc((p.full_name||"")+" · "+(p.email||"")):id};
-  const pe=adm.enr.filter(e=>e.status==="pending"),ph=adm.hw.filter(h=>h.status==="submitted");
-  const tabs=[["pay","💳 "+L("Оплати","Payments")+(pe.length?" ("+pe.length+")":"")],["hw","✍ "+L("Домашні","Homework")+(ph.length?" ("+ph.length+")":"")],["cert","🎓 "+L("Сертифікат","Certificate")],["st",L("Учні","Students")]];
-  let h='<div class="card adm"><h3 class="h3">⚙ '+L("Панель майстра","Master panel")+'</h3><div class="tabs">'+tabs.map(t=>'<button class="'+(adminTab===t[0]?"on":"")+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>').join("")+'</div>';
-  if(adminTab==="pay")h+=(adm.enr.length?adm.enr.map(e=>'<div class="ai"><b>'+nm(e.user_id)+'</b><span>'+e.plan.toUpperCase()+' · $'+e.price_usd+' · '+e.status+' · '+new Date(e.created_at).toLocaleDateString()+'</span>'+(e.status==="pending"?'<div class="row"><button class="btn s" onclick="enrSet(\''+e.id+'\',\'active\',\''+e.plan+'\')">'+L("Підтвердити","Approve")+'</button><button class="btn" onclick="enrSet(\''+e.id+'\',\'cancelled\')">'+L("Відхилити","Reject")+'</button></div>':'')+'</div>').join(""):'<p class="sub">—</p>');
+  const pe=adm.enr.filter(e=>e.status==="pending"),ph=adm.hw.filter(h=>h.status==="submitted"),rd=adm.prog.filter(x=>!x.diploma&&x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total);
+  const tabs=[["pay","💳 "+L("Оплати","Payments")+(pe.length?" ("+pe.length+")":"")],["hw","✍ "+L("Домашні","Homework")+(ph.length?" ("+ph.length+")":"")],["cert","🎓 "+L("Дипломи","Diplomas")+(rd.length?" ("+rd.length+")":"")],["st",L("Учні","Students")],["promo",L("Промокоди","Promo")],["rev",L("Відгуки","Reviews")]];
+  let h='<h2 class="hh" style="margin:6px 0 10px">⚙ '+L("Панель майстра","Master panel")+'</h2><div class="card adm"><div class="tabs">'+tabs.map(t=>'<button class="'+(adminTab===t[0]?"on":"")+'" onclick="adminTab=\''+t[0]+'\';renderAdmin()">'+t[1]+'</button>').join("")+'</div>';
+  if(adminTab==="pay")h+=(adm.enr.length?adm.enr.map(e=>'<div class="ai"><b>'+nm(e.user_id)+'</b><span>'+e.plan.toUpperCase()+' · $'+e.price_usd+(e.promo?' · '+esc(e.promo):'')+' · '+e.status+' · '+new Date(e.created_at).toLocaleDateString()+(e.access_until?' · '+L("до ","until ")+e.access_until:'')+'</span>'+(e.status==="pending"?'<div class="row"><button class="btn s" onclick="enrSet(\''+e.id+'\',\'active\')">'+L("Підтвердити","Approve")+'</button><button class="btn" onclick="enrSet(\''+e.id+'\',\'cancelled\')">'+L("Відхилити","Reject")+'</button></div>':'')+'</div>').join(""):'<p class="sub">—</p>');
   if(adminTab==="hw")h+=(adm.hw.length?adm.hw.map(x=>{const l=lessons.find(q=>q.id===x.lesson_id);return '<div class="ai"><b>'+nm(x.user_id)+'</b><span>'+esc(l?l.title:"")+' · '+x.status+'</span>'+(x.text?'<p>'+esc(x.text)+'</p>':'')+(x.urls||[]).map(u=>/\.(mp4|mov|webm)/i.test(u)?'<video src="'+u+'" controls playsinline style="width:100%;border-radius:12px;margin-top:8px"></video>':'<img src="'+u+'" style="width:100%;border-radius:12px;margin-top:8px">').join("")+
     '<textarea id="fb'+x.id+'" rows="2" placeholder="'+L("Відгук","Feedback")+'">'+esc(x.feedback||"")+'</textarea><div class="row"><button class="btn s" onclick="hwSet(\''+x.id+'\',\'approved\')">'+L("Схвалити","Approve")+'</button><button class="btn" onclick="hwSet(\''+x.id+'\',\'revision\')">'+L("На доопрацювання","Revision")+'</button></div></div>'}).join(""):'<p class="sub">—</p>');
-  if(adminTab==="cert")h+='<label>Email</label><input id="ce" type="email"><label>'+L("Тариф","Plan")+'</label><select id="cp">'+["pro","group","lab","mentor"].map(p=>'<option value="'+p+'">'+p.toUpperCase()+'</option>').join("")+'</select><button class="btn s" onclick="issue()">'+L("Видати сертифікат","Issue certificate")+'</button><p class="msg ok" id="cm"></p>';
-  if(adminTab==="st")h+=adm.pf.map(p=>'<div class="ai"><b>'+esc(p.full_name||"")+'</b><span>'+esc(p.email||"")+' · '+(p.plan||"—")+' · '+L("рівень","level")+' '+(p.level||"—")+'</span></div>').join("");
+  if(adminTab==="cert"){
+    h+=(adm.prog.length?adm.prog.map(x=>{const ready=x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total;
+      return '<div class="ai"><b>'+esc((x.full_name||"")+" · "+(x.email||""))+'</b><span>'+x.plan.toUpperCase()+' · '+L("уроки","lessons")+' '+x.l_done+'/'+x.l_total+' · '+L("домашні","homework")+' '+x.h_ok+'/'+x.h_total+'</span>'+
+      (x.diploma?'<p>✓ <a href="diploma.html?c='+encodeURIComponent(x.diploma)+'" style="color:var(--a1)">'+esc(x.diploma)+'</a></p>':'<div class="row"><button class="btn '+(ready?'s':'')+'" onclick="issue(\''+esc(x.email)+'\',\''+x.plan+'\','+(ready?'false':'true')+')">'+(ready?L("Видати диплом","Issue diploma"):L("Видати всупереч (не готово)","Issue anyway (not ready)"))+'</button></div>')+'</div>'}).join(""):'<p class="sub">—</p>')+
+    '<p class="msg ok" id="cm"></p>'}
+  if(adminTab==="st")h+=adm.pf.map(p=>'<div class="ai"><b>'+esc(p.full_name||"")+'</b><span>'+esc(p.email||"")+' · '+(p.tg?esc(p.tg)+' · ':'')+(p.source?esc(p.source)+' · ':'')+L("рівень","level")+' '+(p.level||"—")+'</span></div>').join("");
+  if(adminTab==="promo")h+=adm.promo.map(p=>'<div class="ai"><b>'+esc(p.code)+' · −'+p.percent+'%</b><span>'+(p.active?L("активний","active"):L("вимкнено","off"))+(p.note?' · '+esc(p.note):'')+'</span><div class="row"><button class="btn" onclick="promoTog(\''+esc(p.code)+'\','+(!p.active)+')">'+(p.active?L("Вимкнути","Disable"):L("Увімкнути","Enable"))+'</button></div></div>').join("")+
+    '<div class="ai"><b>'+L("Новий промокод","New promo code")+'</b><div class="row"><input id="pc1" placeholder="CODE" style="flex:1;text-transform:uppercase"><input id="pc2" type="number" min="1" max="90" placeholder="%" style="width:90px"></div><button class="btn s" onclick="promoAdd()">'+L("Додати","Add")+'</button></div>';
+  if(adminTab==="rev")h+=adm.rev.map(r=>'<div class="ai"><b>'+esc(r.author||"")+'</b><p>'+esc(r.body)+'</p><div class="row"><button class="btn" onclick="revTog(\''+r.id+'\','+(!r.published)+')">'+(r.published?L("Сховати","Hide"):L("Показати","Show"))+'</button><button class="btn" onclick="revDel(\''+r.id+'\')">'+L("Видалити","Delete")+'</button></div></div>').join("")+
+    '<div class="ai"><b>'+L("Новий відгук","New review")+'</b><input id="rv1" placeholder="'+L("Імʼя автора","Author")+'"><textarea id="rv2" rows="3" placeholder="'+L("Текст відгуку (лише реальні)","Review text (real ones only)")+'"></textarea><button class="btn s" onclick="revAdd()">'+L("Додати","Add")+'</button></div>';
   el.innerHTML=h+'</div>';
 }
-async function enrSet(id,st,plan){
-  const upd={status:st};if(st==="active"){const d=new Date();d.setDate(d.getDate()+(plan==="start"||plan==="pro"?31:150));upd.access_until=d.toISOString().slice(0,10)}
-  const {error}=await sb.from("enrollments").update(upd).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin();
-}
-async function hwSet(id,st){
-  const fb=$("fb"+id).value.trim();
-  const {error}=await sb.from("homework").update({status:st,feedback:fb,reviewed_at:new Date().toISOString()}).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin();
-}
-async function issue(){
-  const {data,error}=await sb.rpc("admin_issue_certificate",{p_email:$("ce").value.trim(),p_plan:$("cp").value});
-  $("cm").textContent=error?error.message:L("Код: ","Code: ")+data;
-}
+async function enrSet(id,st){const {error}=await sb.from("enrollments").update({status:st}).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function hwSet(id,st){const fb=$("fb"+id).value.trim();const {error}=await sb.from("homework").update({status:st,feedback:fb,reviewed_at:new Date().toISOString()}).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function issue(email,plan,force){
+  if(force&&!confirm(L("Учень ще не виконав усіх умов. Видати диплом все одно?","The student has not met all conditions yet. Issue the diploma anyway?")))return;
+  const {data,error}=await sb.rpc("admin_issue_certificate",{p_email:email,p_plan:plan,p_force:!!force});
+  if(error){const m=$("cm");if(m){m.className="msg";m.textContent=error.message}return}
+  adm.pf=null;await renderAdmin();const m=$("cm");if(m)m.textContent=L("Код: ","Code: ")+data}
+async function promoTog(c,a){const {error}=await sb.from("promo_codes").update({active:a}).eq("code",c);if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function promoAdd(){const c=$("pc1").value.trim().toUpperCase(),p=parseInt($("pc2").value);if(!c||!(p>=1&&p<=90))return alert("1–90%");const {error}=await sb.from("promo_codes").insert({code:c,percent:p});if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function revTog(id,v){const {error}=await sb.from("reviews").update({published:v}).eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function revDel(id){if(!confirm(L("Видалити відгук?","Delete review?")))return;const {error}=await sb.from("reviews").delete().eq("id",id);if(error)return alert(error.message);adm.pf=null;renderAdmin()}
+async function revAdd(){const a=$("rv1").value.trim(),b=$("rv2").value.trim();if(!b)return;const {error}=await sb.from("reviews").insert({author:a,body:b,position:(adm.rev.length+1)});if(error)return alert(error.message);adm.pf=null;renderAdmin()}
 window.addEventListener("yylang",()=>{user?render():authUI()});
 boot();
 
 </script>
-<script>/*i18n-inline*/
-/* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
+<script>/*i18n-inline*//* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
    Українська = оригінал у HTML. Англійська = словник нижче + атрибути data-en / data-en-ph / data-en-html. */
 (function(){
 var D={
@@ -464,7 +615,7 @@ var D={
 "Введи код із сертифіката YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School certificate to confirm it is genuine.",
 "Пройти тест рівня":"Take the level test","Дивитись тарифи":"See plans",
 /* спільне для сторінок школи/кабінету */
-"Тест рівня":"Level test","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
+"Тест рівня":"Level test","Гра-тест рівня":"Level test (game)","Перевірка диплома":"Diploma check","диплом":"diploma","Диплом":"Diploma","Перевірити диплом":"Verify diploma","Школа та шляхи":"School and tracks","Введи код із диплома YYOKAI Tattoo School, щоб переконатися, що він справжній.":"Enter the code from your YYOKAI Tattoo School diploma to make sure it is genuine.","Шляхи":"Tracks","Пройти гра-тест":"Play the level test","Дивитись шляхи":"See tracks","Планы":"Plans","Тарифи":"Plans","Сертифікат":"Certificate","Перевірити сертифікат":"Verify certificate","Кабінет":"Cabinet","Вийти":"Sign out",
 "Пароль":"Password","Імʼя":"Name","Телефон":"Phone","Надіслати":"Send","Скасувати":"Cancel","Закрити":"Close","Зберегти":"Save","Завантаження…":"Loading…","Помилка":"Error"
 };
 var L='uk';try{L=localStorage.getItem('yy_lang')||'uk'}catch(e){}
@@ -524,6 +675,5 @@ function init(){inject();apply();
    .observe(document.body,{childList:true,subtree:true,characterData:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-
 </script>
 </body></html>
