@@ -109,7 +109,7 @@ textarea{min-height:64px}
 <main class="app" id="app" style="display:none">
   <header class="top"><div class="logo">YYOKAI</div><button class="ghost" onclick="out()">Вийти</button></header>
 
-  <div id="v0"><section class="card"><h2>🔔 Нові заявки</h2><div class="list" id="inbox"></div></section></div>
+  <div id="v0"><div id="gradbn" style="display:none"></div><section class="card"><h2>🔔 Нові заявки</h2><div class="list" id="inbox"></div></section></div>
 
   <div id="v1" style="display:none"><section class="grid">
     <div class="card">
@@ -250,7 +250,10 @@ textarea{min-height:64px}
     <div class="head"><h2 style="margin:0">🎓 Дипломи</h2><button class="ghost" onclick="loadStud()">Оновити</button></div>
     <div class="list" id="dplist"><div class="fh">Завантаження…</div></div>
     <p class="msg" id="dpm" style="color:#7dffb1"></p>
-    <div class="fh">Диплом можна видати, коли пройдені всі уроки та схвалені всі домашні. Інакше доступна кнопка «Видати всупереч».</div>
+    <h3 style="margin:18px 0 8px">📦 Відправка дипломів</h3>
+    <div class="list" id="shlist"><div class="fh">Поки немає адрес.</div></div>
+    <div class="fh">Учень заповнює адресу після того, як виконав усі умови. Статуси ставиш вручну: учень бачить їх у кабінеті.</div>
+    <div class="fh">Диплом можна видати, коли пройдені всі уроки, схвалені всі домашні та здані всі контрольні щонайменше на 80%. Інакше доступна лише кнопка «Видати всупереч». Потрібен school14.sql.</div>
   </section></div>
   <div id="v15" style="display:none"><section class="card">
     <div class="head"><h2 style="margin:0">👥 Учні</h2><span style="color:#aaa;font-size:12px" id="stc"></span></div>
@@ -407,7 +410,7 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function norm(p){let s=String(p||"").replace(/[^\d+]/g,"");if(!s)return"";if(s[0]==="+")return s;if(s.startsWith("380"))return"+"+s;if(s[0]==="0"&&s.length===10)return"+38"+s;return s}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("open");setTimeout(()=>t.classList.remove("open"),3800)}
 function menu(o){$("menu").classList.toggle("open",!!o)}
-function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===16)loadPc();if(n===17)renderFill();for(let i=0;i<18;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===14)loadShip();if(n===16)loadPc();if(n===17)renderFill();for(let i=0;i<18;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
   for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
@@ -802,7 +805,7 @@ async function loadExtra(){
   const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();
-  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();
+  $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();loadShip();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
 }
 function rPr(){const i=$("prv");if(SS.school_portrait){i.src=SS.school_portrait;i.style.display="block"}}
@@ -842,10 +845,10 @@ async function loadHw(){const r=await sb.from("homework").select("*").order("cre
   el.innerHTML=(pend.length?'<div class="fh" style="color:#ffb86b">Очікують перевірки ('+pend.length+')</div>'+pend.map(row).join(""):'<div class="fh">Нових домашок немає.</div>')+(HW.length>pend.length?'<div class="fh" style="margin-top:12px">Перевірені</div>'+HW.filter(h=>h.status!=="submitted").map(row).join(""):"")}
 async function hwSet(id,st){const fb=$("fb"+id).value.trim();const r=await sb.from("homework").update({status:st,feedback:fb,reviewed_at:new Date().toISOString()}).eq("id",id);if(r.error)return toast(r.error.message);toast(st==="approved"?"Схвалено ✓":"Повернуто на доопрацювання");loadHw()}
 async function loadStud(){const r=await Promise.all([sb.from("profiles").select("id,full_name,email,plan,level,created_at,source,tg,exp").order("created_at",{ascending:false}).limit(300),sb.rpc("admin_progress")]);
-  STU=r[0].data||[];PRG=r[1].data||[];const rd=PRG.filter(x=>!x.diploma&&x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total),b=$("dpb");if(b){b.style.display=rd.length?"inline-block":"none";b.textContent=rd.length}
+  STU=r[0].data||[];PRG=r[1].data||[];const rd=PRG.filter(x=>!x.diploma&&x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total&&(x.t_ok||0)>=(x.t_total||0));window.__dpReady=rd.length;updDpb();
   const sc=$("stc");if(sc)sc.textContent=STU.length+" учнів";
   const st=$("stlist");if(st)st.innerHTML=STU.length?STU.map(p=>{const g=PRG.find(x=>x.user_id===p.id);return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:2px"><div><b style="display:inline">'+esc(p.full_name||"—")+'</b>'+(p.tg?' · '+esc(p.tg):'')+'</div><span style="color:#aaa;font-size:12px">'+esc(p.email||"")+(p.plan?' · '+esc(String(p.plan).toUpperCase()):'')+(g?' · уроки '+g.l_done+'/'+g.l_total+' · домашні '+g.h_ok+'/'+g.h_total:'')+(p.source?' · '+esc(p.source):'')+'</span></div>'}).join(""):'<div class="fh">Поки немає.</div>';
-  const dl=$("dplist");if(dl)dl.innerHTML=PRG.length?PRG.map(x=>{const ready=x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total;return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(x.full_name||x.email||"")+'</b><br><span style="color:#aaa;font-size:12px">'+esc(String(x.plan||"").toUpperCase())+' · уроки '+x.l_done+'/'+x.l_total+' · домашні '+x.h_ok+'/'+x.h_total+'</span></div>'+
+  const dl=$("dplist");if(dl)dl.innerHTML=PRG.length?PRG.map(x=>{const ready=x.l_total>0&&x.l_done>=x.l_total&&x.h_ok>=x.h_total&&(x.t_ok||0)>=(x.t_total||0);return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(x.full_name||x.email||"")+'</b><br><span style="color:#aaa;font-size:12px">'+esc(String(x.plan||"").toUpperCase())+' · уроки '+x.l_done+'/'+x.l_total+' · домашні '+x.h_ok+'/'+x.h_total+' · контрольні '+(x.t_ok||0)+'/'+(x.t_total||0)+'</span></div>'+
     (x.diploma?'<div style="color:#7dffb1">✓ Диплом: '+esc(x.diploma)+'</div>':'<button class="btn '+(ready?'ok':'red')+'" onclick="issueD(\''+esc(x.email)+'\',\''+x.plan+'\','+(ready?'false':'true')+')">'+(ready?'🎓 Видати диплом':'Видати всупереч (не готово)')+'</button>')+'</div>'}).join(""):'<div class="fh">Поки немає учнів з тарифом.</div>'}
 async function issueD(email,plan,force){if(force&&!confirm("Учень ще не виконав усіх умов. Видати диплом все одно?"))return;
   const r=await sb.rpc("admin_issue_certificate",{p_email:email,p_plan:plan,p_force:!!force});if(r.error)return toast(r.error.message);$("dpm").textContent="Код диплома: "+r.data;toast("Диплом видано ✓");loadStud()}
@@ -868,6 +871,24 @@ function renderFill(){const el=$("filllist");if(!el)return;$("fillf").textConten
   el.innerHTML=rows.length?rows.join(""):'<div class="fh">'+(tot?'Усе заповнено 🎉':'Спочатку створи курси й уроки.')+'</div>';
   const p=tot?Math.round(100*ok/tot):0;$("fillbar").style.width=p+"%";$("fillsum").textContent="Готовність курсу: "+p+"% ("+ok+" з "+tot+" елементів)";const fb=$("fillb");if(fb)fb.textContent=p+"%"}
 async function fillVideo(id){const v=$("fv"+id).value.trim();if(!v)return toast("Встав посилання");const r=await sb.from("lessons").update({video_url:v}).eq("id",id);if(r.error)return toast(r.error.message);toast("Відео додано ✓");loadContent()}
+
+/* ---- відправка дипломів ---- */
+let SHIP=[];
+const SHL={new:"🆕 Нова адреса",preparing:"🛠 Готуємо",ready:"✅ Готовий до відправки",shipped:"🚚 Відправлено",delivered:"📬 Доставлено"};
+async function loadShip(){const r=await sb.from("diploma_shipments").select("*").order("created_at",{ascending:false}).limit(100);const el=$("shlist");if(!el)return;if(r.error){el.innerHTML='<div class="fh">Виконай school15.sql</div>';return}
+  SHIP=r.data||[];const ids=[...new Set(SHIP.map(x=>x.user_id))];const pr=ids.length?await sb.from("profiles").select("id,full_name,email,tg").in("id",ids):{data:[]};const P=new Map((pr.data||[]).map(p=>[p.id,p]));
+  const nw=SHIP.filter(x=>x.status==="new").length;window.__shNew=nw;updDpb();
+  el.innerHTML=SHIP.length?SHIP.map(x=>{const p=P.get(x.user_id)||{},addr=(x.carrier==="nova"?"Нова пошта":"Укрпошта")+", "+x.city+", "+x.branch+"\n"+x.recipient+", "+x.phone;
+    return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b> · '+esc(String(x.plan).toUpperCase())+'<br><span style="color:#ffb86b;font-size:13px">'+SHL[x.status]+'</span></div>'+
+     '<div style="color:#ddd;font-size:13px;line-height:1.5">'+(x.carrier==="nova"?"Нова пошта":"Укрпошта")+' · '+esc(x.city)+' · '+esc(x.branch)+'<br>'+esc(x.recipient)+' · '+esc(x.phone)+(x.comment?'<br>💬 '+esc(x.comment):'')+(x.tracking?'<br>ТТН: '+esc(x.tracking):'')+'</div>'+
+     '<div class="row" style="margin:0"><button class="ghost" onclick="copyAddr(\''+x.id+'\')">Скопіювати адресу</button></div>'+
+     '<div class="row" style="margin:0"><button class="ghost" onclick="setShip(\''+x.id+'\',\'preparing\')">Готуємо</button><button class="ghost" onclick="setShip(\''+x.id+'\',\'ready\')">Готовий до відправки</button><button class="ghost" onclick="setShip(\''+x.id+'\',\'delivered\')">Доставлено</button></div>'+
+     '<div class="row" style="margin:0"><input id="ttn'+x.id+'" placeholder="Номер ТТН" value="'+esc(x.tracking||"")+'" style="flex:1"><button class="btn" onclick="setShip(\''+x.id+'\',\'shipped\')">Відправлено</button></div></div>'}).join(""):'<div class="fh">Поки немає адрес.</div>'}
+function copyAddr(id){const x=SHIP.find(q=>q.id===id);if(!x)return;const t=(x.carrier==="nova"?"Нова пошта":"Укрпошта")+", "+x.city+", "+x.branch+"\n"+x.recipient+", "+x.phone;try{navigator.clipboard.writeText(t);toast("Скопійовано ✓")}catch(e){toast(t)}}
+async function setShip(id,st){const d={status:st};if(st==="shipped"){const t=$("ttn"+id).value.trim();if(!t&&!confirm("Відправити без ТТН?"))return;d.tracking=t||null}
+  const r=await sb.from("diploma_shipments").update(d).eq("id",id);if(r.error)return toast(r.error.message);toast("Статус: "+SHL[st]);loadShip()}
+function updDpb(){const b=$("dpb");if(!b)return;const n=(window.__dpReady||0)+(window.__shNew||0);b.style.display=n?"inline-block":"none";b.textContent=n;
+  const g=$("gradbn");if(g){const r=window.__dpReady||0;g.style.display=r?"block":"none";g.innerHTML=r?'<button class="item" style="margin-top:10px;border-color:rgba(125,255,177,.6);background:rgba(125,255,177,.1)" onclick="tab(14)"><span style="font-size:22px">🎓</span><div style="flex:1;text-align:left"><b>Курс пройшли: '+r+'</b><br><span style="font-size:12px;color:#ddd">Можна видати диплом →</span></div></button>':""}}
 let MTS=[],editT=null;
 async function loadMT(){const r=await sb.from("module_tests").select("*");MTS=r.data||[];const el=$("mtlist");if(r.error){el.innerHTML='<div class="fh">Виконай school13.sql</div>';return}
   el.innerHTML=CO.length?CO.map(c=>{const t=MTS.find(x=>x.course_id===c.id),n=t&&Array.isArray(t.questions)?t.questions.length:0;return '<button class="item" onclick="openT(\''+c.id+'\')"><div style="flex:1;text-align:left"><b>'+esc(c.title)+'</b><br><span style="color:#aaa;font-size:12px">прохідний '+(t?t.pass_pct:80)+'% · '+(t?t.q_count:10)+' питань · власних: '+n+(n?'':' (авто з уроків)')+'</span></div><span>›</span></button>'}).join(""):'<div class="fh">Спочатку створи курси.</div>'}
