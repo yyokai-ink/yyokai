@@ -145,6 +145,31 @@ input:focus,textarea:focus{border-color:var(--a1)}
 .tb u{position:absolute;top:0;right:22%;background:var(--a1);color:#fff;border-radius:99px;font:600 9px var(--d);padding:2px 5px;text-decoration:none}
 .back{background:none;border:0;color:var(--dim);font:500 12px var(--d);cursor:pointer;margin:6px 0 4px;padding:6px 0}
 .auth h2{margin-top:6px}.auth .alt{display:flex;flex-direction:column;gap:12px;margin-top:20px;font-size:14px;color:var(--dim)}.auth .alt a{color:var(--a1)}
+/* --- вхід / реєстрація v2 --- */
+.auth2{position:relative;overflow:hidden}
+.auth2::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--a1),transparent)}
+.auth2 .ah{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.auth2 .ah .seal{width:40px;height:40px;font-size:21px;flex:none}
+.auth2 .ah .k{margin:0}
+.auth2 .ah small{display:block;font:400 11px var(--b);color:var(--dim);letter-spacing:.04em;margin-top:2px}
+.prov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
+.prov.one{grid-template-columns:1fr}
+.prov button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;color:var(--t);font:600 12.5px var(--d);letter-spacing:.03em;cursor:pointer;transition:background .25s,border-color .25s,transform .15s}
+.prov button:hover{border-color:rgba(214,58,38,.6);background:rgba(214,58,38,.08)}
+.prov button:active{transform:scale(.97)}
+.prov svg{width:20px;height:20px;flex:none}
+.or{display:flex;align-items:center;gap:14px;margin:22px 0 4px;font:500 10.5px var(--d);letter-spacing:.18em;color:var(--dim);text-transform:uppercase}
+.or::before,.or::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.or::after{background:linear-gradient(90deg,var(--line),transparent)}
+.pwr{position:relative}.pwr input{padding-right:50px}
+.pwr button{position:absolute;right:4px;top:50%;transform:translateY(-38%);width:42px;height:42px;background:none;border:0;color:var(--dim);cursor:pointer;display:grid;place-items:center}
+.pwr button svg{width:20px;height:20px}
+.pwr button:hover{color:var(--t)}
+.rmr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.rmr .chk{margin:0;align-items:center}
+.rmr a{font-size:13px;color:var(--dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rmr a:hover{color:var(--a1)}
+.pnote{font-size:12px;color:var(--dim);margin-top:10px}.pnote a{color:var(--a1);text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip{background:none;border:1px solid var(--line);color:var(--t);border-radius:99px;padding:10px 16px;font:400 14px var(--b);cursor:pointer}
 .chip.on{background:var(--a1);border-color:var(--a1);color:#fff}
@@ -283,20 +308,41 @@ function steps(active){
 /* ---------- вхід / реєстрація ---------- */
 let SRC="",F={};
 const SRCS=[["instagram","Instagram"],["tiktok","TikTok"],["youtube","YouTube"],["telegram","Telegram"],["friends",["Від друзів","Friends"]],["other",["Інше","Other"]]];
+const AUTH_GOOGLE=true,AUTH_TG=true; /* кнопки видно; без налаштування Google/Telegram показують повідомлення «скоро» */
+const IC_TG='<svg viewBox="0 0 24 24" fill="none" stroke="#e9e5dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.5 10.8l6 2.2 2 6.4 3.2-3.9 5.2 3.8z"/><path d="M8.5 13l9-6.5"/></svg>';
+const IC_G='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+const IC_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function provHTML(reg){
+  if(!AUTH_GOOGLE&&!AUTH_TG)return '';
+  const b=(AUTH_TG?'<button type="button" onclick="tgLogin()">'+IC_TG+'Telegram</button>':'')+(AUTH_GOOGLE?'<button type="button" onclick="oauth(\'google\')">'+IC_G+'Google</button>':'');
+  return '<div class="prov'+(AUTH_GOOGLE&&AUTH_TG?'':' one')+'">'+b+'</div>'+
+   (reg?'<p class="pnote">'+L("Продовжуючи, ти погоджуєшся з ","By continuing you accept the ")+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>.</p>':'')+
+   '<div class="or">'+L("або через email","or with email")+'</div>';
+}
+async function oauth(p){
+  try{localStorage.setItem("yy_rm","1")}catch(e){}
+  const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});
+  if(error)say(L("Вхід через Google скоро буде доступний. Поки що увійди через email.","Google sign-in is not available yet. Try email."))
+}
+function tgLogin(){say(L("Вхід через Telegram скоро буде доступний.","Telegram sign-in is coming soon."))}
+function togglePw(){const p=$("pw");if(p)p.type=p.type==="password"?"text":"password"}
 function authUI(){
   let lv=null,pl=null;try{lv=localStorage.getItem("yy_level");pl=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
   const P=planOf(pl),reg=M==="register";
   $("tabs").style.display="none";
-  $("app").innerHTML='<div class="card auth"><div class="k">YYOKAI SCHOOL</div><h2 class="hh">'+(reg?L("Створити","Create")+' <b>'+L("акаунт","account")+'</b>':L("Вхід в","Sign in to")+' <b>'+L("акаунт","your account")+'</b>')+'</h2>'+
+  $("app").innerHTML='<div class="card auth auth2"><div class="ah"><span class="seal">印</span><div><div class="k">YYOKAI ACADEMY</div><small>'+(reg?L("Новий учень","New student"):L("Особистий кабінет","Student cabinet"))+'</small></div></div>'+
+  '<h2 class="hh" style="margin-top:14px">'+(reg?L("Створити","Create")+' <b>'+L("акаунт","account")+'</b>':L("Вхід в","Sign in to")+' <b>'+L("акаунт","your account")+'</b>')+'</h2>'+
   '<p class="sub" style="margin:10px 0 18px">'+(reg?L("Це займе хвилину. Імʼя буде на дипломі, перевір його.","It takes a minute. Your name goes on the diploma, check it."):L("Радий бачити знову. Продовжимо з того місця, де зупинилися.","Good to see you again. Let’s continue where we stopped."))+'</p>'+
   (P&&reg?'<p class="rc">'+L("Твій тариф","Your plan")+': <b>'+P.name+' · '+P.price+'</b></p>':'')+
+  provHTML(reg)+
   (reg?'<label for="name">'+L("Імʼя та прізвище","Full name")+'</label><input id="name" autocomplete="name" value="'+esc(F.name||"")+'">':'')+
-  '<label for="em">Email</label><input id="em" type="email" autocomplete="email" value="'+esc(F.em||"")+'"><label for="pw">'+L("Пароль","Password")+'</label><input id="pw" type="password" autocomplete="'+(reg?"new-password":"current-password")+'" placeholder="'+L("Мінімум 6 символів","At least 6 characters")+'">'+
+  '<label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="'+esc(F.em||"")+'"><label for="pw">'+L("Пароль","Password")+'</label><div class="pwr"><input id="pw" type="password" autocomplete="'+(reg?"new-password":"current-password")+'" placeholder="'+(reg?L("Мінімум 6 символів","At least 6 characters"):"••••••••")+'"><button type="button" onclick="togglePw()" aria-label="'+L("Показати пароль","Show password")+'">'+IC_EYE+'</button></div>'+
   (reg?'<label for="tg">Telegram ('+L("необовʼязково","optional")+')</label><input id="tg" placeholder="@username" value="'+esc(F.tg||"")+'"><h4 class="h3" style="margin-top:22px">'+L("Звідки дізнався про мене?","How did you find me?")+'</h4><div class="chips">'+SRCS.map(s=>'<button type="button" class="chip '+(SRC===s[0]?"on":"")+'" onclick="SRC=\''+s[0]+'\';keep();authUI()">'+(Array.isArray(s[1])?L(s[1][0],s[1][1]):s[1])+'</button>').join("")+'</div>'+
    '<label class="chk"><input type="checkbox" id="c1"><span>'+L('Я ознайомлений(а) з ','I have read the ')+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>'+L(' і погоджуюсь на обробку персональних даних.',' and agree to personal data processing.')+'</span></label>'+
-   '<label class="chk"><input type="checkbox" id="c2"><span>'+L("Необовʼязково: погоджуюсь отримувати новини та пропозиції.","Optional: I agree to receive news and offers.")+'</span></label>':'')+
+   '<label class="chk"><input type="checkbox" id="c2"><span>'+L("Необовʼязково: погоджуюсь отримувати новини та пропозиції.","Optional: I agree to receive news and offers.")+'</span></label>'
+   :'<div class="rmr"><label class="chk"><input type="checkbox" id="rm" checked><span>'+L("Запамʼятати мене","Remember me")+'</span></label><a href="#" onclick="forgot();return false">'+L("Забули пароль?","Forgot password?")+'</a></div>')+
   '<button class="btn s wide" id="go" onclick="submit()">'+(reg?L("Зареєструватися","Register"):L("Увійти","Sign in"))+'</button><p class="msg" id="msg"></p>'+
-  '<div class="alt">'+(reg?'<a href="#login" onclick="mode(\'login\');return false">'+L("Вже є акаунт? Увійти","Already have an account? Sign in")+'</a>':'<a href="#" onclick="forgot();return false">'+L("Забули пароль?","Forgot password?")+'</a><a href="#register" onclick="mode(\'register\');return false">'+L("Ще немає акаунта? Зареєструватися","No account yet? Register")+'</a>')+'<a href="./">← '+L("Повернутись на головну","Back to home")+'</a></div></div>'}
+  '<div class="alt">'+(reg?'<a href="#login" onclick="mode(\'login\');return false">'+L("Вже є акаунт? Увійти","Already have an account? Sign in")+'</a>':'<a href="#register" onclick="mode(\'register\');return false">'+L("Ще немає акаунта? Зареєструватися","No account yet? Register")+'</a>')+'<a href="./">← '+L("Повернутись на головну","Back to home")+'</a></div></div>'}
 function keep(){["name","em","tg"].forEach(k=>{const e=$(k==="em"?"em":k);if(e)F[k]=e.value})}
 function mode(m){keep();M=m;history.replaceState(null,"","#"+m);authUI()}
 function say(t,ok){const m=$("msg");if(!m)return;m.textContent=t;m.className="msg"+(ok?" ok":"")}
@@ -319,6 +365,7 @@ async function submit(){
     const {error}=await sb.auth.signInWithPassword({email,password});
     $("go").disabled=false;
     if(error)return say(error.message.includes("confirm")?L("Підтверди email за листом, який ми надіслали.","Confirm your email using the message we sent."):L("Невірний email або пароль.","Wrong email or password."));
+    try{localStorage.setItem("yy_rm",$("rm")&&!$("rm").checked?"0":"1");sessionStorage.setItem("yy_alive","1")}catch(e){}
   }
   boot();
 }
@@ -326,6 +373,7 @@ async function out(){await sb.auth.signOut();location.reload()}
 
 /* ---------- завантаження ---------- */
 async function boot(){
+  try{if(localStorage.getItem("yy_rm")==="0"&&!sessionStorage.getItem("yy_alive")){await sb.auth.signOut();localStorage.removeItem("yy_rm")}}catch(e){}
   const {data:{session}}=await sb.auth.getSession();
   if(!session){user=null;authUI();return}
   user=session.user;
