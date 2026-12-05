@@ -204,7 +204,7 @@ footer a.l{color:var(--a1)}
     <a class="card" href="portfolio.html" style="display:block"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg><h3>Татуювання</h3><p>Японська графіка та fine-line. Від ідеї й ескізу до готової роботи.</p></a>
     <a class="card" href="esciz.html" style="display:block"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Вільні ескізи</h3><p>Готові роботи, які можна забронювати без довгого узгодження.</p></a>
     <a class="card" href="school.html" style="display:block"><svg class="ic" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.4 9 2.4 12 0v-4.5"/></svg><h3>Навчання</h3><p>YYOKAI Academy: онлайн-платформа з уроками для майстрів, які тільки починають.</p></a>
-    <a class="card" href="#map" style="display:block"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg><h3>Львів, студія Timeline</h3><p>вул. Стрийська, 108, ЖК Національний.</p></a>
+    <a class="card" href="#map" style="display:block"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg><h3 id="st-h">Львів, студія Timeline</h3><p id="st-p">вул. Стрийська, 108, ЖК Національний.</p></a>
   </section>
 
   <section class="sec" id="price">
@@ -289,7 +289,7 @@ footer a.l{color:var(--a1)}
   <section class="sec" id="map">
     <p class="k">студія</p>
     <h2>Де <span class="g">знайти</span></h2>
-    <div class="map"><iframe title="Карта: Львів, вул. Стрийська, 108, ЖК Національний" src="https://www.google.com/maps?q=Львів,+вулиця+Стрийська+108,+ЖК+Національний&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="map"><iframe id="st-map" title="Карта: Львів, вул. Стрийська, 108, ЖК Національний" src="https://www.google.com/maps?q=Львів,+вулиця+Стрийська+108,+ЖК+Національний&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </section>
 </main>
 
@@ -307,6 +307,19 @@ footer a.l{color:var(--a1)}
   <form class="cbi" id="cbf"><input id="cbq" placeholder="Напиши питання..." data-en-ph="Type a question..." autocomplete="off" maxlength="200"><button type="submit" aria-label="Надіслати"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
 </section>
 
+<script>
+/* ===== СТУДІЯ: міняй тільки тут (картка, мапа, чат-бот беруть дані звідси) ===== */
+window.STUDIO={
+ name:"Timeline",
+ ua:"Студія Timeline, Львів, вул. Стрийська, 108, ЖК Національний",
+ en:"Timeline studio, Lviv, 108 Stryiska St., Natsionalnyi residential complex",
+ cardTitleUa:"Львів, студія Timeline", cardTitleEn:"Lviv, Timeline studio",
+ cardAddrUa:"вул. Стрийська, 108, ЖК Національний.", cardAddrEn:"108 Stryiska St., Natsionalnyi residential complex.",
+ mapTitle:"Карта: Львів, вул. Стрийська, 108, ЖК Національний",
+ mapQuery:"Львів, вулиця Стрийська 108, ЖК Національний",
+ routeQuery:"Львів вулиця Стрийська 108"
+};
+</script>
 <script>
 function tm(){var m=document.getElementById('menu'),b=document.getElementById('mb');m.classList.toggle('on');document.body.classList.toggle('lock');b.textContent=m.classList.contains('on')?'Закрити':'Меню'}
 addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('menu').classList.contains('on'))tm()});
@@ -408,8 +421,8 @@ academybuy:{l:"Як отримати доступ",k:["купити курс","�
  t:"Як отримати доступ:\n1. Пройди гра-тест (за бажанням).\n2. Створи профіль у кабінеті.\n3. Обери тариф, сплати й натисни «Я оплатив».\n4. Майстер підтвердить оплату й відкриє уроки.",
  a:[["Створити профіль","academy.html#register"],["Увійти","academy.html#login"],["Тарифи","school.html#plans"]],c:["school","pay"]},
 place:{l:"Де студія",k:["студі","адрес","де ви","де знаход","де вас","де студ","де знайти","де розташ","где","как добраться","як дістатися","локац","карта","мапа","стрийськ","парковк"],
- t:"Студія Timeline, Львів, вул. Стрийська, 108, ЖК Національний.",
- a:[["Відкрити на карті","#map"],["Маршрут","https://www.google.com/maps/search/?api=1&query=Львів+вулиця+Стрийська+108"]],c:["book","contact"]},
+ t:STUDIO.ua+".",
+ a:[["Відкрити на карті","#map"],["Маршрут","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(STUDIO.routeQuery)]],c:["book","contact"]},
 status:{l:"Статус заявки",k:["статус","мою заявк","моя заявка","підтверджено","чекаю","жду","чи прийняли"],
  t:"Статус заявки видно на сторінці запису, вона оновлюється сама:\n• «Очікуйте відповіді від майстра»;\n• «Запис підтверджено» після перевірки оплати;\n• «Запис скасовано», якщо майстер скасував.",
  a:[["Сторінка запису","book.html"]],c:["prepay","msg"]},
@@ -454,7 +467,7 @@ pay:{l:"Paying for the course",t:"Paying for the course:\n1. Create a profile an
 certver:{l:"Diploma",t:"After you finish all lessons of your plan and your homework is approved, the master issues a completion diploma. It is not a state qualification, it confirms the programme you completed. Each diploma has a unique code that can be verified on this page.",a:["Verify a diploma"]},
 academy:{l:"Academy cabinet",t:"The cabinet holds lessons, progress, homework and diplomas. Access (3, 6 or 12 months depending on the plan) opens once your payment is confirmed.",a:["Open cabinet"]},
 academybuy:{l:"How to get access",t:"How to get access:\n1. Play the level test (optional).\n2. Create a profile in the cabinet.\n3. Choose a plan, pay and press “I paid”.\n4. The master confirms the payment and opens the lessons.",a:["Create profile","Sign in","Plans"]},
-place:{l:"Where is the studio",k:["where","address","location","map","how to get","parking","studio"],t:"Timeline studio, Lviv, 108 Stryiska St., Natsionalnyi residential complex.",a:["Open on map","Directions"]},
+place:{l:"Where is the studio",k:["where","address","location","map","how to get","parking","studio"],t:STUDIO.en+".",a:["Open on map","Directions"]},
 status:{l:"Request status",k:["status","my request","confirmed","waiting"],t:"You can see your request status on the booking page, it updates automatically:\n• “Wait for the master’s reply”;\n• “Booking confirmed” after the payment check;\n• “Booking cancelled” if the master cancels.",a:["Booking page"]},
 cancel:{l:"Reschedule or cancel",k:["cancel","reschedule","move","change date","can't come"],t:"To reschedule or cancel, message the master with your name and the date and time of the booking.",a:["Message the master","Instagram"]},
 duration:{l:"Session length",k:["duration","how long","session length","hours"],t:"It depends on size and complexity. Small pieces take one slot; large compositions can take several slots or a whole day. Describe your idea in the request for an exact estimate.",a:["Book now"]},
@@ -532,6 +545,10 @@ document.getElementById("cbf").addEventListener("submit",function(e){
 })();
 </script>
 
+<script>(function(){var S=window.STUDIO,h=document.getElementById("st-h"),p=document.getElementById("st-p"),m=document.getElementById("st-map");
+if(h){h.textContent=S.cardTitleUa;h.setAttribute("data-en",S.cardTitleEn)}
+if(p){p.textContent=S.cardAddrUa;p.setAttribute("data-en",S.cardAddrEn)}
+if(m){m.title=S.mapTitle;m.src="https://www.google.com/maps?q="+encodeURIComponent(S.mapQuery)+"&output=embed"}})();</script>
 <script>/*i18n-inline*/
 /* YYOKAI i18n: UA <-> EN. Підключення: тег script з src=i18n.js в кінці body.
    Українська = оригінал у HTML. Англійська = словник нижче + атрибути data-en / data-en-ph / data-en-html. */
