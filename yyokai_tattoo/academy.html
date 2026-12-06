@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>YYOKAI | Кабінет</title>
+<script async src="https://telegram.org/js/telegram-widget.js?22"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@300;400;600&display=swap" rel="stylesheet">
@@ -154,6 +155,7 @@ input:focus,textarea:focus{border-color:var(--a1)}
 .auth2 .ah small{display:block;font:400 11px var(--b);color:var(--dim);letter-spacing:.04em;margin-top:2px}
 .prov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
 .prov.one{grid-template-columns:1fr}
+.prov .ap{grid-column:1/-1}
 .prov button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;color:var(--t);font:600 12.5px var(--d);letter-spacing:.03em;cursor:pointer;transition:background .25s,border-color .25s,transform .15s}
 .prov button:hover{border-color:rgba(214,58,38,.6);background:rgba(214,58,38,.08)}
 .prov button:active{transform:scale(.97)}
@@ -218,6 +220,7 @@ details.f{border-top:1px solid var(--line);padding:12px 0}details.f summary{curs
   <section id="app"></section>
 </div>
 <nav id="tabs" class="tb" aria-label="Кабінет" data-en-al="Cabinet" style="display:none"></nav>
+<script>(function(){if(window.top!==window.self){try{window.top.location.replace(location.href)}catch(e){}}})();</script>
 <script>
 const SB_URL="https://jtilygljejobpljcfqrd.supabase.co";
 const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0aWx5Z2xqZWpvYnBsamNmcXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MjAwNTEsImV4cCI6MjExMTE5NjA1MX0.crPkRj0M5DV8kFbCU6i07P5uK71Oe54IuXfbI57bHeQ";
@@ -308,23 +311,43 @@ function steps(active){
 /* ---------- вхід / реєстрація ---------- */
 let SRC="",F={};
 const SRCS=[["instagram","Instagram"],["tiktok","TikTok"],["youtube","YouTube"],["telegram","Telegram"],["friends",["Від друзів","Friends"]],["other",["Інше","Other"]]];
-const AUTH_GOOGLE=true,AUTH_TG=true; /* кнопки видно; без налаштування Google/Telegram показують повідомлення «скоро» */
+/* ===== ВХІД ЧЕРЕЗ СОЦМЕРЕЖІ: став true, коли налаштуєш (інструкція в SETUP-LOGIN.md) ===== */
+const AUTH_READY={google:true,apple:false,tg:true};
+const TG_BOT_ID="9186392307"; /* числовий id бота: це частина токена до двокрапки */
 const IC_TG='<svg viewBox="0 0 24 24" fill="none" stroke="#e9e5dc" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.5 10.8l6 2.2 2 6.4 3.2-3.9 5.2 3.8z"/><path d="M8.5 13l9-6.5"/></svg>';
 const IC_G='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 const IC_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const IC_AP='<svg viewBox="0 0 24 24" fill="#e9e5dc"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.800 2.500 3.100 2.400 1.200-.1 1.700-.8 3.200-.8s1.900.8 3.200.8c1.300 0 2.200-1.200 3-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.500-1-2.600-3.800zM14.100 5.700c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1 .1 2.100-.5 2.800-1.300z"/></svg>';
+const SOON=()=>L("Цей вхід скоро буде доступний. Поки що увійди через email.","This sign-in is coming soon. Please use email for now.");
 function provHTML(reg){
-  if(!AUTH_GOOGLE&&!AUTH_TG)return '';
-  const b=(AUTH_TG?'<button type="button" onclick="tgLogin()">'+IC_TG+'Telegram</button>':'')+(AUTH_GOOGLE?'<button type="button" onclick="oauth(\'google\')">'+IC_G+'Google</button>':'');
-  return '<div class="prov'+(AUTH_GOOGLE&&AUTH_TG?'':' one')+'">'+b+'</div>'+
-   (reg?'<p class="pnote">'+L("Продовжуючи, ти погоджуєшся з ","By continuing you accept the ")+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>.</p>':'')+
+  const b='<button type="button" onclick="tgLogin()">'+IC_TG+'Telegram</button><button type="button" onclick="oauth(\'google\')">'+IC_G+'Google</button>'+(AUTH_READY.apple?'<button type="button" class="ap" onclick="oauth(\'apple\')">'+IC_AP+'Apple</button>':'');
+  return '<div class="prov">'+b+'</div>'+
+   '<p class="pnote">'+L("Продовжуючи, ти погоджуєшся з ","By continuing you accept the ")+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>.</p>'+
    '<div class="or">'+L("або через email","or with email")+'</div>';
 }
+function inApp(){return /Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(navigator.userAgent)}
 async function oauth(p){
+  if(!AUTH_READY[p])return say(SOON());
+  if(p==="google"&&inApp())return say(L("Google не дозволяє вхід у вбудованому браузері Instagram. Відкрий сторінку в Safari або Chrome (⋯ → Відкрити в браузері).","Google blocks sign-in inside the Instagram browser. Open this page in Safari or Chrome."));
   try{localStorage.setItem("yy_rm","1")}catch(e){}
   const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});
-  if(error)say(L("Вхід через Google скоро буде доступний. Поки що увійди через email.","Google sign-in is not available yet. Try email."))
+  if(error)say(L("Не вдалося увійти. Спробуй email.","Sign-in failed. Try email."))
 }
-function tgLogin(){say(L("Вхід через Telegram скоро буде доступний.","Telegram sign-in is coming soon."))}
+async function tgLogin(){
+  if(!AUTH_READY.tg||!TG_BOT_ID)return say(SOON());
+  if(!(window.Telegram&&Telegram.Login))return say(L("Telegram не завантажився. Оновіть сторінку та спробуй ще раз.","Telegram did not load. Refresh and try again."));
+  Telegram.Login.auth({bot_id:TG_BOT_ID},async function(u){
+    if(!u)return say(L("Вхід скасовано.","Sign-in cancelled."));
+    say(L("Входимо…","Signing in…"),true);
+    try{
+      const r=await fetch(SB_URL+"/functions/v1/telegram-auth",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify(u)});
+      const j=await r.json();if(!r.ok||!j.token_hash)throw new Error(j.error||"fail");
+      const {error}=await sb.auth.verifyOtp({token_hash:j.token_hash,type:"magiclink"});if(error)throw error;
+      try{localStorage.setItem("yy_rm","1");sessionStorage.setItem("yy_alive","1")}catch(e){}
+      boot();
+    }catch(e){say(L("Не вдалося увійти через Telegram. Спробуй email.","Telegram sign-in failed. Try email."))}
+  });
+}
 function togglePw(){const p=$("pw");if(p)p.type=p.type==="password"?"text":"password"}
 function authUI(){
   let lv=null,pl=null;try{lv=localStorage.getItem("yy_level");pl=localStorage.getItem("yy_pick")||localStorage.getItem("yy_plan")}catch(e){}
