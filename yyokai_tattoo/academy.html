@@ -155,7 +155,10 @@ input:focus,textarea:focus{border-color:var(--a1)}
 .auth2 .ah small{display:block;font:400 11px var(--b);color:var(--dim);letter-spacing:.04em;margin-top:2px}
 .prov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
 .prov.one{grid-template-columns:1fr}
-.prov .ap{grid-column:1/-1}
+.prov .ap,.prov .tg,.prov .gg{grid-column:1/-1}
+.prov .tg{min-height:58px;background:linear-gradient(135deg,rgba(214,58,38,.28),rgba(214,58,38,.12));border-color:rgba(214,58,38,.7);font-size:13.5px;position:relative}
+.prov .tg em{font:600 9.5px var(--d);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#d63a26;border-radius:20px;padding:3px 8px;margin-left:4px}
+.prov .gg{min-height:48px}
 .prov button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;color:var(--t);font:600 12.5px var(--d);letter-spacing:.03em;cursor:pointer;transition:background .25s,border-color .25s,transform .15s}
 .prov button:hover{border-color:rgba(214,58,38,.6);background:rgba(214,58,38,.08)}
 .prov button:active{transform:scale(.97)}
@@ -320,7 +323,7 @@ const IC_EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const IC_AP='<svg viewBox="0 0 24 24" fill="#e9e5dc"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.800 2.500 3.100 2.400 1.200-.1 1.700-.8 3.200-.8s1.900.8 3.200.8c1.300 0 2.200-1.200 3-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.500-1-2.600-3.800zM14.100 5.700c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.200 1.800-1 2.900 1 .1 2.100-.5 2.800-1.300z"/></svg>';
 const SOON=()=>L("Цей вхід скоро буде доступний. Поки що увійди через email.","This sign-in is coming soon. Please use email for now.");
 function provHTML(reg){
-  const b='<button type="button" onclick="tgLogin()">'+IC_TG+'Telegram</button><button type="button" onclick="oauth(\'google\')">'+IC_G+'Google</button>'+(AUTH_READY.apple?'<button type="button" class="ap" onclick="oauth(\'apple\')">'+IC_AP+'Apple</button>':'');
+  const b='<button type="button" class="tg" onclick="tgLogin()">'+IC_TG+'Telegram<em>'+L("швидко","fast")+'</em></button><button type="button" class="gg" onclick="oauth(\'google\')">'+IC_G+'Google</button>'+(AUTH_READY.apple?'<button type="button" class="ap" onclick="oauth(\'apple\')">'+IC_AP+'Apple</button>':'');
   return '<div class="prov">'+b+'</div>'+
    '<p class="pnote">'+L("Продовжуючи, ти погоджуєшся з ","By continuing you accept the ")+'<a href="legal.html#privacy" target="_blank">'+L("Політикою конфіденційності","Privacy policy")+'</a>.</p>'+
    '<div class="or">'+L("або через email","or with email")+'</div>';
@@ -328,7 +331,8 @@ function provHTML(reg){
 function inApp(){return /Instagram|FBAN|FBAV|FB_IAB|Line\//i.test(navigator.userAgent)}
 async function oauth(p){
   if(!AUTH_READY[p])return say(SOON());
-  if(p==="google"&&inApp())return say(L("Google не дозволяє вхід у вбудованому браузері Instagram. Відкрий сторінку в Safari або Chrome (⋯ → Відкрити в браузері).","Google blocks sign-in inside the Instagram browser. Open this page in Safari or Chrome."));
+  if(p==="google"&&inApp()){const u=location.href.split("#")[0];let c=false;try{await navigator.clipboard.writeText(u);c=true}catch(e){try{const t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();c=document.execCommand("copy");t.remove()}catch(e2){}}
+    return say(L("Google не працює всередині Instagram. "+(c?"Посилання скопійовано — встав його в Safari. ":"")+"Або натисни ⋯ → «Відкрити в браузері». Через Telegram можна увійти тут.","Google doesn't work inside Instagram. "+(c?"Link copied — paste it into Safari. ":"")+"Or tap ⋯ → “Open in browser”. Telegram sign-in works here."))}
   try{localStorage.setItem("yy_rm","1")}catch(e){}
   const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});
   if(error)say(L("Не вдалося увійти. Спробуй email.","Sign-in failed. Try email."))
