@@ -255,8 +255,7 @@ footer a.l{color:var(--a1)}
       <a href="lettering.html"><div><b>Власний надпис</b><small>Конструктор у японській графіці</small></div><em>для клієнтів</em></a>
       <a href="zagoenya.html"><div><b>Картка загоєння</b><small>Догляд за свіжим тату крок за кроком</small></div><em>для клієнтів</em></a>
       <a href="stenccil.html"><div><b>Створити стенсіл</b><small>Фото в чистий контур без Photoshop</small></div><em>для майстрів</em></a>
-      <a href="game.html"><div><b>Game YYOKAI</b><small>Гра з бонусами для клієнтів</small></div><em>для клієнтів</em></a>
-      <a href="game1.html"><div><b>Game: INKAI</b><small>Знищуй йокаїв, набирай бали</small></div><em>приз: тату до 7000 грн</em></a>
+      <a href="game1.html"><div><b>Game: INKAI</b><small>Знищуй йокаїв, набирай бали</small></div><em>знижка до 1500 грн</em></a>
     </div>
   </section>
 
@@ -439,8 +438,8 @@ stencil:{l:"Стенсіл",k:["стенсіл","стенсил","трафаре
  t:"Для майстрів є онлайн-інструмент, що перетворює фото на чистий контур для перенесення, без Photoshop.",
  a:[["Створити стенсіл","school.html"]],c:["school"]},
 games:{l:"Ігри",k:["game","inkai","приз","бонус","гейм","ігр","игр"],
- t:"На сайті є дві гри: Game YYOKAI з бонусами для клієнтів та Game: INKAI, де призом є тату до 7000 грн.",
- a:[["Game YYOKAI","game.html"],["Game: INKAI","game1.html"]],c:["book"]},
+ t:"На сайті є гра Game: INKAI: знищуй йокаїв, набирай бали, а призом є разова знижка на тату до 1500 грн.",
+ a:[["Game: INKAI","game1.html"]],c:["book"]},
 contact:{l:"Контакти",k:["контакт","інстаграм","instagram","телеграм","telegram","зв’яз","звʼяз","звязат","телефон","пошта","email","соцмереж","тікток","ютуб","pinterest"],
  t:"Зв’язатися з майстром можна в Instagram @yyokai.tattoo або залишити повідомлення тут, і він відповість у вказаному контакті.",
  a:[["Instagram",IG],["Написати майстру","#msg"]],c:["place"]},
@@ -473,7 +472,7 @@ cancel:{l:"Reschedule or cancel",k:["cancel","reschedule","move","change date","
 duration:{l:"Session length",k:["duration","how long","session length","hours"],t:"It depends on size and complexity. Small pieces take one slot; large compositions can take several slots or a whole day. Describe your idea in the request for an exact estimate.",a:["Book now"]},
 lettering:{l:"Lettering",k:["lettering","font","text tattoo"],t:"In the lettering builder you can type text, pick a font and save a photo: black text on a white background.",a:["Lettering builder"]},
 stencil:{l:"Stencil",k:["stencil"],t:"There is an online tool for artists that turns a photo into a clean outline for transfer, no Photoshop.",a:["Make a stencil"]},
-games:{l:"Games",k:["game","prize","bonus","inkai"],t:"The site has two games: Game YYOKAI with bonuses for clients and Game: INKAI where the prize is a tattoo up to 7000 UAH.",a:["Game YYOKAI","Game: INKAI"]},
+games:{l:"Games",k:["game","prize","bonus","inkai"],t:"The site has Game: INKAI: destroy yokai, score points, and the prize is a one-time tattoo discount of up to 1500 UAH.",a:["Game: INKAI"]},
 contact:{l:"Contacts",k:["contact","instagram","telegram","phone","email","social","tiktok","youtube","pinterest"],t:"You can reach the master on Instagram @yyokai.tattoo or leave a message here, and he will reply to the contact you give.",a:["Instagram","Message the master"]},
 health:{l:"Health and contraindications",k:["pain","hurt","allergy","pregnant","underage","illness","diabetes","blood pressure","contraindication"],t:"It is better to discuss this with the master personally: write to him here and he will tell you what to consider.",a:["Message the master"]},
 msg:{l:"Message the master",k:["human","operator","manager","talk to","write to the master"],t:"Leave your name, contact and question, and the master will reply to the contact you give."}
@@ -576,7 +575,7 @@ var D={
 "Власний надпис":"Custom lettering","Конструктор у японській графіці":"Builder in Japanese graphic style","для клієнтів":"for clients",
 "Картка загоєння":"Healing card","Догляд за свіжим тату крок за кроком":"Fresh tattoo aftercare step by step",
 "Створити стенсіл":"Make a stencil","Фото в чистий контур без Photoshop":"Photo to clean outline, no Photoshop","для майстрів":"for artists",
-"Game YYOKAI":"Game YYOKAI","Гра з бонусами для клієнтів":"A game with bonuses for clients","Game: INKAI":"Game: INKAI","Знищуй йокаїв, набирай бали":"Destroy yokai, score points","приз: тату до 7000 грн":"prize: a tattoo up to 7000 UAH",
+"Game YYOKAI":"Game YYOKAI","Гра з бонусами для клієнтів":"A game with bonuses for clients","Game: INKAI":"Game: INKAI","Знищуй йокаїв, набирай бали":"Destroy yokai, score points","знижка до 1500 грн":"discount up to 1500 UAH",
 "питання":"questions","Що вам":"What you","потрібно знати":"need to know","Як записатися на сеанс?":"How do I book a session?",
 "Відкрий":"Open the","сторінку запису":"booking page",
 ", обери дату й час у календарі, залиш імʼя, телефон та ідею. Фото-референси можна додати до трьох. Майстер підтвердить запис після передоплати.":", pick a date and time in the calendar, leave your name, phone and idea. You can add up to three reference photos. The master confirms after the deposit.",
@@ -685,5 +684,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 fetch(U+"/rest/v1/partners_public?select=*&place=in.(shop,both)&order=position.asc",{headers:{apikey:K,Authorization:"Bearer "+K}}).then(function(r){return r.json()}).then(function(a){if(!a||!a.map||!a.length)return;
 document.getElementById("shopl").innerHTML=a.map(function(p){var t=(p.image_url?'<img src="'+e(p.image_url)+'" alt="" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:16px;margin-bottom:14px">':"")+'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font:600 1.05rem var(--d)">'+e(p.name)+'</b>'+(p.discount?'<span class="g" style="font:700 .95rem var(--d);white-space:nowrap">'+e(p.discount)+'</span>':"")+'</div>'+(p.descr?'<p style="margin-top:8px;font-size:14px;color:var(--dim)">'+e(p.descr)+'</p>':"");
 return p.url?'<a class="card" style="margin:0;display:block" href="'+e(p.url)+'" target="_blank" rel="noopener">'+t+'</a>':'<div class="card" style="margin:0">'+t+'</div>'}).join("");document.getElementById("shop").style.display="block";var m=document.getElementById("mshop");if(m)m.style.display=""}).catch(function(){})})();</script>
+<script>/*iframe: вхід у кабінет відкриваємо на весь екран*/document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*='academy.html']");if(a&&window.top!==window.self)a.target="_top"},true);</script>
 </body>
 </html>
