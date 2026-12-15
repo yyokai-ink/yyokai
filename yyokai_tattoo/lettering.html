@@ -67,7 +67,9 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
 .sv.on{display:flex}
 .sv img{max-width:100%;max-height:60vh;border-radius:8px;background:#fff}
 .svb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-#svh{display:none;color:var(--dim);font-size:13px;text-align:center}
+#svh{display:none;color:var(--dim);font-size:13px;text-align:center;max-width:34ch;line-height:1.5}
+#svi{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#svm{display:none;color:var(--t);font-size:13px;text-align:center;max-width:34ch;line-height:1.5}
 </style>
 <script>window.YY_AUDIO={src:'Myzukalettering.mp3',auto:false};document.addEventListener("DOMContentLoaded",function(){
 /* Спільна шапка, меню, соцмережі та логотип для academy.html і book.html */
@@ -112,7 +114,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400}
   <input class="inp" id="inp" placeholder="Введіть текст..." maxlength="100" autocomplete="off">
   <div class="fl" id="fl"></div>
 </div>
-<div class="sv" id="sv"><img id="svi" alt="Надпис"><div class="svb"><button class="pill r" id="svs" type="button">Зберегти фото</button><button class="pill" id="svc" type="button">Закрити</button></div><p id="svh">Утримуй фото пальцем і обери «Зберегти».</p></div>
+<div class="sv" id="sv"><img id="svi" alt="Надпис"><div class="svb"><button class="pill r" id="svs" type="button">Зберегти фото</button><button class="pill" id="svc" type="button">Закрити</button></div><p id="svh">Утримуй фото пальцем і обери «Зберегти».</p><p id="svm"></p><button class="pill" id="svo" type="button" style="display:none">Скопіювати посилання для Safari</button></div>
 <a href="book.html" class="pill cta" id="cta">Записатися</a>
 <script>
 (function(){var c=document.getElementById('cta');function s(){c.classList.toggle('show',scrollY>0)}addEventListener('scroll',s,{passive:true});s()})();
@@ -165,14 +167,33 @@ pl.addEventListener("click",function(){
   render(function(cv){
     svi.src=cv.toDataURL("image/png");
     cv.toBlob(function(b){blob=b},"image/png");
-    document.getElementById("svh").style.display=navigator.canShare?"none":"block";
+    var inapp=/Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(navigator.userAgent);
+    document.getElementById("svh").textContent=inapp?"В Instagram кнопка збереження не працює. Утримуй фото пальцем і обери «Зберегти» (або «Додати до Фото»).":"Утримуй фото пальцем і обери «Зберегти».";
+    document.getElementById("svh").style.display=(inapp||!navigator.canShare)?"block":"none";
+    document.getElementById("svo").style.display=inapp?"inline-flex":"none";
+    document.getElementById("svm").style.display="none";
     sv.classList.add("on");document.body.style.overflow="hidden";
   });
 });
+function svmsg(t){var m=document.getElementById("svm");m.textContent=t;m.style.display="block"}
 document.getElementById("svs").addEventListener("click",function(){
+  var inapp=/Instagram|FBAN|FBAV|FB_IAB|Threads/i.test(navigator.userAgent);
   var f=blob&&new File([blob],"yyokai-lettering.png",{type:"image/png"});
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
-  else{var a=document.createElement("a");a.href=svi.src;a.download="yyokai-lettering.png";document.body.appendChild(a);a.click();a.remove()}
+  function fallback(){
+    if(inapp){
+      var done=false;
+      try{if(blob&&navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({"image/png":blob})]).then(function(){svmsg("Фото скопійовано. Встав його в нотатки або історію. Або утримуй фото пальцем і обери «Зберегти».")}).catch(function(){svmsg("Утримуй фото пальцем і обери «Зберегти». Якщо меню немає: ⋯ угорі → «Відкрити в Safari» і збережи там.")});done=true}}catch(e){}
+      if(!done)svmsg("Утримуй фото пальцем і обери «Зберегти». Якщо меню немає: ⋯ угорі → «Відкрити в Safari» і збережи там.");
+      return}
+    var a=document.createElement("a");a.href=svi.src;a.download="yyokai-lettering.png";document.body.appendChild(a);a.click();a.remove()}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+    navigator.share({files:[f]}).catch(function(e){if(!e||e.name!=="AbortError")fallback()})
+  }else fallback()
+});
+document.getElementById("svo").addEventListener("click",function(){
+  var u=location.href,b=this;
+  function ok(){b.textContent="Скопійовано. Встав у Safari";setTimeout(function(){b.textContent="Скопіювати посилання для Safari"},2500)}
+  try{navigator.clipboard.writeText(u).then(ok).catch(function(){prompt("Скопіюй посилання",u)})}catch(e){prompt("Скопіюй посилання",u)}
 });
 function cls(){sv.classList.remove("on");document.body.style.overflow=""}
 document.getElementById("svc").addEventListener("click",cls);
@@ -310,5 +331,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script>/*iframe: вхід у кабінет відкриваємо на весь екран*/document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*='academy.html']");if(a&&window.top!==window.self)a.target="_top"},true);</script>
 </body>
 </html>
