@@ -277,6 +277,11 @@ textarea{min-height:64px}
     <div class="head"><h2 style="margin:0">🎁 Подарунки</h2><button class="ghost" onclick="loadGift()">Оновити</button></div>
     <div class="fh">Клієнт створює сертифікат на сайті, переказує суму на картку й тисне «Оплату виконано». Ти перевіряєш надходження й тиснеш «Підтвердити»: клієнт одразу отримає посилання. Дійсний 3 місяці від підтвердження.</div>
     <div class="list" id="giftlist"><div class="fh">Завантаження…</div></div>
+    <h3 style="margin:22px 0 6px;font-size:15px">📸 Відгуки на сторінці подарунка</h3>
+    <div class="fh">Заливай скріншоти відгуків (фото). Вони пливуть внизу сторінки «Подаруй сертифікат», під кнопкою оплати.</div>
+    <label class="ghost" style="display:inline-block;margin:10px 0;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:12px">+ Додати фото<input type="file" id="grfile" accept="image/*" multiple style="display:none" onchange="grAdd(this)"></label>
+    <div id="grgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px"></div>
+
   </section></div>
 </main>
 
@@ -433,11 +438,18 @@ async function loadGift(){
     if(g.status==="paid_claimed"||g.status==="awaiting_payment")act+='<button class="ghost" style="border-color:#7dffb1;color:#7dffb1" onclick="giftSet(\''+g.id+'\',\'active\')">Підтвердити оплату</button>';
     if(g.status==="active")act+='<button class="ghost" onclick="giftCopy(\''+g.code+'\')">Копіювати посилання</button><button class="ghost" onclick="giftSet(\''+g.id+'\',\'used\')">Використано</button>';
     if(g.status!=="cancelled"&&g.status!=="used")act+='<button class="ghost" onclick="giftSet(\''+g.id+'\',\'cancelled\')">Скасувати</button>';
-    return '<div class="item" style="cursor:default;display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b style="display:inline">'+Number(g.amount).toLocaleString("uk-UA")+' грн · #'+esc(g.ref)+'</b><span style="color:'+st[1]+';font-size:12px">'+st[0]+'</span></div>'+
+    return '<div class="item" style="cursor:default;display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b style="display:inline">'+Number(g.amount).toLocaleString("uk-UA")+' грн · № '+esc(g.ref)+'</b><span style="color:'+st[1]+';font-size:12px">'+st[0]+'</span></div>'+
       '<div style="font-size:13px;margin-top:4px">Для <b style="display:inline">'+esc(g.to_name)+'</b> · від <b style="display:inline">'+esc(g.from_name)+'</b></div>'+
       '<div style="color:#aaa;font-size:12px;margin-top:3px">Контакт: '+esc(g.buyer_contact||"")+' · '+d+(g.valid_until?' · до '+new Date(g.valid_until).toLocaleDateString("uk-UA"):'')+'</div>'+
       (act?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+act+'</div>':'')+'</div>'}).join(""):'<div class="fh">Поки немає подарунків.</div>';
 }
+
+async function loadGR(){const r=await sb.from("gift_reviews").select("*").order("position").order("created_at",{ascending:false});const L=r.data||[];
+  $("grgrid").innerHTML=L.length?L.map(x=>'<div style="position:relative"><img src="'+esc(x.url)+'" style="width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:10px;display:block"><button class="ghost" style="position:absolute;top:4px;right:4px;padding:2px 8px" onclick="grDel(\''+x.id+'\')">×</button></div>').join(""):'<div class="fh" style="grid-column:1/-1">Поки немає відгуків.</div>'}
+async function grAdd(inp){const fs=[...inp.files];if(!fs.length)return;let n=0;
+  try{for(const f of fs){toast("Завантажую "+(++n)+" з "+fs.length+"…");const url=await putFile("gift-reviews",await shrink(f,1400),"jpg");const r=await sb.from("gift_reviews").insert({url,position:0});if(r.error)throw r.error}toast("Додано ✓")}catch(e){toast("Помилка: "+(e.message||e))}
+  inp.value="";loadGR()}
+async function grDel(id){if(!confirm("Видалити фото відгуку?"))return;const r=await sb.from("gift_reviews").delete().eq("id",id);if(r.error)return toast(r.error.message);loadGR()}
 async function giftSet(id,st){
   if(st==="cancelled"&&!confirm("Скасувати цей подарунок?"))return;
   if(st==="active"&&!confirm("Ти перевірив надходження коштів?"))return;
@@ -446,7 +458,7 @@ async function giftSet(id,st){
   toast(st==="active"?"Активовано. Посилання з’явилось у клієнта":"Готово");loadGift();
 }
 function giftCopy(code){const u=GIFT_LINK+"?c="+code;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Посилання скопійовано")).catch(()=>prompt("Скопіюй посилання:",u))}
-function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===14)loadShip();if(n===16)loadPc();if(n===17)renderFill();if(n===18)loadGift();for(let i=0;i<19;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===14)loadShip();if(n===16)loadPc();if(n===17)renderFill();if(n===18){loadGift();loadGR()}for(let i=0;i<19;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
   for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
