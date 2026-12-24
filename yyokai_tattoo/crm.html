@@ -273,6 +273,11 @@ textarea{min-height:64px}
     <div class="fillbar"><i id="fillbar"></i></div><div class="fh" id="fillsum"></div>
     <div class="list" id="filllist"><div class="fh">Завантаження…</div></div>
   </section></div>
+<div id="v18" style="display:none"><section class="card">
+    <div class="head"><h2 style="margin:0">🎁 Подарунки</h2><button class="ghost" onclick="loadGift()">Оновити</button></div>
+    <div class="fh">Клієнт створює сертифікат на сайті, переказує суму на картку й тисне «Оплату виконано». Ти перевіряєш надходження й тиснеш «Підтвердити»: клієнт одразу отримає посилання. Дійсний 3 місяці від підтвердження.</div>
+    <div class="list" id="giftlist"><div class="fh">Завантаження…</div></div>
+  </section></div>
 </main>
 
 <nav class="tabbar" id="tabbar">
@@ -285,6 +290,7 @@ textarea{min-height:64px}
 <section class="wrap" id="menu" onclick="if(event.target===this)menu(0)"><div class="modal">
   <div class="head"><h2 style="margin:0">Меню</h2><button class="nav" onclick="menu(0)">×</button></div>
   <div class="mgrid">
+    <button onclick="tab(18)" style="grid-column:1/-1;border-color:rgba(255,200,90,.5)"><span>🎁</span>Подарунки <b id="giftb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
     <button onclick="tab(17)" style="grid-column:1/-1;border-color:rgba(125,255,177,.5)"><span>🧭</span>Наповнення курсу <b id="fillb" style="margin-left:auto;font-size:12px;color:#7dffb1"></b></button>
     <button onclick="tab(12)" style="grid-column:1/-1;border-color:rgba(229,9,47,.5)"><span>🔑</span>Доступ до школи <b id="enrb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
     <button onclick="tab(13)"><span>✍️</span>Домашні <b id="hwb" style="display:none;background:var(--accent);border-radius:99px;padding:1px 8px;font-size:12px;margin-left:auto"></b></button>
@@ -412,7 +418,35 @@ function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&l
 function norm(p){let s=String(p||"").replace(/[^\d+]/g,"");if(!s)return"";if(s[0]==="+")return s;if(s.startsWith("380"))return"+"+s;if(s[0]==="0"&&s.length===10)return"+38"+s;return s}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("open");setTimeout(()=>t.classList.remove("open"),3800)}
 function menu(o){$("menu").classList.toggle("open",!!o)}
-function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===14)loadShip();if(n===16)loadPc();if(n===17)renderFill();for(let i=0;i<18;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
+
+const GIFT_LINK="https://yyokai-ink.github.io/yyokai/yyokai_tattoo/gift.html";
+const GST={awaiting_payment:["⏳ чекає оплати","#aaa"],paid_claimed:["💸 каже, що оплатив","#ffc85a"],active:["✅ активний","#7dffb1"],used:["🏁 використано","#8ab4ff"],cancelled:["✖ скасовано","#888"]};
+async function loadGift(){
+  const r=await sb.from("gift_certificates").select("*").order("created_at",{ascending:false}).limit(200);
+  if(r.error){$("giftlist").innerHTML='<div class="fh">Помилка: '+esc(r.error.message)+'</div>';return}
+  const L=r.data||[];window.GL=L;
+  const n=L.filter(x=>x.status==="paid_claimed").length,b=$("giftb");if(b){b.textContent=n;b.style.display=n?"inline-block":"none"}
+  $("giftlist").innerHTML=L.length?L.map(g=>{
+    const st=GST[g.status]||[g.status,"#aaa"];
+    const d=new Date(g.created_at).toLocaleString("uk-UA",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    let act="";
+    if(g.status==="paid_claimed"||g.status==="awaiting_payment")act+='<button class="ghost" style="border-color:#7dffb1;color:#7dffb1" onclick="giftSet(\''+g.id+'\',\'active\')">Підтвердити оплату</button>';
+    if(g.status==="active")act+='<button class="ghost" onclick="giftCopy(\''+g.code+'\')">Копіювати посилання</button><button class="ghost" onclick="giftSet(\''+g.id+'\',\'used\')">Використано</button>';
+    if(g.status!=="cancelled"&&g.status!=="used")act+='<button class="ghost" onclick="giftSet(\''+g.id+'\',\'cancelled\')">Скасувати</button>';
+    return '<div class="item" style="cursor:default;display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b style="display:inline">'+Number(g.amount).toLocaleString("uk-UA")+' грн · #'+esc(g.ref)+'</b><span style="color:'+st[1]+';font-size:12px">'+st[0]+'</span></div>'+
+      '<div style="font-size:13px;margin-top:4px">Для <b style="display:inline">'+esc(g.to_name)+'</b> · від <b style="display:inline">'+esc(g.from_name)+'</b></div>'+
+      '<div style="color:#aaa;font-size:12px;margin-top:3px">Контакт: '+esc(g.buyer_contact||"")+' · '+d+(g.valid_until?' · до '+new Date(g.valid_until).toLocaleDateString("uk-UA"):'')+'</div>'+
+      (act?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+act+'</div>':'')+'</div>'}).join(""):'<div class="fh">Поки немає подарунків.</div>';
+}
+async function giftSet(id,st){
+  if(st==="cancelled"&&!confirm("Скасувати цей подарунок?"))return;
+  if(st==="active"&&!confirm("Ти перевірив надходження коштів?"))return;
+  const r=await sb.from("gift_certificates").update({status:st}).eq("id",id);
+  if(r.error){toast("Помилка: "+r.error.message);return}
+  toast(st==="active"?"Активовано. Посилання з’явилось у клієнта":"Готово");loadGift();
+}
+function giftCopy(code){const u=GIFT_LINK+"?c="+code;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Посилання скопійовано")).catch(()=>prompt("Скопіюй посилання:",u))}
+function tab(n){menu(0);if(n===12)loadEnr();if(n===13)loadHw();if(n===14||n===15)loadStud();if(n===14)loadShip();if(n===16)loadPc();if(n===17)renderFill();if(n===18)loadGift();for(let i=0;i<19;i++){const v=$("v"+i);if(v)v.style.display=i===n?"block":"none"}
   for(let i=0;i<4;i++)$("tb"+i).classList.toggle("on",i===n);$("tbm").classList.toggle("on",n>3);window.scrollTo(0,0)}
 function out(){sb.auth.signOut().then(()=>location.reload())}
 function ph(b){return b.photos&&b.photos.length?b.photos:(b.photo_url?[b.photo_url]:[])}
