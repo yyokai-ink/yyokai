@@ -185,6 +185,19 @@ textarea{min-height:64px}
   </div>
   <div id="v8" style="display:none">
   <section class="card">
+    <div class="head"><h2 style="margin:0">💲 Ціни тарифів і знижка</h2></div>
+    <div class="fh">Ціни в доларах. Вони одразу змінюються на сторінці школи та в кабінеті учня. Знижка діє на всі тарифи; якщо в учня є промокод, береться більша знижка, вони не сумуються.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><div><label>START, $</label><input id="ap_start" type="number" min="1" step="1" oninput="apPrev()"></div><div><label>PRO, $</label><input id="ap_pro" type="number" min="1" step="1" oninput="apPrev()"></div><div><label>MENTOR, $</label><input id="ap_mentor" type="number" min="1" step="1" oninput="apPrev()"></div></div>
+    <label style="margin-top:12px">Знижка</label>
+    <div class="row" id="apchips" style="flex-wrap:wrap;gap:8px"></div>
+    <label style="margin-top:12px">Підпис акції (необовʼязково)</label>
+    <input id="ap_label" maxlength="30" placeholder="Напр. Новий рік" oninput="apPrev()">
+    <label style="margin-top:12px">Діє до (необовʼязково, включно)</label>
+    <input id="ap_until" type="date" onchange="apPrev()">
+    <div class="fh" id="ap_prev" style="margin-top:10px"></div>
+    <button class="btn" style="margin-top:10px" onclick="saveAP()">Зберегти ціни</button>
+  </section>
+  <section class="card">
     <div class="head"><h2 style="margin:0">💳 Оплата карткою (еквайринг)</h2></div>
     <label>Спосіб оплати в кабінеті учня</label>
     <select id="pmode" style="width:100%" onchange="drawKeys()"><option value="manual">Ручний переказ (зараз)</option><option value="mono">Plata by Mono</option><option value="liqpay">LiqPay</option><option value="wayforpay">WayForPay</option></select>
@@ -277,6 +290,9 @@ textarea{min-height:64px}
     <div class="head"><h2 style="margin:0">🎁 Подарунки</h2><button class="ghost" onclick="loadGift()">Оновити</button></div>
     <div class="fh">Клієнт створює сертифікат на сайті, переказує суму на картку й тисне «Оплату виконано». Ти перевіряєш надходження й тиснеш «Підтвердити»: клієнт одразу отримає посилання. Дійсний 3 місяці від підтвердження.</div>
     <div class="list" id="giftlist"><div class="fh">Завантаження…</div></div>
+    <h3 style="margin:22px 0 6px;font-size:15px">🧑‍🎨 Майстри (конструктор сертифікатів)</h3>
+    <div class="fh">Майстер збирає дизайн на сайті, переказує 800 грн і тисне «Оплату виконано». Після перевірки тисни «Активувати»: його сторінка відкриється для клієнтів. Замовлення клієнтів майстра приходять майстру на його картку, тобі не сповіщаються.</div>
+    <div class="list" id="mlist"><div class="fh">Завантаження…</div></div>
     <h3 style="margin:22px 0 6px;font-size:15px">📸 Відгуки на сторінці подарунка</h3>
     <div class="fh">Заливай скріншоти відгуків (фото). Вони пливуть внизу сторінки «Подаруй сертифікат», під кнопкою оплати.</div>
     <label class="ghost" style="display:inline-block;margin:10px 0;cursor:pointer;padding:10px 14px;border:1px solid var(--line);border-radius:12px">+ Додати фото<input type="file" id="grfile" accept="image/*" multiple style="display:none" onchange="grAdd(this)"></label>
@@ -427,9 +443,9 @@ function menu(o){$("menu").classList.toggle("open",!!o)}
 const GIFT_LINK="https://yyokai-ink.github.io/yyokai/yyokai_tattoo/gift.html";
 const GST={awaiting_payment:["⏳ чекає оплати","#aaa"],paid_claimed:["💸 каже, що оплатив","#ffc85a"],active:["✅ активний","#7dffb1"],used:["🏁 використано","#8ab4ff"],cancelled:["✖ скасовано","#888"]};
 async function loadGift(){
-  const r=await sb.from("gift_certificates").select("*").order("created_at",{ascending:false}).limit(200);
+  const r=await sb.from("gift_certificates").select("*").is("master_id",null).order("created_at",{ascending:false}).limit(200);
   if(r.error){$("giftlist").innerHTML='<div class="fh">Помилка: '+esc(r.error.message)+'</div>';return}
-  const L=r.data||[];window.GL=L;
+  const L=r.data||[];window.GL=L;loadMasters();
   const n=L.filter(x=>x.status==="paid_claimed").length,b=$("giftb");if(b){b.textContent=n;b.style.display=n?"inline-block":"none"}
   $("giftlist").innerHTML=L.length?L.map(g=>{
     const st=GST[g.status]||[g.status,"#aaa"];
@@ -444,6 +460,36 @@ async function loadGift(){
       (act?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+act+'</div>':'')+'</div>'}).join(""):'<div class="fh">Поки немає подарунків.</div>';
 }
 
+const MST={awaiting_payment:["⏳ збирає дизайн / не оплатив","#aaa"],paid_claimed:["💸 каже, що оплатив 800 грн","#ffc85a"],active:["✅ активний","#7dffb1"],blocked:["⛔ заблоковано","#ff7b7b"]};
+async function loadMasters(){
+  const r=await sb.from("gift_masters").select("id,slug,ref,brand,service,status,price,contact,pay_name,design,created_at,claimed_at,activated_at").order("created_at",{ascending:false}).limit(100);
+  if(r.error){$("mlist").innerHTML='<div class="fh">Помилка: '+esc(r.error.message)+'</div>';return}
+  const L=r.data||[],cnt={};
+  const o=await sb.from("gift_certificates").select("master_id,status,amount").not("master_id","is",null).limit(2000);
+  (o.data||[]).forEach(x=>{const c=cnt[x.master_id]||(cnt[x.master_id]={n:0,sum:0});if(x.status==="active"||x.status==="used"){c.n++;c.sum+=Number(x.amount)}});
+  const pend=L.filter(x=>x.status==="paid_claimed").length,b=$("giftb");
+  if(b){const base=(window.GL||[]).filter(x=>x.status==="paid_claimed").length+pend;b.textContent=base;b.style.display=base?"inline-block":"none"}
+  $("mlist").innerHTML=L.length?L.map(m=>{
+    const st=MST[m.status]||[m.status,"#aaa"],c=cnt[m.id]||{n:0,sum:0};
+    const d=new Date(m.created_at).toLocaleDateString("uk-UA",{day:"2-digit",month:"2-digit"});
+    let act='<button class="ghost" onclick="mCopy(\''+m.slug+'\')">Копіювати посилання</button>';
+    if(m.status!=="active")act='<button class="ghost" style="border-color:#7dffb1;color:#7dffb1" onclick="mSet(\''+m.id+'\',\'active\')">Активувати (оплату 800 перевірено)</button>'+act;
+    if(m.status==="active")act+='<button class="ghost" onclick="mSet(\''+m.id+'\',\'blocked\')">Заблокувати</button>';
+    if(m.status==="blocked")act+='<button class="ghost" onclick="mSet(\''+m.id+'\',\'active\')">Розблокувати</button>';
+    return '<div class="item" style="cursor:default;display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b style="display:inline">'+esc(m.brand)+' · /'+esc(m.slug)+'</b><span style="color:'+st[1]+';font-size:12px">'+st[0]+'</span></div>'+
+      '<div style="font-size:13px;margin-top:4px">Дизайн: '+esc((m.design&&m.design.theme)||"")+' · коментар до переказу: <b style="display:inline">Дизайн #'+esc(m.ref)+'</b></div>'+
+      '<div style="color:#aaa;font-size:12px;margin-top:3px">Контакт: '+esc(m.contact||"")+' · '+d+' · продано сертифікатів: '+c.n+' на '+c.sum.toLocaleString("uk-UA")+' грн</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+act+'</div></div>'}).join(""):'<div class="fh">Поки жоден майстер не створив дизайн.</div>';
+}
+async function mSet(id,st){
+  if(st==="active"&&!confirm("Ти перевірив надходження 800 грн за дизайн?"))return;
+  if(st==="blocked"&&!confirm("Заблокувати сторінку майстра?"))return;
+  const u={status:st};if(st==="active")u.activated_at=new Date().toISOString();
+  const r=await sb.from("gift_masters").update(u).eq("id",id);
+  if(r.error){toast("Помилка: "+r.error.message);return}
+  toast(st==="active"?"Активовано ✓":"Готово");loadMasters();
+}
+function mCopy(slug){const u=GIFT_LINK+"?m="+slug;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Посилання скопійовано")).catch(()=>prompt("Скопіюй посилання:",u))}
 async function loadGR(){const r=await sb.from("gift_reviews").select("*").order("position").order("created_at",{ascending:false});const L=r.data||[];
   $("grgrid").innerHTML=L.length?L.map(x=>'<div style="position:relative"><img src="'+esc(x.url)+'" style="width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:10px;display:block"><button class="ghost" style="position:absolute;top:4px;right:4px;padding:2px 8px" onclick="grDel(\''+x.id+'\')">×</button></div>').join(""):'<div class="fh" style="grid-column:1/-1">Поки немає відгуків.</div>'}
 async function grAdd(inp){const fs=[...inp.files];if(!fs.length)return;let n=0;
@@ -850,8 +896,8 @@ async function delSw(id){
 /* ---- відео, дипломи, партнери ---- */
 let PT=[],editPt=null,SS={school_video:"",school_diplomas:[],school_portrait:""};
 async function loadExtra(){
-  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero","school_avatar"]);
-  (a.data||[]).forEach(x=>SS[x.key]=x.value);
+  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero","school_avatar","academy_pricing"]);
+  (a.data||[]).forEach(x=>SS[x.key]=x.value);loadAP();
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();rAv();
   $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();loadShip();
   const r=await sb.from("partners").select("*").order("position");PT=r.data||[];renderPt();
@@ -957,6 +1003,14 @@ async function loadMT(){const r=await sb.from("module_tests").select("*");MTS=r.
 function openT(cid){editT=cid;const c=CO.find(x=>x.id===cid),t=MTS.find(x=>x.course_id===cid)||{};$("tmt").textContent="Контрольна: "+(c?c.title:"");$("t_pass").value=t.pass_pct||80;$("t_cnt").value=t.q_count||10;$("t_q").value=quizToText(t.questions);$("tmodal").classList.add("open")}
 async function saveT(){const d={course_id:editT,pass_pct:Math.min(100,Math.max(1,Number($("t_pass").value)||80)),q_count:Math.min(40,Math.max(3,Number($("t_cnt").value)||10)),questions:parseQuiz($("t_q").value)};
   const r=await sb.from("module_tests").upsert(d,{onConflict:"course_id"});if(r.error)return toast("Помилка: "+r.error.message+" (виконай school13.sql)");$("tmodal").classList.remove("open");toast("Збережено ✓");loadMT()}
+let AP_PCT=0;
+function apChips(){$("apchips").innerHTML=[0,10,15,20,25,30].map(p=>'<button type="button" class="ghost" style="'+(p===AP_PCT?'background:var(--accent);color:#fff;border-color:transparent':'')+'" onclick="AP_PCT='+p+';apChips();apPrev()">'+(p?'−'+p+'%':'Без знижки')+'</button>').join("")}
+function apPrev(){const P=["start","pro","mentor"].map(id=>[id,Number($("ap_"+id).value)||0]);$("ap_prev").innerHTML="На сайті буде: "+P.map(([id,n])=>id.toUpperCase()+" "+(AP_PCT&&n?'<s>$'+n+'</s> <b style="display:inline">$'+Math.max(1,Math.round(n*(100-AP_PCT)/100))+'</b>':"$"+n)).join(" · ")}
+function loadAP(){const v=(SS.academy_pricing&&typeof SS.academy_pricing==="object")?SS.academy_pricing:{start:99,pro:199,mentor:449,sale:{}};const s=v.sale||{};
+  $("ap_start").value=v.start||99;$("ap_pro").value=v.pro||199;$("ap_mentor").value=v.mentor||449;AP_PCT=[10,15,20,25,30].includes(Number(s.pct))?Number(s.pct):0;$("ap_label").value=s.label||"";$("ap_until").value=s.until||"";apChips();apPrev()}
+async function saveAP(){const n=id=>Math.round(Number($("ap_"+id).value));const v={start:n("start"),pro:n("pro"),mentor:n("mentor"),sale:{pct:AP_PCT,label:$("ap_label").value.trim(),until:$("ap_until").value||""}};
+  if(!(v.start>=1&&v.pro>=1&&v.mentor>=1))return toast("Вкажи ціни всіх трьох тарифів");
+  const r=await sb.from("settings").upsert([{key:"academy_pricing",value:v}],{onConflict:"key"});if(r.error)return toast(r.error.message);SS.academy_pricing=v;toast("Збережено ✓")}
 async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
   const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
 async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
