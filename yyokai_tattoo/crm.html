@@ -163,11 +163,45 @@ textarea{min-height:64px}
     <button class="btn red" id="flimp" style="width:100%;margin-top:12px;display:none" onclick="impFl()">Імпортувати поточні ескізи сайту в базу</button>
   </section></div>
 
-  <div id="v6" style="display:none"><section class="card">
+  <div id="v6" style="display:none">
+  <section class="card" id="plcard">
+    <div class="head"><h2 style="margin:0">🎓 Тарифи академії</h2><button class="btn" onclick="plEdit(-1)">+ Тариф</button></div>
+    <div class="fh">Ціни в доларах. Усе, що зберігаєш тут, одразу змінюється на сторінці школи, в кабінеті учня та в чат-асистенті. Порядок у списку = порядок на сайті й рівні «драбини»: ступінь бачить свої уроки та уроки всіх нижчих ступенів. «Набір модулів» відкриває лише вибрані курси.</div>
+    <div class="list" id="pllist" style="margin-top:10px"></div>
+    <div id="plall" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+      <label>Знижка на ВСІ тарифи одразу</label>
+      <div class="row" id="pachips" style="flex-wrap:wrap;gap:8px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div><label>Підпис (необовʼязково)</label><input id="pa_label" maxlength="30" placeholder="Напр. Новий рік"></div><div><label>Діє до (включно)</label><input id="pa_until" type="date"></div></div>
+      <button class="btn" style="margin-top:10px" onclick="plAll()">Застосувати до всіх</button>
+    </div>
+    <div id="pledit" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+      <h3 id="pf_title" style="margin:0 0 6px">Тариф</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label>Назва тарифу</label><input id="pf_name" maxlength="24" placeholder="Напр. FINE-LINE"></div><div><label>Ціна, $</label><input id="pf_usd" type="number" min="1" step="1"></div></div>
+      <label style="margin-top:10px">Тип тарифу</label>
+      <select id="pf_kind" onchange="plKind()"><option value="ladder">Ступінь драбини: бачить свої уроки й нижчих ступенів</option><option value="set">Набір модулів: лише вибрані курси</option></select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><label>Доступ, днів</label><input id="pf_days" type="number" min="1" step="1" placeholder="90"></div><div><label>Модулів на картці</label><input id="pf_mods" type="number" min="0" step="1" placeholder="авто"></div></div>
+      <label style="margin-top:10px">Колір картки на сайті</label><select id="pf_theme"><option value="start">Срібний</option><option value="pro">Золотий</option><option value="mentor">Рожево-бордовий</option><option value="jade">Зелений</option><option value="violet">Фіолетовий</option><option value="azure">Блакитний</option><option value="ember">Помаранчевий</option></select>
+      <div class="fh" id="pf_dh">90 днів = 3 міс. · 180 = 6 міс. · 365 = 12 міс.</div>
+      <div id="pf_cw" style="margin-top:10px"><label id="pf_cl">Курси, які відкриває тариф</label><div id="pf_courses"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><label>Підзаголовок UA</label><input id="pf_tua" maxlength="30" placeholder="Напр. Старт"></div><div><label>Підзаголовок EN</label><input id="pf_ten" maxlength="30" placeholder="Start"></div></div>
+      <label style="margin-top:10px">Короткий опис UA</label><textarea id="pf_ua" rows="3" maxlength="300"></textarea>
+      <label style="margin-top:10px">Короткий опис EN</label><textarea id="pf_en" rows="3" maxlength="300"></textarea>
+      <label style="margin-top:10px">Що входить (по рядку: «UA | EN»; з «-» на початку: закреслений пункт)</label>
+      <textarea id="pf_feats" rows="7" placeholder="Модулі 1–8 | Modules 1–8&#10;Диплом про проходження | Completion diploma&#10;- Особиста підтримка | Personal support"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><label>Плашка UA (необовʼязково)</label><input id="pf_bua" maxlength="16" placeholder="★ ХІТ"></div><div><label>Плашка EN</label><input id="pf_ben" maxlength="16" placeholder="★ BEST"></div></div>
+      <label style="margin-top:12px">Знижка на цей тариф</label>
+      <div class="row" id="pfchips" style="flex-wrap:wrap;gap:8px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div><label>Підпис акції (необовʼязково)</label><input id="pf_dl" maxlength="30" placeholder="Напр. Новий рік"></div><div><label>Діє до (включно)</label><input id="pf_du" type="date"></div></div>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="pf_hidden" style="width:20px;height:20px;min-width:20px;padding:0;margin:0;-webkit-appearance:checkbox;appearance:auto;accent-color:#ff4d3d;flex:none"> Сховати з продажу (учні, які вже мають цей тариф, доступ не втрачають)</label>
+      <div class="fh" id="pf_prev" style="margin-top:10px"></div>
+      <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" onclick="plSave()">Зберегти тариф</button><button class="ghost" onclick="plCancel()">Скасувати</button><button class="btn red" id="pf_del" onclick="plDel()">Видалити</button></div>
+    </div>
+  </section>
+  <section class="card" style="margin-top:14px">
     <div class="head"><h2 style="margin:0">🎓 Курси та уроки</h2><div class="row" style="margin:0"><button class="ghost" onclick="newCourse()">+ Курс</button><button class="btn" onclick="openL()">+ Урок</button></div></div>
     <div class="chips" id="lchips"></div>
     <div class="list" id="llist"></div>
-    <div class="fh">Тариф уроку: урок бачить той, у кого тариф не нижчий (START < PRO < MENTOR). Курс = модуль програми: 8 модулів START, ще 7 у PRO. Тест після уроку: рядки «Питання | вірна | хибна | хибна», прохід від 70%. Домашка є лише там, де заповнене поле «Домашнє завдання»; диплом видається після схвалення всіх домашніх.</div>
+    <div class="fh">Тариф уроку: урок бачить той, у кого тариф не нижчий (порядок задано в блоці «Тарифи академії» вище). Тарифи-набори відкривають курси окремо. Курс = модуль програми: 8 модулів START, ще 7 у PRO. Тест після уроку: рядки «Питання | вірна | хибна | хибна», прохід від 70%. Домашка є лише там, де заповнене поле «Домашнє завдання»; диплом видається після схвалення всіх домашніх.</div>
   </section>
   <section class="card" style="margin-top:14px">
     <div class="head"><h2 style="margin:0">📋 Контрольні роботи модулів</h2></div>
@@ -184,19 +218,6 @@ textarea{min-height:64px}
   </section>
   </div>
   <div id="v8" style="display:none">
-  <section class="card">
-    <div class="head"><h2 style="margin:0">💲 Ціни тарифів і знижка</h2></div>
-    <div class="fh">Ціни в доларах. Вони одразу змінюються на сторінці школи та в кабінеті учня. Знижка діє на всі тарифи; якщо в учня є промокод, береться більша знижка, вони не сумуються.</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"><div><label>START, $</label><input id="ap_start" type="number" min="1" step="1" oninput="apPrev()"></div><div><label>PRO, $</label><input id="ap_pro" type="number" min="1" step="1" oninput="apPrev()"></div><div><label>MENTOR, $</label><input id="ap_mentor" type="number" min="1" step="1" oninput="apPrev()"></div></div>
-    <label style="margin-top:12px">Знижка</label>
-    <div class="row" id="apchips" style="flex-wrap:wrap;gap:8px"></div>
-    <label style="margin-top:12px">Підпис акції (необовʼязково)</label>
-    <input id="ap_label" maxlength="30" placeholder="Напр. Новий рік" oninput="apPrev()">
-    <label style="margin-top:12px">Діє до (необовʼязково, включно)</label>
-    <input id="ap_until" type="date" onchange="apPrev()">
-    <div class="fh" id="ap_prev" style="margin-top:10px"></div>
-    <button class="btn" style="margin-top:10px" onclick="saveAP()">Зберегти ціни</button>
-  </section>
   <section class="card">
     <div class="head"><h2 style="margin:0">💳 Оплата карткою (еквайринг)</h2></div>
     <label>Спосіб оплати в кабінеті учня</label>
@@ -896,7 +917,7 @@ async function delSw(id){
 /* ---- відео, дипломи, партнери ---- */
 let PT=[],editPt=null,SS={school_video:"",school_diplomas:[],school_portrait:""};
 async function loadExtra(){
-  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero","school_avatar","academy_pricing"]);
+  const a=await sb.from("settings").select("*").in("key",["school_video","school_diplomas","school_portrait","pay_mode","fx_usd_uah","school_hero","school_avatar","academy_pricing","academy_plans"]);
   (a.data||[]).forEach(x=>SS[x.key]=x.value);loadAP();
   $("svurl").value=typeof SS.school_video==="string"?SS.school_video:"";renderDp();rPr();rAv();
   $("pmode").value=typeof SS.pay_mode==="string"?SS.pay_mode:"manual";$("pfx").value=SS.fx_usd_uah||"";loadPays();drawKeys();rHero();loadEnr();loadMT();hwCount();loadStud();loadShip();
@@ -917,7 +938,7 @@ async function loadEnr(){const r=await sb.from("enrollments").select("*").order(
   ENR=r.data||[];const ids=[...new Set(ENR.map(x=>x.user_id))];const pr=ids.length?await sb.from("profiles").select("id,full_name,email,tg").in("id",ids):{data:[]};const PM2=new Map((pr.data||[]).map(p=>[p.id,p]));
   const pend=ENR.filter(e=>e.status==="pending"),b=$("enrb");b.style.display=pend.length?"inline-block":"none";b.textContent=pend.length;
   const nm=e=>{const p=PM2.get(e.user_id)||{};return '<b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b>'+(p.tg?' <span style="color:#ddd">· '+esc(p.tg)+'</span>':'')+(p.email?'<br><span style="color:#aaa;font-size:12px">'+esc(p.email)+'</span>':'')};
-  const row=e=>'<div class="item" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default"><div>'+nm(e)+'</div><div style="color:#ddd">'+esc(String(e.plan).toUpperCase())+' · $'+e.price_usd+(e.promo?' · промокод '+esc(e.promo):'')+' · '+new Date(e.created_at).toLocaleString()+'</div>'+
+  const row=e=>'<div class="item" style="flex-direction:column;align-items:stretch;gap:8px;cursor:default"><div>'+nm(e)+'</div><div style="color:#ddd">'+esc(pn(e.plan))+' · $'+e.price_usd+(e.promo?' · промокод '+esc(e.promo):'')+' · '+new Date(e.created_at).toLocaleString()+'</div>'+
     (e.status==="pending"?'<div class="row" style="margin:0"><button class="btn ok" style="flex:1" onclick="enrSet(\''+e.id+'\',\'active\')">✓ Підтвердити</button><button class="btn red" style="flex:1" onclick="enrSet(\''+e.id+'\',\'cancelled\')">✕ Відхилити</button></div>':
     '<div style="color:'+(e.status==="active"?"#7dffb1":"#ff8a9a")+'">'+(e.status==="active"?"Доступ відкрито"+(e.access_until?" до "+e.access_until:""):"Відхилено / закрито")+(e.status==="active"?' <button class="ghost" style="margin-left:8px" onclick="enrSet(\''+e.id+'\',\'cancelled\')">Закрити доступ</button>':' <button class="ghost" style="margin-left:8px" onclick="enrSet(\''+e.id+'\',\'active\')">Відкрити</button>')+'</div>')+'</div>';
   el.innerHTML=(pend.length?'<div class="fh" style="color:#ffb86b">Очікують ('+pend.length+')</div>'+pend.map(row).join(""):'<div class="fh">Нових заявок немає.</div>')+(ENR.length>pend.length?'<div class="fh" style="margin-top:12px">Історія</div>'+ENR.filter(e=>e.status!=="pending").map(row).join(""):"")}
@@ -987,7 +1008,7 @@ async function loadShip(){const r=await sb.from("diploma_shipments").select("*")
   SHIP=r.data||[];const ids=[...new Set(SHIP.map(x=>x.user_id))];const pr=ids.length?await sb.from("profiles").select("id,full_name,email,tg").in("id",ids):{data:[]};const P=new Map((pr.data||[]).map(p=>[p.id,p]));
   const nw=SHIP.filter(x=>x.status==="new").length;window.__shNew=nw;updDpb();
   el.innerHTML=SHIP.length?SHIP.map(x=>{const p=P.get(x.user_id)||{},addr=(x.carrier==="nova"?"Нова пошта":"Укрпошта")+", "+x.city+", "+x.branch+"\n"+x.recipient+", "+x.phone;
-    return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b> · '+esc(String(x.plan).toUpperCase())+'<br><span style="color:#ffb86b;font-size:13px">'+SHL[x.status]+'</span></div>'+
+    return '<div class="item" style="cursor:default;flex-direction:column;align-items:stretch;gap:6px"><div><b style="display:inline">'+esc(p.full_name||p.email||"Учень")+'</b> · '+esc(pn(x.plan))+'<br><span style="color:#ffb86b;font-size:13px">'+SHL[x.status]+'</span></div>'+
      '<div style="color:#ddd;font-size:13px;line-height:1.5">'+(x.carrier==="nova"?"Нова пошта":"Укрпошта")+' · '+esc(x.city)+' · '+esc(x.branch)+'<br>'+esc(x.recipient)+' · '+esc(x.phone)+(x.comment?'<br>💬 '+esc(x.comment):'')+(x.tracking?'<br>ТТН: '+esc(x.tracking):'')+'</div>'+
      '<div class="row" style="margin:0"><button class="ghost" onclick="copyAddr(\''+x.id+'\')">Скопіювати адресу</button></div>'+
      '<div class="row" style="margin:0"><button class="ghost" onclick="setShip(\''+x.id+'\',\'preparing\')">Готуємо</button><button class="ghost" onclick="setShip(\''+x.id+'\',\'ready\')">Готовий до відправки</button><button class="ghost" onclick="setShip(\''+x.id+'\',\'delivered\')">Доставлено</button></div>'+
@@ -1003,18 +1024,70 @@ async function loadMT(){const r=await sb.from("module_tests").select("*");MTS=r.
 function openT(cid){editT=cid;const c=CO.find(x=>x.id===cid),t=MTS.find(x=>x.course_id===cid)||{};$("tmt").textContent="Контрольна: "+(c?c.title:"");$("t_pass").value=t.pass_pct||80;$("t_cnt").value=t.q_count||10;$("t_q").value=quizToText(t.questions);$("tmodal").classList.add("open")}
 async function saveT(){const d={course_id:editT,pass_pct:Math.min(100,Math.max(1,Number($("t_pass").value)||80)),q_count:Math.min(40,Math.max(3,Number($("t_cnt").value)||10)),questions:parseQuiz($("t_q").value)};
   const r=await sb.from("module_tests").upsert(d,{onConflict:"course_id"});if(r.error)return toast("Помилка: "+r.error.message+" (виконай school13.sql)");$("tmodal").classList.remove("open");toast("Збережено ✓");loadMT()}
-let AP_PCT=0;
-function apChips(){$("apchips").innerHTML=[0,10,15,20,25,30].map(p=>'<button type="button" class="ghost" style="'+(p===AP_PCT?'background:var(--accent);color:#fff;border-color:transparent':'')+'" onclick="AP_PCT='+p+';apChips();apPrev()">'+(p?'−'+p+'%':'Без знижки')+'</button>').join("")}
-function apPrev(){const P=["start","pro","mentor"].map(id=>[id,Number($("ap_"+id).value)||0]);$("ap_prev").innerHTML="На сайті буде: "+P.map(([id,n])=>id.toUpperCase()+" "+(AP_PCT&&n?'<s>$'+n+'</s> <b style="display:inline">$'+Math.max(1,Math.round(n*(100-AP_PCT)/100))+'</b>':"$"+n)).join(" · ")}
-function loadAP(){const v=(SS.academy_pricing&&typeof SS.academy_pricing==="object")?SS.academy_pricing:{start:99,pro:199,mentor:449,sale:{}};const s=v.sale||{};
-  $("ap_start").value=v.start||99;$("ap_pro").value=v.pro||199;$("ap_mentor").value=v.mentor||449;AP_PCT=[10,15,20,25,30].includes(Number(s.pct))?Number(s.pct):0;$("ap_label").value=s.label||"";$("ap_until").value=s.until||"";apChips();apPrev()}
-async function saveAP(){const n=id=>Math.round(Number($("ap_"+id).value));const v={start:n("start"),pro:n("pro"),mentor:n("mentor"),sale:{pct:AP_PCT,label:$("ap_label").value.trim(),until:$("ap_until").value||""}};
-  if(!(v.start>=1&&v.pro>=1&&v.mentor>=1))return toast("Вкажи ціни всіх трьох тарифів");
-  const r=await sb.from("settings").upsert([{key:"academy_pricing",value:v}],{onConflict:"key"});if(r.error)return toast(r.error.message);SS.academy_pricing=v;toast("Збережено ✓")}
+let PL=[],PLX=-1,PF_PCT=0,PA_PCT=0;const PLTH={start:"Срібний",pro:"Золотий",mentor:"Рожево-бордовий",jade:"Зелений",violet:"Фіолетовий",azure:"Блакитний",ember:"Помаранчевий"};
+function pn(id){const p=PL.find(x=>x.id===id);return p?p.name:String(id).toUpperCase()}
+function plLadder(){return PL.filter(p=>p.kind!=="set")}
+function plRank(id){let n=0;for(const p of PL){if(p.id===id)return p.kind==="set"?-1:n;if(p.kind!=="set")n++}return -1}
+function plMods(p){const ids=new Set(p.courses||[]);if(p.kind!=="set"){const r=plRank(p.id);LS.forEach(l=>{const q=plRank(l.min_plan);if(q>=0&&q<=r)ids.add(l.course_id)})}return ids.size}
+function plDisc(p){const d=p.disc||{},x=Number(d.pct)||0;if(!(x>0))return 0;if(d.until&&new Date().toISOString().slice(0,10)>d.until)return 0;return x}
+function plChips(el,cur,fn){$(el).innerHTML=[0,10,15,20,25,30].map(p=>'<button type="button" class="ghost" style="'+(p===cur?'background:var(--accent);color:#fff;border-color:transparent':'')+'" onclick="'+fn+'('+p+')">'+(p?'−'+p+'%':'Без знижки')+'</button>').join("")}
+function plPct(p){PF_PCT=p;plChips("pfchips",PF_PCT,"plPct");plPrev()}
+function plPctA(p){PA_PCT=p;plChips("pachips",PA_PCT,"plPctA")}
+function loadAP(){
+  const v=SS.academy_plans;
+  if(!Array.isArray(v)||!v.length){PL=[];$("pllist").innerHTML='<div class="empty">Тарифів у базі ще немає. Виконай academy_plans.sql у Supabase (SQL Editor) і онови сторінку.</div>';$("plall").style.display="none";return}
+  PL=v.map(x=>Object.assign({kind:"ladder",courses:[],feats:[],disc:{}},x));$("plall").style.display="";plChips("pachips",PA_PCT,"plPctA");renderPlans()}
+function renderPlans(){
+  $("pllist").innerHTML=PL.map((p,i)=>{const d=plDisc(p),cur=d?Math.max(1,Math.round(p.usd*(100-d)/100)):p.usd;
+    return '<div class="item" style="cursor:default;gap:8px;align-items:center;'+(p.hidden?'opacity:.55':'')+'"><div class="m" onclick="plEdit('+i+')" style="cursor:pointer"><b>'+esc(p.name)+(p.hidden?' · сховано':'')+'</b><small>'+(p.kind==="set"?'набір модулів ('+(p.courses||[]).length+' курс.)':'ступінь №'+(plRank(p.id)+1))+' · '+((p.days||90)<60?(p.days||90)+' дн.':Math.round((p.days||90)/30)+' міс.')+' · '+(d?'<s>$'+p.usd+'</s> <b style="display:inline;color:#ff8a9a">$'+cur+' (−'+d+'%'+(p.disc.label?' '+esc(p.disc.label):'')+')</b>':'$'+p.usd)+'</small></div><button class="ghost" onclick="plMove('+i+',-1)"'+(i===0?' disabled':'')+'>↑</button><button class="ghost" onclick="plMove('+i+',1)"'+(i===PL.length-1?' disabled':'')+'>↓</button><button class="ghost" onclick="plEdit('+i+')">✎</button></div>'}).join("");
+  fillPlanSel()}
+function fillPlanSel(){const s=$("l_min_plan");if(!s||!PL.length)return;const v=s.value;s.innerHTML=plLadder().map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.t&&p.t[0]?' · '+esc(p.t[0]):'')+'</option>').join("");if(v&&plLadder().some(p=>p.id===v))s.value=v}
+function plKind(){const set=$("pf_kind").value==="set";$("pf_cl").textContent=set?"Курси, які відкриває тариф (обовʼязково)":"Додатково відкрити курси поза драбиною (необовʼязково)";plPrev()}
+function plPrev(){if(!$("pf_usd"))return;const n=Number($("pf_usd").value)||0,d=PF_PCT;$("pf_prev").innerHTML=n?'На сайті: '+(d?'<s>$'+n+'</s> <b style="display:inline">$'+Math.max(1,Math.round(n*(100-d)/100))+'</b>':'<b style="display:inline">$'+n+'</b>')+' · доступ '+(Number($("pf_days").value)||0)+' днів':''}
+function plEdit(i){
+  if(!PL.length)return toast("Спершу виконай academy_plans.sql");PLX=i;const p=i>=0?PL[i]:{kind:"ladder",theme:"azure",usd:99,days:90,courses:[],feats:[],disc:{}};
+  $("pledit").style.display="block";$("pf_title").textContent=i>=0?"Тариф "+p.name:"Новий тариф";
+  $("pf_name").value=p.name||"";$("pf_usd").value=p.usd||"";$("pf_kind").value=p.kind==="set"?"set":"ladder";$("pf_days").value=p.days||90;$("pf_mods").value=p.mods||"";$("pf_theme").value=p.theme||"azure";
+  $("pf_tua").value=(p.t&&p.t[0])||"";$("pf_ten").value=(p.t&&p.t[1])||"";$("pf_ua").value=p.ua||"";$("pf_en").value=p.en||"";
+  $("pf_feats").value=(p.feats||[]).map(f=>(f[2]==="no"?"- ":"")+f[0]+(f[1]&&f[1]!==f[0]?" | "+f[1]:"")).join("\n");
+  $("pf_bua").value=(p.badge&&p.badge[0])||"";$("pf_ben").value=(p.badge&&p.badge[1])||"";
+  const d=p.disc||{};PF_PCT=[10,15,20,25,30].includes(Number(d.pct))?Number(d.pct):0;plChips("pfchips",PF_PCT,"plPct");$("pf_dl").value=d.label||"";$("pf_du").value=d.until||"";$("pf_hidden").checked=!!p.hidden;
+  const sel=new Set(p.courses||[]);$("pf_courses").innerHTML=CO.length?CO.map(c=>'<label class="chk" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" class="pf_c" value="'+c.id+'" style="width:20px;height:20px;min-width:20px;padding:0;margin:0;-webkit-appearance:checkbox;appearance:auto;accent-color:#ff4d3d;flex:none"'+(sel.has(c.id)?' checked':'')+'> '+esc(c.title)+'</label>').join(""):'<div class="fh">Курсів ще немає.</div>';
+  $("pf_del").style.display=i>=0?"":"none";plKind();$("pledit").scrollIntoView({behavior:"smooth",block:"start"})}
+function plCancel(){$("pledit").style.display="none";PLX=-1}
+function plSlug(n){let s=String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,20);if(s.length<2)s="p"+Date.now().toString(36);let b=s,k=2;while(PL.some(p=>p.id===s))s=b.slice(0,17)+"-"+k++;return s}
+async function plPut(){
+  const r=await sb.from("settings").upsert([{key:"academy_plans",value:PL}],{onConflict:"key"});if(r.error){toast(r.error.message);return false}
+  SS.academy_plans=PL;
+  try{await sb.from("plan_prices").upsert(PL.map(p=>({plan:p.id,usd:p.usd})),{onConflict:"plan"})}catch(e){}
+  return true}
+async function plSave(){
+  const name=$("pf_name").value.trim(),usd=Math.round(Number($("pf_usd").value)),days=Math.round(Number($("pf_days").value)),kind=$("pf_kind").value;
+  if(!name)return toast("Вкажи назву тарифу");if(!(usd>=1))return toast("Вкажи ціну в доларах");if(!(days>=1))return toast("Вкажи строк доступу в днях");
+  const courses=[...document.querySelectorAll(".pf_c:checked")].map(x=>x.value);if(kind==="set"&&!courses.length)return toast("Для набору модулів обери хоча б один курс");
+  const feats=$("pf_feats").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const no=/^-\s+/.test(x);if(no)x=x.replace(/^-\s+/,"");const a=x.split("|").map(y=>y.trim());const r=[a[0],a[1]||a[0]];if(no)r.push("no");return r});
+  const t0=$("pf_tua").value.trim(),t1=$("pf_ten").value.trim(),b0=$("pf_bua").value.trim(),b1=$("pf_ben").value.trim(),ua=$("pf_ua").value.trim();
+  const old=PLX>=0?PL[PLX]:null;
+  const mo=Math.round(Number($("pf_mods").value))||0;const p={id:old?old.id:plSlug(name),name,t:[t0||name,t1||t0||name],usd,days,kind,courses,mods:mo,ua,en:$("pf_en").value.trim()||ua,feats,badge:b0?[b0,b1||b0]:null,theme:$("pf_theme").value,hidden:$("pf_hidden").checked,disc:{pct:PF_PCT,label:$("pf_dl").value.trim(),until:$("pf_du").value||""}};
+  if(kind==="ladder"&&old&&old.kind==="set"&&LS.some(l=>l.min_plan===p.id))return toast("Цей тариф використовується в уроках, тип змінити не можна");
+  if(old)PL[PLX]=p;else PL.push(p);
+  if(!p.mods)p.mods=plMods(p);
+  if(await plPut()){toast("Збережено ✓");plCancel();renderPlans()}else{if(old)PL[PLX]=old;else PL.pop()}}
+async function plDel(){
+  const p=PL[PLX];if(!p)return;
+  const used=LS.filter(l=>l.min_plan===p.id).length;const e=await sb.from("enrollments").select("id",{count:"exact",head:true}).eq("plan",p.id);const en=e.count||0;
+  if(used||en)return toast("Видалити не можна: "+(used?used+" урок(ів) привʼязано до тарифу. ":"")+(en?en+" запис(ів) учнів. ":"")+"Краще постав «Сховати з продажу».");
+  if(!confirm("Видалити тариф "+p.name+"?"))return;
+  PL.splice(PLX,1);if(await plPut()){toast("Видалено");plCancel();renderPlans()}else toast("Не вдалося видалити")}
+async function plMove(i,d){const j=i+d;if(j<0||j>=PL.length)return;const a=PL[i];PL[i]=PL[j];PL[j]=a;if(await plPut()){renderPlans();toast("Порядок збережено")}else{PL[j]=PL[i];PL[i]=a;renderPlans()}}
+async function plAll(){
+  const lab=$("pa_label").value.trim(),un=$("pa_until").value||"";if(!confirm(PA_PCT?"Поставити знижку −"+PA_PCT+"% на всі тарифи?":"Прибрати знижки з усіх тарифів?"))return;
+  PL.forEach(p=>{p.disc=PA_PCT?{pct:PA_PCT,label:lab,until:un}:{pct:0,label:"",until:""}});
+  if(await plPut()){renderPlans();toast(PA_PCT?"Знижку застосовано ✓":"Знижки прибрано ✓")}}
 async function savePay(){const fx=parseFloat($("pfx").value);const m=$("pmode").value;if(m!=="manual"&&!(fx>=1))return toast("Вкажи курс USD→UAH");
   const r=await sb.from("settings").upsert([{key:"pay_mode",value:m},{key:"fx_usd_uah",value:fx>=1?fx:41.5}],{onConflict:"key"});toast(r.error?r.error.message+" (виконай school9.sql)":"Збережено ✓")}
 async function loadPays(){const r=await sb.from("payments").select("*").order("created_at",{ascending:false}).limit(20);const el=$("paylist");if(r.error){el.textContent="Виконай school9.sql";return}
-  const ps=r.data||[];el.innerHTML=ps.length?ps.map(p=>'<div style="padding:6px 0;border-top:1px solid var(--line)"><b>'+esc(p.plan.toUpperCase())+' · $'+p.amount_usd+(p.amount_uah?' (₴'+p.amount_uah+')':'')+'</b> · '+p.status+(p.provider?' · '+p.provider:'')+' · '+new Date(p.created_at).toLocaleString()+'</div>').join(""):"Поки немає платежів."}
+  const ps=r.data||[];el.innerHTML=ps.length?ps.map(p=>'<div style="padding:6px 0;border-top:1px solid var(--line)"><b>'+esc(pn(p.plan))+' · $'+p.amount_usd+(p.amount_uah?' (₴'+p.amount_uah+')':'')+'</b> · '+p.status+(p.provider?' · '+p.provider:'')+' · '+new Date(p.created_at).toLocaleString()+'</div>').join(""):"Поки немає платежів."}
 async function saveSv(){const v=$("svurl").value.trim();const r=await sb.from("settings").upsert({key:"school_video",value:v},{onConflict:"key"});toast(r.error?r.error.message:"Збережено ✓")}
 function renderDp(){const d=SS.school_diplomas||[];const nm=["Завантажити фото"],ix=[0];
   $("dpgrid").innerHTML=ix.map(i=>`<div class="pi" style="aspect-ratio:1.2;display:grid;place-items:center">${d[i]?`<img src="${esc(d[i])}" style="object-fit:contain" draggable="false">`:''}<div class="ct" style="position:absolute;left:0;right:0;bottom:0;display:flex;gap:4px;justify-content:center;padding:4px"><label class="up" style="margin:0;padding:4px 8px;font-size:11px">${nm[i]}<input type="file" accept="image/png,image/*" style="display:none" onchange="upDp(${i},this)"></label>${d[i]?`<button onclick="delDp(${i})">🗑</button>`:''}</div></div>`).join("")}
@@ -1054,10 +1127,10 @@ async function delR(){
 }
 /* ---- уроки ---- */
 function renderLs(){
-  $("lchips").innerHTML=["all",...PLN].map(p=>`<button class="${lplan===p?"on":""}" onclick="lplan='${p}';renderLs()">${p==="all"?"Усі":p.toUpperCase()}</button>`).join("");
+  $("lchips").innerHTML=["all",...(PL.length?plLadder().map(x=>x.id):PLN)].map(p=>`<button class="${lplan===p?"on":""}" onclick="lplan='${p}';renderLs()">${p==="all"?"Усі":esc(pn(p))}</button>`).join("");
   const L2=LS.filter(l=>lplan==="all"||l.min_plan===lplan);
   $("llist").innerHTML=L2.length?CO.map(c=>{const ls=L2.filter(l=>l.course_id===c.id);if(!ls.length)return"";
-    return `<label style="margin-top:8px">${esc(c.title)}</label>`+ls.map(l=>`<div class="item" onclick="openL('${l.id}')"><div class="m"><b>${esc(l.title)}</b><small>${l.hw_prompt?"✍ домашка · ":""}${l.video_url?"🎬 відео · ":""}+${l.xp} XP${l.published?"":" · чернетка"}</small></div><span class="tag" style="--c:#8ecbff">${l.min_plan.toUpperCase()}</span></div>`).join("")}).join(""):'<div class="empty">Уроків немає</div>';
+    return `<label style="margin-top:8px">${esc(c.title)}</label>`+ls.map(l=>`<div class="item" onclick="openL('${l.id}')"><div class="m"><b>${esc(l.title)}</b><small>${l.hw_prompt?"✍ домашка · ":""}${l.video_url?"🎬 відео · ":""}+${l.xp} XP${l.published?"":" · чернетка"}</small></div><span class="tag" style="--c:#8ecbff">${esc(pn(l.min_plan))}</span></div>`).join("")}).join(""):'<div class="empty">Уроків немає</div>';
 }
 async function newCourse(){
   const t=prompt("Назва курсу");if(!t)return;
@@ -1065,7 +1138,7 @@ async function newCourse(){
 }
 function openL(id){
   if(!CO.length)return toast("Спершу створи курс (+ Курс)");
-  editL=id||null;const l=id?LS.find(x=>x.id===id):{course_id:CO[0].id,min_plan:lplan==="all"?"start":lplan,xp:50,position:LS.length+1,published:true};
+  editL=id||null;const l=id?LS.find(x=>x.id===id):{course_id:CO[0].id,min_plan:lplan==="all"?(PL.length?plLadder()[0].id:"start"):lplan,xp:50,position:LS.length+1,published:true};
   $("l_course_id").innerHTML=CO.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("");
   ["course_id","title","min_plan","xp","position","published","video_url","body","hw_prompt"].forEach(k=>{$("l_"+k).value=l[k]==null?"":String(l[k])});
   const mm=l.meta||{};$("l_goal").value=mm.goal||"";$("l_minutes").value=mm.minutes||"";$("l_learn").value=(mm.learn||[]).join("\n");$("l_terms").value=(mm.terms||[]).map(t=>t.join(" | ")).join("\n");$("l_practice").value=mm.practice||"";$("l_criteria").value=mm.criteria||"";$("l_materials").value=(mm.materials||[]).map(t=>t.join(" | ")).join("\n");$("l_hwtype").value=mm.hw_type||"any";$("l_checklist").value=(mm.checklist||[]).join("\n");
