@@ -332,6 +332,9 @@ details>*:not(summary){will-change:opacity}
 .t[data-plan=start]{--c1:#eef1f5;--c2:#8e99a8;--tt:rgba(190,200,215,.12);--tg:rgba(190,205,225,.28)}
 .t[data-plan=pro]{--c1:#f7dd93;--c2:#b8862b;--tt:rgba(214,168,64,.16);--tg:rgba(224,176,70,.38)}
 .t[data-plan=mentor]{--c1:#f9cdbd;--c2:#b5656f;--tt:rgba(150,36,58,.30);--tg:rgba(220,120,130,.34)}
+.t .pr .old{font-size:.48em;align-self:center;color:#c9c4b8;-webkit-text-fill-color:#c9c4b8;text-decoration:line-through;text-decoration-thickness:2px;font-weight:500}
+.t .pr .pcb{font:700 12px/1 var(--d);font-style:normal;color:#fff;-webkit-text-fill-color:#fff;background:#e4241b;padding:6px 9px;border-radius:99px;align-self:flex-start;margin-top:.3em;letter-spacing:.04em}
+.t .was{text-align:center;font:500 .82rem var(--d);color:var(--dim);margin:-6px 0 12px}.t .was s{color:var(--dim);text-decoration-thickness:1.5px}
 .t[data-plan=jade]{--c1:#c9f2dc;--c2:#2f9e6e;--tt:rgba(40,150,100,.20);--tg:rgba(80,200,140,.32)}
 .t[data-plan=violet]{--c1:#e3d4ff;--c2:#7c58d6;--tt:rgba(110,80,200,.24);--tg:rgba(160,130,240,.34)}
 .t[data-plan=azure]{--c1:#cfe8ff;--c2:#3b86d6;--tt:rgba(50,120,210,.20);--tg:rgba(100,170,250,.32)}
@@ -479,7 +482,7 @@ var th=x.theme||'start',cls='t'+(th==='pro'?' hit':th==='mentor'?' vip':''),nm=E
 var h='<article class="'+cls+'" id="pl-'+E(x.id)+'" data-plan="'+E(th)+'">';
 if(sp>0)h+='<div class="sbd" data-en="−'+sp+'%'+(d.label?' · '+E(d.label):'')+(d.until?' · until '+E(d.until.split('-').reverse().join('.')):'')+'" style="display:inline-block;margin:0 0 10px;padding:4px 11px;border-radius:99px;background:#e4241b;color:#fff;font:700 11px/1.4 Montserrat,sans-serif;letter-spacing:.06em">−'+sp+'%'+(d.label?' · '+E(d.label):'')+(d.until?' · до '+E(d.until.split('-').reverse().join('.')):'')+'</div><br>';
 if(x.badge&&x.badge[0])h+='<span class="bd" data-en="'+E(x.badge[1]||x.badge[0])+'">'+E(x.badge[0])+'</span><br>';
-h+='<h3>'+nm+'</h3><div class="pr">'+(sp>0?'<s style="font-size:.5em;opacity:.55;-webkit-text-fill-color:currentColor;margin-right:8px">$'+n+'</s>':'')+'<small>$</small>'+cur+'</div><div class="uah"><span data-en="In UAH it is : ">У гривнях це :&nbsp;</span><b data-usd="'+cur+'">'+String(Math.round(cur*41.5/100)*100).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₴</b></div>';
+h+='<h3>'+nm+'</h3><div class="pr">'+(sp>0?'<s class="old">$'+n+'</s>':'')+'<small>$</small>'+cur+(sp>0?'<i class="pcb">−'+sp+'%</i>':'')+'</div><div class="uah"><span data-en="In UAH it is : ">У гривнях це :&nbsp;</span><b data-usd="'+cur+'">'+String(Math.round(cur*41.5/100)*100).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₴</b></div>'+(sp>0?'<div class="was" data-en="Regular price: $'+n+' (≈ '+String(Math.round(n*41.5/100)*100).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₴)">Звичайна ціна: <s>$'+n+'</s> (≈ <s data-usd="'+n+'">'+String(Math.round(n*41.5/100)*100).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' ₴</s>)</div>':'');
 h+='<div class="ac" data-en="'+(md?md+(md===1?' module':' modules')+' · ':'')+'access for '+acE+'">'+(md?mu(md)+' · ':'')+'доступ '+acU+'</div>';
 if(x.ua)h+='<p class="d" data-en="'+E(en)+'">'+E(x.ua)+'</p>';
 h+='<ul>'+(x.feats||[]).map(function(f){return '<li class="'+(f[2]==='no'?'no':'')+'" data-en="'+E(f[1]||f[0])+'">'+E(f[0])+'</li>'}).join('')+'</ul>';
